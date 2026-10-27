@@ -1,0 +1,29 @@
+# 统一文本行尾：仓库内一律存 LF，工作区检出为 CRLF（本机现状）
+# 配合 git config core.autocrlf=false，避免出现"文件没改却显示已修改"的行尾幽灵差异
+* text=auto eol=crlf
+
+# 明确为二进制的文件（禁止任何换行转换 / diff）
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.glb   binary
+*.gltf  binary
+*.bin   binary
+*.ktx2  binary
+*.basis binary
+*.zip   binary
+*.7z    binary
+*.exe   binary
+*.dll   binary
+*.node  binary
+*.pdf   binary
+*.mp4   binary
+*.mp3   binary
+*.wav   binary
+
+# 生成清单，避免 diff 噪音
+package-lock.json  -diff linguist-generated
+glb_manifest.json  -diff

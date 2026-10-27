@@ -1,0 +1,64 @@
+# ==========================================================
+# Endfield 本地模型查看器 —— 版本库忽略规则
+# 仓库根 = EndfieldAssetsCloned（package.json 所在目录）
+# 策略：只跟踪「写代码 + 关键小配置」，大体积 GLB / 贴图 /
+#       打包产物 / 一次性分析结果一律不入库（可重新拉取或生成）
+# 注意：Git 的 .gitignore 不支持行尾注释，注释必须独占一行
+# ==========================================================
+
+# ---------- 依赖 ----------
+node_modules/
+
+# ---------- 构建 / 打包产物 ----------
+# electron-builder 输出（含 win-unpacked，1.5G）
+dist/
+# prepare-assets.mjs 生成的运行时目录（1G）
+build/studio/
+*.exe
+*.log
+Thumbs.db
+.DS_Store
+
+# ---------- 工具 / IDE 缓存 ----------
+.workbuddy/
+.vscode/
+.idea/
+
+# ---------- 源站资源镜像里的大体积数据目录 ----------
+# mirror/assets.warfarin.wiki/studio/<hash>/ 下：
+#   optimized/ 1.0G  textures/ 783M  characters/ 233M  weapons/ 36M
+#   _chrome_prof/ 521M（性能采样）  backup/ 388K
+# 这些可用 clone 脚本重新拉取，不入库
+mirror/assets.warfarin.wiki/studio/*/optimized/
+mirror/assets.warfarin.wiki/studio/*/textures/
+mirror/assets.warfarin.wiki/studio/*/characters/
+mirror/assets.warfarin.wiki/studio/*/weapons/
+mirror/assets.warfarin.wiki/studio/*/backup/
+mirror/assets.warfarin.wiki/studio/*/_chrome_prof/
+
+# 源站新 hash 的完整副本（b277a370…，仅用于资源对比/迁移）
+mirror/assets.warfarin.wiki/studio/b277a370e4c4e6524b79c0cb67444a7f/
+
+# ---------- 中间分析 / 探测产物 ----------
+# 176M，REA bundle 分析结果
+rea_analysis.json
+# 209M，解包出的中间文件
+rea_analysis/
+rea_err.txt
+# 52M，验证截图
+blink_extract/shots/
+blink_extract/lastrite_clips/
+blink_extract/lastrite_action_clips/
+blink_extract/live_fe/
+# 10M，源站动画 clip 的本地拉取副本
+clips_lastrite/
+# 临时测试模型
+chr_test.glb
+# 克隆下来的站点前端 bundle
+_app/
+
+# ---------- 图片（调试截图 / 贴图 dump）----------
+*.png
+
+# ---------- 运行时生成 ----------
+mirror/assets.warfarin.wiki/studio/*/vts_binding/fake_vts.pid

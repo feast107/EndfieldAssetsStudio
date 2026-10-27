@@ -1,0 +1,2010 @@
+[
+ {
+  "file": "a_actor_girl_battle_dodge_b_l_02.glb",
+  "name": "A_actor_girl_battle_dodge_b_l_02",
+  "source": "/animations/battle/",
+  "duration": 2.6167,
+  "samples": 158,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_dodge_b_r_02.glb",
+  "name": "A_actor_girl_battle_dodge_b_r_02",
+  "source": "/animations/battle/",
+  "duration": 2.6167,
+  "samples": 158,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_dodge_f_l_02.glb",
+  "name": "A_actor_girl_battle_dodge_f_l_02",
+  "source": "/animations/battle/",
+  "duration": 1.1333,
+  "samples": 69,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_dodge_f_r_02.glb",
+  "name": "A_actor_girl_battle_dodge_f_r_02",
+  "source": "/animations/battle/",
+  "duration": 1.1333,
+  "samples": 69,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_hit_b.glb",
+  "name": "A_actor_girl_battle_hit_b",
+  "source": "/animations/battle/",
+  "duration": 0.6,
+  "samples": 37,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_hit_f.glb",
+  "name": "A_actor_girl_battle_hit_f",
+  "source": "/animations/battle/",
+  "duration": 0.6,
+  "samples": 37,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_hit_l.glb",
+  "name": "A_actor_girl_battle_hit_l",
+  "source": "/animations/battle/",
+  "duration": 0.6,
+  "samples": 37,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_hit_r.glb",
+  "name": "A_actor_girl_battle_hit_r",
+  "source": "/animations/battle/",
+  "duration": 0.6,
+  "samples": 37,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_normal_dodge_b_l_01.glb",
+  "name": "A_actor_girl_battle_normal_dodge_b_l_01",
+  "source": "/animations/battle/",
+  "duration": 3.55,
+  "samples": 214,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_normal_dodge_b_r_01.glb",
+  "name": "A_actor_girl_battle_normal_dodge_b_r_01",
+  "source": "/animations/battle/",
+  "duration": 3.55,
+  "samples": 214,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_stun_end.glb",
+  "name": "A_actor_girl_battle_stun_end",
+  "source": "/animations/battle/",
+  "duration": 1.0,
+  "samples": 61,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_stun_loop.glb",
+  "name": "A_actor_girl_battle_stun_loop",
+  "source": "/animations/battle/",
+  "duration": 2.0,
+  "samples": 121,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_battle_tie.glb",
+  "name": "A_actor_girl_battle_tie",
+  "source": "/animations/battle/",
+  "duration": 1.5,
+  "samples": 91,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_battle_walk_loop_b.glb",
+  "name": "A_actor_girl_battle_walk_loop_b",
+  "source": "/animations/battle/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_battle_walk_loop_bf.glb",
+  "name": "A_actor_girl_battle_walk_loop_bf",
+  "source": "/animations/battle/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_battle_walk_loop_bl.glb",
+  "name": "A_actor_girl_battle_walk_loop_bl",
+  "source": "/animations/battle/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_battle_walk_loop_br.glb",
+  "name": "A_actor_girl_battle_walk_loop_br",
+  "source": "/animations/battle/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_battle_walk_loop_f.glb",
+  "name": "A_actor_girl_battle_walk_loop_f",
+  "source": "/animations/battle/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_battle_walk_loop_fb.glb",
+  "name": "A_actor_girl_battle_walk_loop_fb",
+  "source": "/animations/battle/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_battle_walk_loop_fl.glb",
+  "name": "A_actor_girl_battle_walk_loop_fl",
+  "source": "/animations/battle/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_battle_walk_loop_fr.glb",
+  "name": "A_actor_girl_battle_walk_loop_fr",
+  "source": "/animations/battle/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_battle_walk_loop_insuti.glb",
+  "name": "A_actor_girl_battle_walk_loop_insuti",
+  "source": "/animations/battle/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_battle_walk_switch_bl_l.glb",
+  "name": "A_actor_girl_battle_walk_switch_bl_l",
+  "source": "/animations/battle/",
+  "duration": 3.9333,
+  "samples": 237,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_walk_switch_bl_r.glb",
+  "name": "A_actor_girl_battle_walk_switch_bl_r",
+  "source": "/animations/battle/",
+  "duration": 4.1667,
+  "samples": 251,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_walk_switch_br_l.glb",
+  "name": "A_actor_girl_battle_walk_switch_br_l",
+  "source": "/animations/battle/",
+  "duration": 4.1667,
+  "samples": 251,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_walk_switch_br_r.glb",
+  "name": "A_actor_girl_battle_walk_switch_br_r",
+  "source": "/animations/battle/",
+  "duration": 3.9333,
+  "samples": 237,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_walk_switch_fl_l.glb",
+  "name": "A_actor_girl_battle_walk_switch_fl_l",
+  "source": "/animations/battle/",
+  "duration": 3.6333,
+  "samples": 219,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_walk_switch_fl_r.glb",
+  "name": "A_actor_girl_battle_walk_switch_fl_r",
+  "source": "/animations/battle/",
+  "duration": 3.9667,
+  "samples": 239,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_walk_switch_fr_l.glb",
+  "name": "A_actor_girl_battle_walk_switch_fr_l",
+  "source": "/animations/battle/",
+  "duration": 3.9667,
+  "samples": 239,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_battle_walk_switch_fr_r.glb",
+  "name": "A_actor_girl_battle_walk_switch_fr_r",
+  "source": "/animations/battle/",
+  "duration": 3.6333,
+  "samples": 219,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_fall_loop_l.glb",
+  "name": "A_actor_girl_fall_loop_l",
+  "source": "/animations/3c/",
+  "duration": 1.5,
+  "samples": 91,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_fall_loop_r.glb",
+  "name": "A_actor_girl_fall_loop_r",
+  "source": "/animations/3c/",
+  "duration": 1.5,
+  "samples": 91,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_idle_avoid_b.glb",
+  "name": "A_actor_girl_idle_avoid_b",
+  "source": "/animations/3c/",
+  "duration": 2.5833,
+  "samples": 156,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_avoid_f.glb",
+  "name": "A_actor_girl_idle_avoid_f",
+  "source": "/animations/3c/",
+  "duration": 2.5833,
+  "samples": 156,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_avoid_l.glb",
+  "name": "A_actor_girl_idle_avoid_l",
+  "source": "/animations/3c/",
+  "duration": 2.5833,
+  "samples": 156,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_avoid_r.glb",
+  "name": "A_actor_girl_idle_avoid_r",
+  "source": "/animations/3c/",
+  "duration": 2.5833,
+  "samples": 156,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_bump_heavy_b.glb",
+  "name": "A_actor_girl_idle_bump_heavy_b",
+  "source": "/animations/3c/",
+  "duration": 2.0,
+  "samples": 121,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_bump_heavy_f.glb",
+  "name": "A_actor_girl_idle_bump_heavy_f",
+  "source": "/animations/3c/",
+  "duration": 2.0,
+  "samples": 121,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_bump_heavy_l.glb",
+  "name": "A_actor_girl_idle_bump_heavy_l",
+  "source": "/animations/3c/",
+  "duration": 2.0,
+  "samples": 121,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_bump_heavy_r.glb",
+  "name": "A_actor_girl_idle_bump_heavy_r",
+  "source": "/animations/3c/",
+  "duration": 2.0,
+  "samples": 121,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_jump_land_block_l.glb",
+  "name": "A_actor_girl_idle_jump_land_block_l",
+  "source": "/animations/3c/",
+  "duration": 4.05,
+  "samples": 244,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_jump_land_block_r.glb",
+  "name": "A_actor_girl_idle_jump_land_block_r",
+  "source": "/animations/3c/",
+  "duration": 4.05,
+  "samples": 244,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_jump_land_heavy_l.glb",
+  "name": "A_actor_girl_idle_jump_land_heavy_l",
+  "source": "/animations/3c/",
+  "duration": 2.3333,
+  "samples": 141,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_jump_land_heavy_r.glb",
+  "name": "A_actor_girl_idle_jump_land_heavy_r",
+  "source": "/animations/3c/",
+  "duration": 2.3333,
+  "samples": 141,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_jump_land_l.glb",
+  "name": "A_actor_girl_idle_jump_land_l",
+  "source": "/animations/3c/",
+  "duration": 1.6667,
+  "samples": 101,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_jump_land_r.glb",
+  "name": "A_actor_girl_idle_jump_land_r",
+  "source": "/animations/3c/",
+  "duration": 1.6667,
+  "samples": 101,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_jump_start_l.glb",
+  "name": "A_actor_girl_idle_jump_start_l",
+  "source": "/animations/3c/",
+  "duration": 1.4,
+  "samples": 85,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_jump_start_r.glb",
+  "name": "A_actor_girl_idle_jump_start_r",
+  "source": "/animations/3c/",
+  "duration": 1.4,
+  "samples": 85,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_loop.glb",
+  "name": "A_actor_girl_idle_loop",
+  "source": "/animations/3c/",
+  "duration": 2.0,
+  "samples": 121,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_idle_turn_l_0.glb",
+  "name": "A_actor_girl_idle_turn_l_0",
+  "source": "/animations/3c/",
+  "duration": 2.5,
+  "samples": 151,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_turn_l_180 (1).glb",
+  "name": "A_actor_girl_idle_turn_l_180 (1)",
+  "source": "/animations/3c/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_idle_turn_l_180.glb",
+  "name": "A_actor_girl_idle_turn_l_180",
+  "source": "/animations/3c/",
+  "duration": 2.5,
+  "samples": 151,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_turn_l_90.glb",
+  "name": "A_actor_girl_idle_turn_l_90",
+  "source": "/animations/3c/",
+  "duration": 2.5,
+  "samples": 151,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_turn_r_0.glb",
+  "name": "A_actor_girl_idle_turn_r_0",
+  "source": "/animations/3c/",
+  "duration": 2.5,
+  "samples": 151,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_turn_r_180.glb",
+  "name": "A_actor_girl_idle_turn_r_180",
+  "source": "/animations/3c/",
+  "duration": 2.5,
+  "samples": 151,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_idle_turn_r_90.glb",
+  "name": "A_actor_girl_idle_turn_r_90",
+  "source": "/animations/3c/",
+  "duration": 2.5,
+  "samples": 151,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_interact_bow_aim_pose_meshspace.glb",
+  "name": "A_actor_girl_interact_bow_aim_pose_meshspace",
+  "source": "/animations/interact/",
+  "duration": 0.0167,
+  "samples": 2,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_interact_bow_end_meshspace.glb",
+  "name": "A_actor_girl_interact_bow_end_meshspace",
+  "source": "/animations/interact/",
+  "duration": 1.8,
+  "samples": 109,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_interact_bow_pose_meshspace.glb",
+  "name": "A_actor_girl_interact_bow_pose_meshspace",
+  "source": "/animations/interact/",
+  "duration": 0.0167,
+  "samples": 2,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_interact_bow_start_meshspace.glb",
+  "name": "A_actor_girl_interact_bow_start_meshspace",
+  "source": "/animations/interact/",
+  "duration": 1.2833,
+  "samples": 78,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_interact_bow_switch_meshspace.glb",
+  "name": "A_actor_girl_interact_bow_switch_meshspace",
+  "source": "/animations/interact/",
+  "duration": 0.75,
+  "samples": 46,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_interact_bow_to_aim_meshspace.glb",
+  "name": "A_actor_girl_interact_bow_to_aim_meshspace",
+  "source": "/animations/interact/",
+  "duration": 1.0,
+  "samples": 61,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_interact_bow_to_hold_meshspace.glb",
+  "name": "A_actor_girl_interact_bow_to_hold_meshspace",
+  "source": "/animations/interact/",
+  "duration": 2.3333,
+  "samples": 141,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_bump_l.glb",
+  "name": "A_actor_girl_run_bump_l",
+  "source": "/animations/3c/",
+  "duration": 1.0,
+  "samples": 61,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_bump_r.glb",
+  "name": "A_actor_girl_run_bump_r",
+  "source": "/animations/3c/",
+  "duration": 1.0,
+  "samples": 61,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_jump_land_heavy_l.glb",
+  "name": "A_actor_girl_run_jump_land_heavy_l",
+  "source": "/animations/3c/",
+  "duration": 0.8667,
+  "samples": 53,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_jump_land_heavy_r.glb",
+  "name": "A_actor_girl_run_jump_land_heavy_r",
+  "source": "/animations/3c/",
+  "duration": 0.8667,
+  "samples": 53,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_jump_land_l.glb",
+  "name": "A_actor_girl_run_jump_land_l",
+  "source": "/animations/3c/",
+  "duration": 0.8667,
+  "samples": 53,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_jump_land_r.glb",
+  "name": "A_actor_girl_run_jump_land_r",
+  "source": "/animations/3c/",
+  "duration": 0.8667,
+  "samples": 53,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_jump_start_l_04.glb",
+  "name": "A_actor_girl_run_jump_start_l_04",
+  "source": "/animations/3c/",
+  "duration": 1.4,
+  "samples": 85,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_jump_start_r_04.glb",
+  "name": "A_actor_girl_run_jump_start_r_04",
+  "source": "/animations/3c/",
+  "duration": 1.4,
+  "samples": 85,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_loop.glb",
+  "name": "A_actor_girl_run_loop",
+  "source": "/animations/3c/",
+  "duration": 0.6667,
+  "samples": 41,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_run_loop_d.glb",
+  "name": "A_actor_girl_run_loop_d",
+  "source": "/animations/3c/",
+  "duration": 0.6667,
+  "samples": 41,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_run_loop_l.glb",
+  "name": "A_actor_girl_run_loop_l",
+  "source": "/animations/3c/",
+  "duration": 0.6667,
+  "samples": 41,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_run_loop_r.glb",
+  "name": "A_actor_girl_run_loop_r",
+  "source": "/animations/3c/",
+  "duration": 0.6667,
+  "samples": 41,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_run_loop_sp_01.glb",
+  "name": "A_actor_girl_run_loop_sp_01",
+  "source": "/animations/3c/",
+  "duration": 0.6667,
+  "samples": 41,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_run_loop_u.glb",
+  "name": "A_actor_girl_run_loop_u",
+  "source": "/animations/3c/",
+  "duration": 0.6667,
+  "samples": 41,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_run_loop_wading.glb",
+  "name": "A_actor_girl_run_loop_wading",
+  "source": "/animations/3c/",
+  "duration": 0.6667,
+  "samples": 41,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_run_start_l.glb",
+  "name": "A_actor_girl_run_start_l",
+  "source": "/animations/3c/",
+  "duration": 1.0167,
+  "samples": 62,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_start_lb.glb",
+  "name": "A_actor_girl_run_start_lb",
+  "source": "/animations/3c/",
+  "duration": 1.0667,
+  "samples": 65,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_start_r.glb",
+  "name": "A_actor_girl_run_start_r",
+  "source": "/animations/3c/",
+  "duration": 1.0167,
+  "samples": 62,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_start_rb.glb",
+  "name": "A_actor_girl_run_start_rb",
+  "source": "/animations/3c/",
+  "duration": 1.0667,
+  "samples": 65,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_stepon_d_l.glb",
+  "name": "A_actor_girl_run_stepon_d_l",
+  "source": "/animations/3c/",
+  "duration": 1.0,
+  "samples": 61,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_stepon_d_r.glb",
+  "name": "A_actor_girl_run_stepon_d_r",
+  "source": "/animations/3c/",
+  "duration": 1.0,
+  "samples": 61,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_stepon_u_l.glb",
+  "name": "A_actor_girl_run_stepon_u_l",
+  "source": "/animations/3c/",
+  "duration": 1.0,
+  "samples": 61,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_stepon_u_r.glb",
+  "name": "A_actor_girl_run_stepon_u_r",
+  "source": "/animations/3c/",
+  "duration": 1.0,
+  "samples": 61,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_stop_l.glb",
+  "name": "A_actor_girl_run_stop_l",
+  "source": "/animations/3c/",
+  "duration": 1.5,
+  "samples": 91,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_stop_r.glb",
+  "name": "A_actor_girl_run_stop_r",
+  "source": "/animations/3c/",
+  "duration": 1.5,
+  "samples": 91,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_to_walk_l.glb",
+  "name": "A_actor_girl_run_to_walk_l",
+  "source": "/animations/3c/",
+  "duration": 1.5333,
+  "samples": 93,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_run_to_walk_r.glb",
+  "name": "A_actor_girl_run_to_walk_r",
+  "source": "/animations/3c/",
+  "duration": 1.5333,
+  "samples": 93,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_bump_l.glb",
+  "name": "A_actor_girl_sprint_bump_l",
+  "source": "/animations/3c/",
+  "duration": 0.8333,
+  "samples": 51,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_bump_r.glb",
+  "name": "A_actor_girl_sprint_bump_r",
+  "source": "/animations/3c/",
+  "duration": 0.8333,
+  "samples": 51,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_dash_l.glb",
+  "name": "A_actor_girl_sprint_dash_l",
+  "source": "/animations/3c/",
+  "duration": 0.9,
+  "samples": 55,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_dash_r.glb",
+  "name": "A_actor_girl_sprint_dash_r",
+  "source": "/animations/3c/",
+  "duration": 0.9,
+  "samples": 55,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_dash_sp_l.glb",
+  "name": "A_actor_girl_sprint_dash_sp_l",
+  "source": "/animations/3c/",
+  "duration": 0.9,
+  "samples": 55,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_dash_sp_r.glb",
+  "name": "A_actor_girl_sprint_dash_sp_r",
+  "source": "/animations/3c/",
+  "duration": 0.9,
+  "samples": 55,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_jump_land_heavy_l.glb",
+  "name": "A_actor_girl_sprint_jump_land_heavy_l",
+  "source": "/animations/3c/",
+  "duration": 0.6833,
+  "samples": 42,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_jump_land_heavy_r.glb",
+  "name": "A_actor_girl_sprint_jump_land_heavy_r",
+  "source": "/animations/3c/",
+  "duration": 0.6833,
+  "samples": 42,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_jump_land_l.glb",
+  "name": "A_actor_girl_sprint_jump_land_l",
+  "source": "/animations/3c/",
+  "duration": 0.6833,
+  "samples": 42,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_jump_land_r.glb",
+  "name": "A_actor_girl_sprint_jump_land_r",
+  "source": "/animations/3c/",
+  "duration": 0.6833,
+  "samples": 42,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_jump_start_l_05.glb",
+  "name": "A_actor_girl_sprint_jump_start_l_05",
+  "source": "/animations/3c/",
+  "duration": 1.4,
+  "samples": 85,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_jump_start_r_05.glb",
+  "name": "A_actor_girl_sprint_jump_start_r_05",
+  "source": "/animations/3c/",
+  "duration": 1.4,
+  "samples": 85,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_loop.glb",
+  "name": "A_actor_girl_sprint_loop",
+  "source": "/animations/3c/",
+  "duration": 0.5333,
+  "samples": 33,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_sprint_loop_d.glb",
+  "name": "A_actor_girl_sprint_loop_d",
+  "source": "/animations/3c/",
+  "duration": 0.5333,
+  "samples": 33,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_sprint_loop_l.glb",
+  "name": "A_actor_girl_sprint_loop_l",
+  "source": "/animations/3c/",
+  "duration": 0.5333,
+  "samples": 33,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_sprint_loop_r.glb",
+  "name": "A_actor_girl_sprint_loop_r",
+  "source": "/animations/3c/",
+  "duration": 0.5333,
+  "samples": 33,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_sprint_loop_sp_01.glb",
+  "name": "A_actor_girl_sprint_loop_sp_01",
+  "source": "/animations/3c/",
+  "duration": 0.5333,
+  "samples": 33,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_sprint_loop_u.glb",
+  "name": "A_actor_girl_sprint_loop_u",
+  "source": "/animations/3c/",
+  "duration": 0.5333,
+  "samples": 33,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_sprint_pivot_l.glb",
+  "name": "A_actor_girl_sprint_pivot_l",
+  "source": "/animations/3c/",
+  "duration": 0.9,
+  "samples": 55,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_pivot_r.glb",
+  "name": "A_actor_girl_sprint_pivot_r",
+  "source": "/animations/3c/",
+  "duration": 0.9,
+  "samples": 55,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_start_l.glb",
+  "name": "A_actor_girl_sprint_start_l",
+  "source": "/animations/3c/",
+  "duration": 0.7667,
+  "samples": 47,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_start_lb.glb",
+  "name": "A_actor_girl_sprint_start_lb",
+  "source": "/animations/3c/",
+  "duration": 0.9667,
+  "samples": 59,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_start_r.glb",
+  "name": "A_actor_girl_sprint_start_r",
+  "source": "/animations/3c/",
+  "duration": 0.7667,
+  "samples": 47,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_start_rb.glb",
+  "name": "A_actor_girl_sprint_start_rb",
+  "source": "/animations/3c/",
+  "duration": 0.9667,
+  "samples": 59,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_stepon_d_l.glb",
+  "name": "A_actor_girl_sprint_stepon_d_l",
+  "source": "/animations/3c/",
+  "duration": 0.8,
+  "samples": 49,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_stepon_d_r.glb",
+  "name": "A_actor_girl_sprint_stepon_d_r",
+  "source": "/animations/3c/",
+  "duration": 0.8,
+  "samples": 49,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_stepon_u_l.glb",
+  "name": "A_actor_girl_sprint_stepon_u_l",
+  "source": "/animations/3c/",
+  "duration": 0.8,
+  "samples": 49,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_stepon_u_r.glb",
+  "name": "A_actor_girl_sprint_stepon_u_r",
+  "source": "/animations/3c/",
+  "duration": 0.8,
+  "samples": 49,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_to_run_l.glb",
+  "name": "A_actor_girl_sprint_to_run_l",
+  "source": "/animations/3c/",
+  "duration": 1.0,
+  "samples": 61,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_sprint_to_run_r.glb",
+  "name": "A_actor_girl_sprint_to_run_r",
+  "source": "/animations/3c/",
+  "duration": 1.0,
+  "samples": 61,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_bump_l.glb",
+  "name": "A_actor_girl_walk_bump_l",
+  "source": "/animations/3c/",
+  "duration": 1.5667,
+  "samples": 95,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_bump_r.glb",
+  "name": "A_actor_girl_walk_bump_r",
+  "source": "/animations/3c/",
+  "duration": 1.5667,
+  "samples": 95,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_jump_land_heavy_l.glb",
+  "name": "A_actor_girl_walk_jump_land_heavy_l",
+  "source": "/animations/3c/",
+  "duration": 1.3667,
+  "samples": 83,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_jump_land_heavy_r.glb",
+  "name": "A_actor_girl_walk_jump_land_heavy_r",
+  "source": "/animations/3c/",
+  "duration": 1.3667,
+  "samples": 83,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_jump_land_l.glb",
+  "name": "A_actor_girl_walk_jump_land_l",
+  "source": "/animations/3c/",
+  "duration": 1.3667,
+  "samples": 83,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_jump_land_r.glb",
+  "name": "A_actor_girl_walk_jump_land_r",
+  "source": "/animations/3c/",
+  "duration": 1.3667,
+  "samples": 83,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_loop.glb",
+  "name": "A_actor_girl_walk_loop",
+  "source": "/animations/3c/",
+  "duration": 1.0667,
+  "samples": 65,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_walk_loop_d.glb",
+  "name": "A_actor_girl_walk_loop_d",
+  "source": "/animations/3c/",
+  "duration": 1.0667,
+  "samples": 65,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_walk_loop_l.glb",
+  "name": "A_actor_girl_walk_loop_l",
+  "source": "/animations/3c/",
+  "duration": 1.0667,
+  "samples": 65,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_walk_loop_r.glb",
+  "name": "A_actor_girl_walk_loop_r",
+  "source": "/animations/3c/",
+  "duration": 1.0667,
+  "samples": 65,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_walk_loop_sp_01.glb",
+  "name": "A_actor_girl_walk_loop_sp_01",
+  "source": "/animations/3c/",
+  "duration": 1.0667,
+  "samples": 65,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_walk_loop_u.glb",
+  "name": "A_actor_girl_walk_loop_u",
+  "source": "/animations/3c/",
+  "duration": 1.0667,
+  "samples": 65,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_walk_loop_wading.glb",
+  "name": "A_actor_girl_walk_loop_wading",
+  "source": "/animations/3c/",
+  "duration": 1.0667,
+  "samples": 65,
+  "loop": true
+ },
+ {
+  "file": "a_actor_girl_walk_pivot_l.glb",
+  "name": "A_actor_girl_walk_pivot_l",
+  "source": "/animations/3c/",
+  "duration": 1.6667,
+  "samples": 101,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_pivot_r.glb",
+  "name": "A_actor_girl_walk_pivot_r",
+  "source": "/animations/3c/",
+  "duration": 1.6667,
+  "samples": 101,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_quickstop_l.glb",
+  "name": "A_actor_girl_walk_quickstop_l",
+  "source": "/animations/3c/",
+  "duration": 2.5667,
+  "samples": 155,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_quickstop_r.glb",
+  "name": "A_actor_girl_walk_quickstop_r",
+  "source": "/animations/3c/",
+  "duration": 2.5667,
+  "samples": 155,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_start_l_0_r.glb",
+  "name": "A_actor_girl_walk_start_l_0_r",
+  "source": "/animations/3c/",
+  "duration": 1.6667,
+  "samples": 101,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_start_l_180_r.glb",
+  "name": "A_actor_girl_walk_start_l_180_r",
+  "source": "/animations/3c/",
+  "duration": 1.6667,
+  "samples": 101,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_start_l_90_r.glb",
+  "name": "A_actor_girl_walk_start_l_90_r",
+  "source": "/animations/3c/",
+  "duration": 1.6667,
+  "samples": 101,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_start_r_0_l.glb",
+  "name": "A_actor_girl_walk_start_r_0_l",
+  "source": "/animations/3c/",
+  "duration": 1.6667,
+  "samples": 101,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_start_r_180_l.glb",
+  "name": "A_actor_girl_walk_start_r_180_l",
+  "source": "/animations/3c/",
+  "duration": 1.6667,
+  "samples": 101,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_start_r_90_l.glb",
+  "name": "A_actor_girl_walk_start_r_90_l",
+  "source": "/animations/3c/",
+  "duration": 1.6667,
+  "samples": 101,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_stepon_d_l.glb",
+  "name": "A_actor_girl_walk_stepon_d_l",
+  "source": "/animations/3c/",
+  "duration": 1.6,
+  "samples": 97,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_stepon_d_r.glb",
+  "name": "A_actor_girl_walk_stepon_d_r",
+  "source": "/animations/3c/",
+  "duration": 1.6,
+  "samples": 97,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_stepon_u_l.glb",
+  "name": "A_actor_girl_walk_stepon_u_l",
+  "source": "/animations/3c/",
+  "duration": 1.6,
+  "samples": 97,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_stepon_u_r.glb",
+  "name": "A_actor_girl_walk_stepon_u_r",
+  "source": "/animations/3c/",
+  "duration": 1.6,
+  "samples": 97,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_stop_l.glb",
+  "name": "A_actor_girl_walk_stop_l",
+  "source": "/animations/3c/",
+  "duration": 2.5667,
+  "samples": 155,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_stop_r.glb",
+  "name": "A_actor_girl_walk_stop_r",
+  "source": "/animations/3c/",
+  "duration": 2.5667,
+  "samples": 155,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_stop_strafe_l.glb",
+  "name": "A_actor_girl_walk_stop_strafe_l",
+  "source": "/animations/3c/",
+  "duration": 1.6667,
+  "samples": 101,
+  "loop": false
+ },
+ {
+  "file": "a_actor_girl_walk_stop_strafe_r.glb",
+  "name": "A_actor_girl_walk_stop_strafe_r",
+  "source": "/animations/3c/",
+  "duration": 1.6667,
+  "samples": 101,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_air_atk_end.glb",
+  "name": "A_actor_lastrite_battle_air_atk_end",
+  "source": "/animations/battle/",
+  "duration": 4.4333,
+  "samples": 267,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_air_atk_loop.glb",
+  "name": "A_actor_lastrite_battle_air_atk_loop",
+  "source": "/animations/battle/",
+  "duration": 0.6667,
+  "samples": 41,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_battle_air_atk_start.glb",
+  "name": "A_actor_lastrite_battle_air_atk_start",
+  "source": "/animations/battle/",
+  "duration": 1.0667,
+  "samples": 65,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_attack_01.glb",
+  "name": "A_actor_lastrite_battle_attack_01",
+  "source": "/animations/battle/",
+  "duration": 1.9,
+  "samples": 115,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_attack_01_end.glb",
+  "name": "A_actor_lastrite_battle_attack_01_end",
+  "source": "/animations/battle/",
+  "duration": 3.8,
+  "samples": 229,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_attack_02.glb",
+  "name": "A_actor_lastrite_battle_attack_02",
+  "source": "/animations/battle/",
+  "duration": 5.8333,
+  "samples": 351,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_attack_03.glb",
+  "name": "A_actor_lastrite_battle_attack_03",
+  "source": "/animations/battle/",
+  "duration": 7.6667,
+  "samples": 461,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_attack_04.glb",
+  "name": "A_actor_lastrite_battle_attack_04",
+  "source": "/animations/battle/",
+  "duration": 6.0667,
+  "samples": 365,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_blown_end.glb",
+  "name": "A_actor_lastrite_battle_blown_end",
+  "source": "/animations/battle/",
+  "duration": 3.3333,
+  "samples": 201,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_blown_loop.glb",
+  "name": "A_actor_lastrite_battle_blown_loop",
+  "source": "/animations/battle/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_battle_blown_start.glb",
+  "name": "A_actor_lastrite_battle_blown_start",
+  "source": "/animations/battle/",
+  "duration": 0.8667,
+  "samples": 53,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_combo_skill.glb",
+  "name": "A_actor_lastrite_battle_combo_skill",
+  "source": "/animations/battle/",
+  "duration": 7.1833,
+  "samples": 432,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_dead.glb",
+  "name": "A_actor_lastrite_battle_dead",
+  "source": "/animations/battle/",
+  "duration": 2.3667,
+  "samples": 143,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_hit_heavy.glb",
+  "name": "A_actor_lastrite_battle_hit_heavy",
+  "source": "/animations/battle/",
+  "duration": 2.4,
+  "samples": 145,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_hit_whack_l.glb",
+  "name": "A_actor_lastrite_battle_hit_whack_l",
+  "source": "/animations/battle/",
+  "duration": 3.0,
+  "samples": 181,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_hit_whack_r.glb",
+  "name": "A_actor_lastrite_battle_hit_whack_r",
+  "source": "/animations/battle/",
+  "duration": 3.0,
+  "samples": 181,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_loop.glb",
+  "name": "A_actor_lastrite_battle_loop",
+  "source": "/animations/battle/",
+  "duration": 2.3333,
+  "samples": 141,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_battle_normal_skill_01.glb",
+  "name": "A_actor_lastrite_battle_normal_skill_01",
+  "source": "/animations/battle/",
+  "duration": 6.2667,
+  "samples": 377,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_normal_skill_02.glb",
+  "name": "A_actor_lastrite_battle_normal_skill_02",
+  "source": "/animations/battle/",
+  "duration": 4.8833,
+  "samples": 294,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_power_attack.glb",
+  "name": "A_actor_lastrite_battle_power_attack",
+  "source": "/animations/battle/",
+  "duration": 5.8667,
+  "samples": 353,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_skill_ult.glb",
+  "name": "A_actor_lastrite_battle_skill_ult",
+  "source": "/animations/battle/",
+  "duration": 12.0,
+  "samples": 721,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_to_idle.glb",
+  "name": "A_actor_lastrite_battle_to_idle",
+  "source": "/animations/battle/",
+  "duration": 4.3333,
+  "samples": 261,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_walk_stop_l.glb",
+  "name": "A_actor_lastrite_battle_walk_stop_l",
+  "source": "/animations/battle/",
+  "duration": 1.2,
+  "samples": 73,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_battle_walk_stop_r.glb",
+  "name": "A_actor_lastrite_battle_walk_stop_r",
+  "source": "/animations/battle/",
+  "duration": 1.2,
+  "samples": 73,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_dialog_state_idle_loop.glb",
+  "name": "A_actor_lastrite_dialog_state_idle_loop",
+  "source": "/animations/dialog/",
+  "duration": 2.0,
+  "samples": 121,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_dialog_virtual_single_idle_nod.glb",
+  "name": "A_actor_lastrite_dialog_virtual_single_idle_nod",
+  "source": "/animations/dialog/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_dialog_virtual_state_earphone_end.glb",
+  "name": "A_actor_lastrite_dialog_virtual_state_earphone_end",
+  "source": "/animations/dialog/",
+  "duration": 3.4333,
+  "samples": 207,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_dialog_virtual_state_earphone_loop.glb",
+  "name": "A_actor_lastrite_dialog_virtual_state_earphone_loop",
+  "source": "/animations/dialog/",
+  "duration": 5.25,
+  "samples": 316,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_dialog_virtual_state_earphone_start.glb",
+  "name": "A_actor_lastrite_dialog_virtual_state_earphone_start",
+  "source": "/animations/dialog/",
+  "duration": 1.4167,
+  "samples": 86,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_gacha.glb",
+  "name": "A_actor_lastrite_gacha",
+  "source": "/animations/ui/",
+  "duration": 10.2833,
+  "samples": 618,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_hair_roll.glb",
+  "name": "A_actor_lastrite_hair_roll",
+  "source": "",
+  "duration": 0.1667,
+  "samples": 11,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_hair_yaw_d.glb",
+  "name": "A_actor_lastrite_hair_yaw_d",
+  "source": "",
+  "duration": 0.1667,
+  "samples": 11,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_hair_yaw_m.glb",
+  "name": "A_actor_lastrite_hair_yaw_m",
+  "source": "",
+  "duration": 0.1667,
+  "samples": 11,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_hair_yaw_u.glb",
+  "name": "A_actor_lastrite_hair_yaw_u",
+  "source": "",
+  "duration": 0.1667,
+  "samples": 11,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_idle_to_battle.glb",
+  "name": "A_actor_lastrite_idle_to_battle",
+  "source": "/animations/battle/",
+  "duration": 3.6667,
+  "samples": 221,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_idle_to_relax.glb",
+  "name": "A_actor_lastrite_idle_to_relax",
+  "source": "/animations/3c/",
+  "duration": 3.3333,
+  "samples": 201,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_bomb_end.glb",
+  "name": "A_actor_lastrite_interact_bomb_end",
+  "source": "/animations/interact/",
+  "duration": 2.2833,
+  "samples": 138,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_bomb_pose.glb",
+  "name": "A_actor_lastrite_interact_bomb_pose",
+  "source": "/animations/interact/",
+  "duration": 0.0167,
+  "samples": 2,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_interact_bomb_start.glb",
+  "name": "A_actor_lastrite_interact_bomb_start",
+  "source": "/animations/interact/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_camera_01.glb",
+  "name": "A_actor_lastrite_interact_camera_01",
+  "source": "/animations/interact/",
+  "duration": 2.0,
+  "samples": 121,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_interact_operate_end.glb",
+  "name": "A_actor_lastrite_interact_operate_end",
+  "source": "/animations/interact/",
+  "duration": 1.8333,
+  "samples": 111,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_operate_loop.glb",
+  "name": "A_actor_lastrite_interact_operate_loop",
+  "source": "/animations/interact/",
+  "duration": 2.0,
+  "samples": 121,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_interact_operate_start.glb",
+  "name": "A_actor_lastrite_interact_operate_start",
+  "source": "/animations/interact/",
+  "duration": 1.5,
+  "samples": 91,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_receive_gift.glb",
+  "name": "A_actor_lastrite_interact_receive_gift",
+  "source": "/animations/interact/",
+  "duration": 8.6667,
+  "samples": 521,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_rope_d_end.glb",
+  "name": "A_actor_lastrite_interact_rope_d_end",
+  "source": "/animations/interact/",
+  "duration": 2.2833,
+  "samples": 138,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_rope_end.glb",
+  "name": "A_actor_lastrite_interact_rope_end",
+  "source": "/animations/interact/",
+  "duration": 2.7333,
+  "samples": 165,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_rope_loop.glb",
+  "name": "A_actor_lastrite_interact_rope_loop",
+  "source": "/animations/interact/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_interact_rope_start.glb",
+  "name": "A_actor_lastrite_interact_rope_start",
+  "source": "/animations/interact/",
+  "duration": 5.2667,
+  "samples": 317,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_sit_end.glb",
+  "name": "A_actor_lastrite_interact_sit_end",
+  "source": "/animations/interact/",
+  "duration": 3.3333,
+  "samples": 201,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_sit_loop.glb",
+  "name": "A_actor_lastrite_interact_sit_loop",
+  "source": "/animations/interact/",
+  "duration": 3.5667,
+  "samples": 215,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_interact_sit_sp.glb",
+  "name": "A_actor_lastrite_interact_sit_sp",
+  "source": "/animations/interact/",
+  "duration": 8.5,
+  "samples": 511,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_sit_start.glb",
+  "name": "A_actor_lastrite_interact_sit_start",
+  "source": "/animations/interact/",
+  "duration": 3.0,
+  "samples": 181,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_thinkship_end.glb",
+  "name": "A_actor_lastrite_interact_thinkship_end",
+  "source": "/animations/interact/",
+  "duration": 1.9833,
+  "samples": 120,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_thinkship_loop.glb",
+  "name": "A_actor_lastrite_interact_thinkship_loop",
+  "source": "/animations/interact/",
+  "duration": 4.9167,
+  "samples": 296,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_interact_thinkship_start.glb",
+  "name": "A_actor_lastrite_interact_thinkship_start",
+  "source": "/animations/interact/",
+  "duration": 2.3333,
+  "samples": 141,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_touch_end.glb",
+  "name": "A_actor_lastrite_interact_touch_end",
+  "source": "/animations/interact/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_touch_loop.glb",
+  "name": "A_actor_lastrite_interact_touch_loop",
+  "source": "/animations/interact/",
+  "duration": 1.3333,
+  "samples": 81,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_interact_touch_start.glb",
+  "name": "A_actor_lastrite_interact_touch_start",
+  "source": "/animations/interact/",
+  "duration": 0.8667,
+  "samples": 53,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_zipline_loop.glb",
+  "name": "A_actor_lastrite_interact_zipline_loop",
+  "source": "/animations/interact/",
+  "duration": 1.5,
+  "samples": 91,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_interact_zipline_sp_01.glb",
+  "name": "A_actor_lastrite_interact_zipline_sp_01",
+  "source": "/animations/interact/",
+  "duration": 6.0,
+  "samples": 361,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_zipline_sp_02.glb",
+  "name": "A_actor_lastrite_interact_zipline_sp_02",
+  "source": "/animations/interact/",
+  "duration": 6.0,
+  "samples": 361,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_zipline_start.glb",
+  "name": "A_actor_lastrite_interact_zipline_start",
+  "source": "/animations/interact/",
+  "duration": 1.1667,
+  "samples": 71,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_zipline_startup_b.glb",
+  "name": "A_actor_lastrite_interact_zipline_startup_b",
+  "source": "/animations/interact/",
+  "duration": 1.5,
+  "samples": 91,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_zipline_startup_end.glb",
+  "name": "A_actor_lastrite_interact_zipline_startup_end",
+  "source": "/animations/interact/",
+  "duration": 1.0,
+  "samples": 61,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_zipline_startup_f.glb",
+  "name": "A_actor_lastrite_interact_zipline_startup_f",
+  "source": "/animations/interact/",
+  "duration": 1.5,
+  "samples": 91,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_interact_zipline_startup_loop.glb",
+  "name": "A_actor_lastrite_interact_zipline_startup_loop",
+  "source": "/animations/interact/",
+  "duration": 3.0,
+  "samples": 181,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_interact_zipline_stop.glb",
+  "name": "A_actor_lastrite_interact_zipline_stop",
+  "source": "/animations/interact/",
+  "duration": 1.5,
+  "samples": 91,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_relax_loop.glb",
+  "name": "A_actor_lastrite_relax_loop",
+  "source": "/animations/3c/",
+  "duration": 2.0,
+  "samples": 121,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_relax_react.glb",
+  "name": "A_actor_lastrite_relax_react",
+  "source": "/animations/3c/",
+  "duration": 12.0333,
+  "samples": 723,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_relax_sp_01.glb",
+  "name": "A_actor_lastrite_relax_sp_01",
+  "source": "/animations/3c/",
+  "duration": 7.8333,
+  "samples": 471,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_relax_sp_02.glb",
+  "name": "A_actor_lastrite_relax_sp_02",
+  "source": "/animations/3c/",
+  "duration": 13.8333,
+  "samples": 831,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_sprint_dash_l.glb",
+  "name": "A_actor_lastrite_sprint_dash_l",
+  "source": "/animations/3c/",
+  "duration": 0.9,
+  "samples": 55,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_sprint_dash_r.glb",
+  "name": "A_actor_lastrite_sprint_dash_r",
+  "source": "/animations/3c/",
+  "duration": 0.9,
+  "samples": 55,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_sprint_stop_l.glb",
+  "name": "A_actor_lastrite_sprint_stop_l",
+  "source": "/animations/3c/",
+  "duration": 3.9167,
+  "samples": 236,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_sprint_stop_r.glb",
+  "name": "A_actor_lastrite_sprint_stop_r",
+  "source": "/animations/3c/",
+  "duration": 3.9167,
+  "samples": 236,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_t_pose.glb",
+  "name": "A_actor_lastrite_t_pose",
+  "source": "",
+  "duration": 0.0167,
+  "samples": 2,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_ui_equip_to_overview.glb",
+  "name": "A_actor_lastrite_ui_equip_to_overview",
+  "source": "/animations/ui/",
+  "duration": 4.55,
+  "samples": 274,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_ui_idle_to_relax.glb",
+  "name": "A_actor_lastrite_ui_idle_to_relax",
+  "source": "/animations/ui/",
+  "duration": 3.3333,
+  "samples": 201,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_ui_overview_equip_loop.glb",
+  "name": "A_actor_lastrite_ui_overview_equip_loop",
+  "source": "/animations/ui/",
+  "duration": 2.3667,
+  "samples": 143,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_ui_overview_loop_01.glb",
+  "name": "A_actor_lastrite_ui_overview_loop_01",
+  "source": "/animations/ui/",
+  "duration": 2.5,
+  "samples": 151,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_ui_overview_skill_loop.glb",
+  "name": "A_actor_lastrite_ui_overview_skill_loop",
+  "source": "/animations/ui/",
+  "duration": 2.6667,
+  "samples": 161,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_ui_overview_start_01.glb",
+  "name": "A_actor_lastrite_ui_overview_start_01",
+  "source": "/animations/ui/",
+  "duration": 10.2833,
+  "samples": 618,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_ui_overview_to_equip.glb",
+  "name": "A_actor_lastrite_ui_overview_to_equip",
+  "source": "/animations/ui/",
+  "duration": 5.0,
+  "samples": 301,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_ui_overview_to_skill.glb",
+  "name": "A_actor_lastrite_ui_overview_to_skill",
+  "source": "/animations/ui/",
+  "duration": 3.3333,
+  "samples": 201,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_ui_overview_to_upgrade.glb",
+  "name": "A_actor_lastrite_ui_overview_to_upgrade",
+  "source": "/animations/ui/",
+  "duration": 1.9333,
+  "samples": 117,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_ui_overview_to_weapon.glb",
+  "name": "A_actor_lastrite_ui_overview_to_weapon",
+  "source": "/animations/ui/",
+  "duration": 3.35,
+  "samples": 202,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_ui_overview_upgrade_loop.glb",
+  "name": "A_actor_lastrite_ui_overview_upgrade_loop",
+  "source": "/animations/ui/",
+  "duration": 2.5,
+  "samples": 151,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_ui_overview_weapon_loop.glb",
+  "name": "A_actor_lastrite_ui_overview_weapon_loop",
+  "source": "/animations/ui/",
+  "duration": 2.6667,
+  "samples": 161,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_ui_relax_loop.glb",
+  "name": "A_actor_lastrite_ui_relax_loop",
+  "source": "/animations/ui/",
+  "duration": 2.0,
+  "samples": 121,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_ui_relax_react.glb",
+  "name": "A_actor_lastrite_ui_relax_react",
+  "source": "/animations/ui/",
+  "duration": 12.0333,
+  "samples": 723,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_ui_relax_sp_01.glb",
+  "name": "A_actor_lastrite_ui_relax_sp_01",
+  "source": "/animations/ui/",
+  "duration": 7.8333,
+  "samples": 471,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_ui_relax_sp_02.glb",
+  "name": "A_actor_lastrite_ui_relax_sp_02",
+  "source": "/animations/ui/",
+  "duration": 13.8333,
+  "samples": 831,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_ui_skill_to_overview.glb",
+  "name": "A_actor_lastrite_ui_skill_to_overview",
+  "source": "/animations/ui/",
+  "duration": 7.1667,
+  "samples": 431,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_ui_upgrade_to_overview.glb",
+  "name": "A_actor_lastrite_ui_upgrade_to_overview",
+  "source": "/animations/ui/",
+  "duration": 1.8833,
+  "samples": 114,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_ui_weapon_to_equip_01.glb",
+  "name": "A_actor_lastrite_ui_weapon_to_equip_01",
+  "source": "/animations/ui/",
+  "duration": 3.0,
+  "samples": 181,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_ui_weapon_to_overview.glb",
+  "name": "A_actor_lastrite_ui_weapon_to_overview",
+  "source": "/animations/ui/",
+  "duration": 5.75,
+  "samples": 346,
+  "loop": false
+ },
+ {
+  "file": "a_actor_lastrite_uiteam_idle_01.glb",
+  "name": "A_actor_lastrite_uiteam_idle_01",
+  "source": "/animations/ui/",
+  "duration": 2.5,
+  "samples": 151,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_uiteam_idle_02.glb",
+  "name": "A_actor_lastrite_uiteam_idle_02",
+  "source": "/animations/ui/",
+  "duration": 2.5,
+  "samples": 151,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_uiteam_idle_03.glb",
+  "name": "A_actor_lastrite_uiteam_idle_03",
+  "source": "/animations/ui/",
+  "duration": 2.5,
+  "samples": 151,
+  "loop": true
+ },
+ {
+  "file": "a_actor_lastrite_uiteam_idle_04.glb",
+  "name": "A_actor_lastrite_uiteam_idle_04",
+  "source": "/animations/ui/",
+  "duration": 2.5,
+  "samples": 151,
+  "loop": true
+ }
+]

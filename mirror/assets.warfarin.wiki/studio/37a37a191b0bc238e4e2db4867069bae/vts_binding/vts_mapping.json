@@ -1,0 +1,55 @@
+{
+  "bone": "Head_Local",
+  "fallbackBones": ["Head_Local", "Head", "head", "Neck", "neck", "Root"],
+  "head": {
+    "enabled": true,
+    "maxRad": 0.75,
+    "deadzone": 1.0,
+    "smoothing": 0.35,
+    "yaw":   { "param": "angleX", "axis": "y", "scale": 0.017453292519943295, "invert": false },
+    "pitch": { "param": "angleY", "axis": "x", "scale": 0.017453292519943295, "invert": true },
+    "roll":  { "param": "angleZ", "axis": "z", "scale": 0.017453292519943295, "invert": false }
+  },
+  "bodySway": {
+    "enabled": true,
+    "range": 0.04,
+    "gain": 1.0,
+    "smoothing": 0.3,
+    "invert": false
+  },
+  "lean": {
+    "enabled": false,
+    "x": { "param": "posX", "scale": 0.004, "invert": false },
+    "y": { "param": "posY", "scale": 0.004, "invert": false }
+  },
+  "eyes": {
+    "enabled": true,
+    "leftParams": ["EyeOpenLeft", "EyeLeftOpen", "EyeOpen"],
+    "rightParams": ["EyeOpenRight", "EyeRightOpen", "EyeOpen"],
+    "swap": false,
+    "smoothing": 0.5,
+    "minDelta": 0.004,
+    "openMin": 0,
+    "openMax": 1
+  },
+  "mouth": {
+    "enabled": true,
+    "mode": "blend",
+    "smoothing": 0.4,
+    "minDelta": 0.004,
+    "deadzone": 0.02,
+    "maxSum": 1.0,
+    "open":   { "params": ["MouthOpen", "JawOpen", "MouthOpenY"], "gain": 1.6, "min": 0, "max": 1, "invert": false },
+    "wide":   { "params": ["MouthWide", "MouthStretchLeft", "MouthStretchRight"], "gain": 0.8, "invert": false },
+    "pucker": { "params": ["MouthPucker", "MouthFunnel"], "gain": 1.0, "invert": false },
+    "smile":  { "params": ["MouthSmile", "MouthSmileLeft", "MouthSmileRight"], "gain": 0.9, "invert": false },
+    "x":      { "params": ["MouthX", "JawX"], "gain": 0.8, "invert": false },
+    "y":      { "params": ["MouthY", "JawZ"], "gain": 0.5, "invert": false }
+  },
+  "expression": {
+    "enabled": false,
+    "note": "模型无 morph target、无面部骨骼，表情参数暂禁用"
+  },
+  "vts": { "port": 8001, "pollMs": 33 },
+  "debug": false
+}

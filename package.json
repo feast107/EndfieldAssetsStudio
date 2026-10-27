@@ -1,0 +1,43 @@
+{
+  "name": "endfield-model-viewer",
+  "productName": "EndfieldViewer",
+  "version": "1.0.0",
+  "description": "Endfield 本地模型预览器（Electron 便携版，可整体移动分发）",
+  "main": "electron/main.js",
+  "author": "feast",
+  "license": "MIT",
+  "scripts": {
+    "assets": "node build/prepare-assets.mjs",
+    "start": "electron .",
+    "dist": "node build/prepare-assets.mjs && electron-builder --win dir",
+    "dist:zip": "node build/prepare-assets.mjs && electron-builder --win zip"
+  },
+  "build": {
+    "appId": "wiki.warfarin.endfield.viewer",
+    "productName": "EndfieldViewer",
+    "asar": true,
+    "files": [
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/studio",
+        "to": "studio"
+      }
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "electron/build-resources"
+    },
+    "win": {
+      "target": [
+        "dir"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.18.0"
+  }
+}

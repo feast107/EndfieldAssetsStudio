@@ -1,0 +1,13 @@
+{
+	"name": "Warfarin Studio",
+	"short_name": "Warfarin Studio",
+	"description": "Unofficial web-based Arknights: Endfield 3D model and animation viewer for characters, weapons, enemies and facilities.",
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#18181b",
+	"theme_color": "#18181b",
+	"icons": [
+		{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+	]
+}

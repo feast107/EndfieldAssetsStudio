@@ -1,0 +1,4272 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "file": "1.glb",
+   "mount": null,
+   "kind": "effect",
+   "effect": {
+    "name": "P_fxui_lastrite_relax_sp_02",
+    "states": [
+     "Base Layer.Relax.SP2"
+    ],
+    "finishWhenExit": true,
+    "stationary": false,
+    "loopClip": false,
+    "endClip": false
+   },
+   "materials": [
+    {
+     "node": 12,
+     "name": "transform (1)",
+     "slot": 0,
+     "material": "M_fx_ui_lastrite_hua_904",
+     "curves": [
+      {
+       "property": "_DissolveScheduleOffset",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         1.0
+        ],
+        [
+         3.3333,
+         1.0
+        ],
+        [
+         3.3667,
+         0.9912
+        ],
+        [
+         3.4,
+         0.9666
+        ],
+        [
+         3.4333,
+         0.9292
+        ],
+        [
+         3.4667,
+         0.8818
+        ],
+        [
+         3.5,
+         0.8272
+        ],
+        [
+         3.5333,
+         0.7684
+        ],
+        [
+         3.5667,
+         0.7082
+        ],
+        [
+         3.6,
+         0.6495
+        ],
+        [
+         3.6333,
+         0.5951
+        ],
+        [
+         3.6667,
+         0.5479
+        ],
+        [
+         3.7,
+         0.5109
+        ],
+        [
+         3.7333,
+         0.0
+        ],
+        [
+         13.5,
+         0.0
+        ]
+       ]
+      },
+      {
+       "property": "_MaskTex_ST",
+       "component": "w",
+       "points": [
+        [
+         0.0,
+         0.1
+        ],
+        [
+         3.7333,
+         0.1
+        ],
+        [
+         3.7667,
+         0.1421
+        ],
+        [
+         3.8,
+         0.1819
+        ],
+        [
+         3.8333,
+         0.2197
+        ],
+        [
+         3.8667,
+         0.2559
+        ],
+        [
+         3.9,
+         0.2906
+        ],
+        [
+         3.9333,
+         0.3243
+        ],
+        [
+         3.9667,
+         0.3571
+        ],
+        [
+         4.0,
+         0.3894
+        ],
+        [
+         4.0667,
+         0.4534
+        ],
+        [
+         4.1,
+         0.4858
+        ],
+        [
+         4.1333,
+         0.5187
+        ],
+        [
+         4.1667,
+         0.5524
+        ],
+        [
+         4.2,
+         0.5874
+        ],
+        [
+         4.2333,
+         0.6237
+        ],
+        [
+         4.2667,
+         0.6618
+        ],
+        [
+         4.3,
+         0.7018
+        ],
+        [
+         4.3333,
+         1.0
+        ],
+        [
+         13.5,
+         1.0
+        ]
+       ]
+      },
+      {
+       "property": "_TintColorAlpha",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         1.5
+        ],
+        [
+         4.3333,
+         1.5
+        ],
+        [
+         4.3667,
+         1.458
+        ],
+        [
+         4.4,
+         1.344
+        ],
+        [
+         4.4333,
+         1.176
+        ],
+        [
+         4.4667,
+         0.972
+        ],
+        [
+         4.5333,
+         0.528
+        ],
+        [
+         4.5667,
+         0.324
+        ],
+        [
+         4.6,
+         0.156
+        ],
+        [
+         4.6333,
+         0.042
+        ],
+        [
+         4.6667,
+         0.0
+        ],
+        [
+         13.5,
+         0.0
+        ]
+       ]
+      },
+      {
+       "property": "_MaskTex_ST",
+       "component": "x",
+       "points": [
+        [
+         0.0,
+         1.0
+        ]
+       ]
+      },
+      {
+       "property": "_MaskTex_ST",
+       "component": "y",
+       "points": [
+        [
+         0.0,
+         1.0
+        ]
+       ]
+      },
+      {
+       "property": "_MaskTex_ST",
+       "component": "z",
+       "points": [
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "meshes": [
+    [
+     "P_fxui_lastrite_relax_sp_02",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "S_fx_lastrite_hua_01"
+    ],
+    [
+     "P_fxui_lastrite_relax_sp_02",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "S_fx_lastrite_hua_03"
+    ],
+    [
+     "P_fxui_lastrite_relax_sp_02",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "S_fx_lastrite_hua_02"
+    ],
+    [
+     "P_fxui_lastrite_relax_sp_02",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "yuanhua",
+     "S_fx_lastrite_hua_01"
+    ],
+    [
+     "P_fxui_lastrite_relax_sp_02",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "transform (1)"
+    ],
+    [
+     "P_fxui_lastrite_relax_sp_02",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "S_fx_lastrite_hua_04"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "file": "2.glb",
+   "mount": null,
+   "kind": "effect",
+   "effect": {
+    "name": "P_fxui_lastrite_relax_sp_02_1",
+    "states": [
+     "Base Layer.Relax.SP2"
+    ],
+    "finishWhenExit": true,
+    "stationary": false,
+    "loopClip": false,
+    "endClip": false
+   },
+   "materials": [
+    {
+     "node": 4,
+     "name": "transform",
+     "slot": 0,
+     "material": "M_fx_ui_lastrite_hua_904_1",
+     "curves": [
+      {
+       "property": "_TintColor",
+       "component": "a",
+       "points": [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         7.2667,
+         0.0
+        ],
+        [
+         7.3,
+         0.0002
+        ],
+        [
+         7.3333,
+         0.0007
+        ],
+        [
+         7.3667,
+         0.0019
+        ],
+        [
+         7.4,
+         0.0038
+        ],
+        [
+         7.4333,
+         0.0068
+        ],
+        [
+         7.4667,
+         0.011
+        ],
+        [
+         7.5,
+         0.0167
+        ],
+        [
+         7.5333,
+         0.0241
+        ],
+        [
+         7.5667,
+         0.0333
+        ],
+        [
+         7.6,
+         0.0447
+        ],
+        [
+         7.6333,
+         0.0583
+        ],
+        [
+         7.6667,
+         0.0745
+        ],
+        [
+         7.7,
+         0.229
+        ],
+        [
+         7.7333,
+         0.546
+        ],
+        [
+         7.7667,
+         0.8587
+        ],
+        [
+         7.8,
+         1.0
+        ],
+        [
+         13.5,
+         1.0
+        ]
+       ]
+      },
+      {
+       "property": "_TintColor",
+       "component": "r",
+       "points": [
+        [
+         0.0,
+         1.0
+        ]
+       ]
+      },
+      {
+       "property": "_TintColor",
+       "component": "g",
+       "points": [
+        [
+         0.0,
+         1.0
+        ]
+       ]
+      },
+      {
+       "property": "_TintColor",
+       "component": "b",
+       "points": [
+        [
+         0.0,
+         1.0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "meshes": [
+    [
+     "P_fxui_lastrite_relax_sp_02_1",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "transform"
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "file": "3.glb",
+   "mount": "Bip001_HeadNub",
+   "kind": "effect",
+   "effect": {
+    "name": "P_fxui_lastrite_ui_overview_start_01_01",
+    "states": [
+     "Base Layer.Overview.FromOveview"
+    ],
+    "finishWhenExit": true,
+    "stationary": false,
+    "loopClip": false,
+    "endClip": false
+   },
+   "materials": [
+    {
+     "node": 2,
+     "name": "head",
+     "slot": 0,
+     "material": "M_fx_ui_lastrite_head_901",
+     "curves": [
+      {
+       "property": "_DissolveScheduleOffset",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         0.84
+        ],
+        [
+         0.1667,
+         0.84
+        ],
+        [
+         0.2,
+         0.8012
+        ],
+        [
+         0.2333,
+         0.7656
+        ],
+        [
+         0.2667,
+         0.7333
+        ],
+        [
+         0.3,
+         0.7042
+        ],
+        [
+         0.3333,
+         0.6782
+        ],
+        [
+         0.3667,
+         0.6554
+        ],
+        [
+         0.4,
+         0.6356
+        ],
+        [
+         0.4333,
+         0.6188
+        ],
+        [
+         0.4667,
+         0.6049
+        ],
+        [
+         0.5,
+         0.594
+        ],
+        [
+         0.5333,
+         0.586
+        ],
+        [
+         0.5667,
+         0.5796
+        ],
+        [
+         0.6,
+         0.5736
+        ],
+        [
+         0.6333,
+         0.5679
+        ],
+        [
+         0.6667,
+         0.5627
+        ],
+        [
+         0.7,
+         0.5578
+        ],
+        [
+         0.7333,
+         0.5532
+        ],
+        [
+         0.7667,
+         0.549
+        ],
+        [
+         0.8,
+         0.5451
+        ],
+        [
+         0.8333,
+         0.5414
+        ],
+        [
+         0.8667,
+         0.5381
+        ],
+        [
+         0.9,
+         0.5351
+        ],
+        [
+         0.9333,
+         0.5323
+        ],
+        [
+         0.9667,
+         0.5298
+        ],
+        [
+         1.0,
+         0.5276
+        ],
+        [
+         1.0333,
+         0.5256
+        ],
+        [
+         1.0667,
+         0.5238
+        ],
+        [
+         1.1,
+         0.5222
+        ],
+        [
+         1.1333,
+         0.5208
+        ],
+        [
+         1.1667,
+         0.5196
+        ],
+        [
+         1.2,
+         0.5185
+        ],
+        [
+         1.2333,
+         0.5177
+        ],
+        [
+         1.2667,
+         0.5169
+        ],
+        [
+         1.3,
+         0.5164
+        ],
+        [
+         1.3333,
+         0.5159
+        ],
+        [
+         3.5333,
+         0.5151
+        ],
+        [
+         3.5667,
+         0.5153
+        ],
+        [
+         3.6,
+         0.5157
+        ],
+        [
+         3.6333,
+         0.5162
+        ],
+        [
+         3.6667,
+         0.5169
+        ],
+        [
+         3.7,
+         0.5178
+        ],
+        [
+         3.7333,
+         0.5189
+        ],
+        [
+         3.7667,
+         0.5201
+        ],
+        [
+         3.8,
+         0.5216
+        ],
+        [
+         3.8333,
+         0.5233
+        ],
+        [
+         3.8667,
+         0.5251
+        ],
+        [
+         3.9,
+         0.5272
+        ],
+        [
+         3.9333,
+         0.5296
+        ],
+        [
+         3.9667,
+         0.5321
+        ],
+        [
+         4.0,
+         0.5349
+        ],
+        [
+         4.0333,
+         0.538
+        ],
+        [
+         4.0667,
+         0.5413
+        ],
+        [
+         4.1,
+         0.5449
+        ],
+        [
+         4.1333,
+         0.5487
+        ],
+        [
+         4.1667,
+         0.5528
+        ],
+        [
+         4.2,
+         0.5572
+        ],
+        [
+         4.2333,
+         0.5619
+        ],
+        [
+         4.2667,
+         0.5669
+        ],
+        [
+         4.3,
+         0.5722
+        ],
+        [
+         4.3333,
+         0.5778
+        ],
+        [
+         4.3667,
+         0.5837
+        ],
+        [
+         4.4,
+         0.5899
+        ],
+        [
+         4.4333,
+         0.5965
+        ],
+        [
+         4.4667,
+         0.6034
+        ],
+        [
+         4.5,
+         0.6107
+        ],
+        [
+         4.5333,
+         0.6183
+        ],
+        [
+         4.5667,
+         0.6263
+        ],
+        [
+         4.6,
+         0.6347
+        ],
+        [
+         4.6333,
+         0.6434
+        ],
+        [
+         4.6667,
+         0.6525
+        ],
+        [
+         4.7,
+         0.662
+        ],
+        [
+         4.7333,
+         0.6719
+        ],
+        [
+         4.7667,
+         0.6822
+        ],
+        [
+         4.8,
+         0.6929
+        ],
+        [
+         4.8333,
+         0.7041
+        ],
+        [
+         4.8667,
+         0.7156
+        ],
+        [
+         4.9,
+         0.7276
+        ],
+        [
+         4.9333,
+         0.7401
+        ],
+        [
+         4.9667,
+         0.7529
+        ],
+        [
+         5.0,
+         0.7663
+        ],
+        [
+         5.0333,
+         0.7801
+        ],
+        [
+         5.0667,
+         0.7943
+        ],
+        [
+         5.1,
+         0.8091
+        ],
+        [
+         5.1333,
+         0.8243
+        ],
+        [
+         5.1667,
+         0.84
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "meshes": [
+    [
+     "P_fxui_lastrite_ui_overview_start_01_01",
+     "all",
+     "head"
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "file": "4.glb",
+   "mount": null,
+   "kind": "effect",
+   "effect": {
+    "name": "P_fxui_lastrite_ui_overview_to_skill_01_1",
+    "states": [
+     "Base Layer.Skill.FromOverview"
+    ],
+    "finishWhenExit": true,
+    "stationary": false,
+    "loopClip": false,
+    "endClip": false
+   },
+   "materials": [
+    {
+     "node": 8,
+     "name": "transform (1)",
+     "slot": 0,
+     "material": "M_fx_ui_lastrite_hua_904_2",
+     "curves": [
+      {
+       "property": "_DissolveScheduleOffset",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         1.0
+        ],
+        [
+         1.3333,
+         1.0
+        ],
+        [
+         1.3667,
+         0.9523
+        ],
+        [
+         1.4,
+         0.9062
+        ],
+        [
+         1.4333,
+         0.8619
+        ],
+        [
+         1.4667,
+         0.8195
+        ],
+        [
+         1.5,
+         0.7793
+        ],
+        [
+         1.5333,
+         0.7414
+        ],
+        [
+         1.5667,
+         0.7059
+        ],
+        [
+         1.6,
+         0.6731
+        ],
+        [
+         1.6333,
+         0.643
+        ],
+        [
+         1.6667,
+         0.616
+        ],
+        [
+         1.7,
+         0.5921
+        ],
+        [
+         1.7333,
+         0.5715
+        ],
+        [
+         1.7667,
+         0.5544
+        ],
+        [
+         1.8,
+         0.5409
+        ],
+        [
+         1.8333,
+         0.5313
+        ],
+        [
+         1.8667,
+         0.5257
+        ],
+        [
+         1.9,
+         0.5222
+        ],
+        [
+         1.9333,
+         0.5189
+        ],
+        [
+         1.9667,
+         0.5158
+        ],
+        [
+         2.0,
+         0.5128
+        ],
+        [
+         2.0333,
+         0.51
+        ],
+        [
+         2.0667,
+         0.5074
+        ],
+        [
+         2.1,
+         0.5049
+        ],
+        [
+         2.1333,
+         0.5026
+        ],
+        [
+         2.1667,
+         0.5004
+        ],
+        [
+         2.2,
+         0.4984
+        ],
+        [
+         2.2333,
+         0.4965
+        ],
+        [
+         2.2667,
+         0.4947
+        ],
+        [
+         2.3,
+         0.4931
+        ],
+        [
+         2.3333,
+         0.4915
+        ],
+        [
+         2.3667,
+         0.4901
+        ],
+        [
+         2.4,
+         0.4889
+        ],
+        [
+         2.4333,
+         0.4877
+        ],
+        [
+         31.0,
+         0.48
+        ]
+       ]
+      },
+      {
+       "property": "_TintColorAlpha",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         1.5
+        ],
+        [
+         1.5,
+         1.5
+        ],
+        [
+         1.5333,
+         1.3681
+        ],
+        [
+         1.5667,
+         1.2531
+        ],
+        [
+         1.6,
+         1.1537
+        ],
+        [
+         1.6333,
+         1.0683
+        ],
+        [
+         1.6667,
+         0.9958
+        ],
+        [
+         1.7,
+         0.9346
+        ],
+        [
+         1.7333,
+         0.8833
+        ],
+        [
+         1.7667,
+         0.8407
+        ],
+        [
+         1.8,
+         0.8052
+        ],
+        [
+         1.8333,
+         0.7755
+        ],
+        [
+         1.8667,
+         0.7502
+        ],
+        [
+         1.9,
+         0.7279
+        ],
+        [
+         1.9333,
+         0.7072
+        ],
+        [
+         1.9667,
+         0.6867
+        ],
+        [
+         2.0,
+         0.6651
+        ],
+        [
+         2.0333,
+         0.6409
+        ],
+        [
+         2.0667,
+         0.6128
+        ],
+        [
+         2.1,
+         0.5793
+        ],
+        [
+         2.1333,
+         0.539
+        ],
+        [
+         2.1667,
+         0.4025
+        ],
+        [
+         2.2,
+         0.2912
+        ],
+        [
+         2.2333,
+         0.2027
+        ],
+        [
+         2.2667,
+         0.1342
+        ],
+        [
+         2.3,
+         0.0832
+        ],
+        [
+         2.3333,
+         0.0471
+        ],
+        [
+         2.3667,
+         0.0234
+        ],
+        [
+         2.4,
+         0.0094
+        ],
+        [
+         2.4333,
+         0.0025
+        ],
+        [
+         2.4667,
+         0.0003
+        ],
+        [
+         2.5,
+         0.0
+        ],
+        [
+         31.0,
+         0.0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "meshes": [
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_1",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "S_fx_lastrite_hua_01"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_1",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "S_fx_lastrite_hua_03"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_1",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "S_fx_lastrite_hua_04"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_1",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "transform (1)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_1",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "S_fx_lastrite_hua_02"
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "file": "5.glb",
+   "mount": null,
+   "kind": "effect",
+   "effect": {
+    "name": "P_fxui_lastrite_ui_overview_to_skill_01_2",
+    "states": [
+     "Base Layer.Skill.SkillIdle"
+    ],
+    "finishWhenExit": true,
+    "stationary": false,
+    "loopClip": false,
+    "endClip": false
+   },
+   "materials": [],
+   "meshes": [
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_2",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "S_fx_lastrite_hua_02"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_2",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "S_fx_lastrite_hua_04"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_2",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "S_fx_lastrite_hua_03"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_2",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "S_fx_lastrite_hua_01"
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "file": "6.glb",
+   "mount": null,
+   "kind": "effect",
+   "effect": {
+    "name": "P_fxui_lastrite_ui_overview_to_skill_01_3",
+    "states": [
+     "Base Layer.Overview.FromSkill"
+    ],
+    "finishWhenExit": true,
+    "stationary": false,
+    "loopClip": false,
+    "endClip": false
+   },
+   "materials": [
+    {
+     "node": 15,
+     "name": "transform",
+     "slot": 0,
+     "material": "M_fx_ui_lastrite_hua_904_1",
+     "curves": [
+      {
+       "property": "_TintColorAlpha",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         0.2667,
+         0.0015
+        ],
+        [
+         0.3,
+         0.002
+        ],
+        [
+         0.3333,
+         0.0027
+        ],
+        [
+         0.3667,
+         0.0035
+        ],
+        [
+         0.4,
+         0.0044
+        ],
+        [
+         0.4333,
+         0.0055
+        ],
+        [
+         0.4667,
+         0.0068
+        ],
+        [
+         0.5,
+         0.0082
+        ],
+        [
+         0.5333,
+         0.0148
+        ],
+        [
+         0.5667,
+         0.0307
+        ],
+        [
+         0.6,
+         0.0552
+        ],
+        [
+         0.6333,
+         0.0874
+        ],
+        [
+         0.6667,
+         0.1267
+        ],
+        [
+         0.7,
+         0.172
+        ],
+        [
+         0.7333,
+         0.2228
+        ],
+        [
+         0.7667,
+         0.278
+        ],
+        [
+         0.8,
+         0.337
+        ],
+        [
+         0.8333,
+         0.3989
+        ],
+        [
+         0.8667,
+         0.4629
+        ],
+        [
+         0.9,
+         0.5283
+        ],
+        [
+         0.9333,
+         0.594
+        ],
+        [
+         0.9667,
+         0.6595
+        ],
+        [
+         1.0,
+         0.7238
+        ],
+        [
+         1.0333,
+         0.7862
+        ],
+        [
+         1.0667,
+         0.8458
+        ],
+        [
+         1.1,
+         0.9019
+        ],
+        [
+         1.1333,
+         0.9535
+        ],
+        [
+         1.1667,
+         1.0
+        ],
+        [
+         6.1,
+         1.0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "meshes": [
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "GameObject",
+     "transform"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "S_fx_lastrite_hua_01"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "S_fx_lastrite_hua_02"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "S_fx_lastrite_hua_03"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "S_fx_lastrite_hua_04"
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "file": "7.glb",
+   "mount": null,
+   "kind": "particles",
+   "particles": "7.particles.json",
+   "effect": {
+    "name": "P_fxui_lastrite_relax_sp_02",
+    "states": [
+     "Base Layer.Relax.SP2"
+    ],
+    "finishWhenExit": true,
+    "stationary": false
+   },
+   "meshes": [
+    [
+     "P_fxui_lastrite_relax_sp_02",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "caihong"
+    ],
+    [
+     "P_fxui_lastrite_relax_sp_02",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "steam",
+     "lizi"
+    ],
+    [
+     "P_fxui_lastrite_relax_sp_02",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "steam"
+    ],
+    [
+     "P_fxui_lastrite_relax_sp_02",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "flash"
+    ],
+    [
+     "P_fxui_lastrite_relax_sp_02",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "lichang"
+    ],
+    [
+     "P_fxui_lastrite_relax_sp_02",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "steam (1)"
+    ]
+   ],
+   "materials": []
+  },
+  {
+   "n": 8,
+   "file": "8.glb",
+   "mount": null,
+   "kind": "particles",
+   "particles": "8.particles.json",
+   "effect": {
+    "name": "P_fxui_lastrite_relax_sp_02_1",
+    "states": [
+     "Base Layer.Relax.SP2"
+    ],
+    "finishWhenExit": true,
+    "stationary": false
+   },
+   "meshes": [
+    [
+     "P_fxui_lastrite_relax_sp_02_1",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "posui (2)",
+     "posui (4)"
+    ],
+    [
+     "P_fxui_lastrite_relax_sp_02_1",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "posui (2)"
+    ],
+    [
+     "P_fxui_lastrite_relax_sp_02_1",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "posui (2)",
+     "lizi (1)"
+    ],
+    [
+     "P_fxui_lastrite_relax_sp_02_1",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "all",
+     "posui (2)",
+     "posui (3)"
+    ]
+   ],
+   "materials": [
+    {
+     "node": 5,
+     "name": "posui (2)",
+     "slot": 0,
+     "material": "M_fx_ui_lastrite_hua_905",
+     "curves": [
+      {
+       "property": "_TintColorIntensity",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         8.0
+        ],
+        [
+         7.8667,
+         8.0
+        ],
+        [
+         7.9,
+         7.9908
+        ],
+        [
+         7.9333,
+         7.9639
+        ],
+        [
+         7.9667,
+         7.9201
+        ],
+        [
+         8.0,
+         7.8603
+        ],
+        [
+         8.0333,
+         7.7852
+        ],
+        [
+         8.0667,
+         7.6957
+        ],
+        [
+         8.1,
+         7.5927
+        ],
+        [
+         8.1333,
+         7.4771
+        ],
+        [
+         8.1667,
+         7.3496
+        ],
+        [
+         8.2,
+         7.2111
+        ],
+        [
+         8.2333,
+         7.0625
+        ],
+        [
+         8.2667,
+         6.9046
+        ],
+        [
+         8.3,
+         6.7382
+        ],
+        [
+         8.3333,
+         6.5642
+        ],
+        [
+         8.3667,
+         6.3835
+        ],
+        [
+         8.4,
+         6.1968
+        ],
+        [
+         8.4333,
+         6.0051
+        ],
+        [
+         8.4667,
+         5.8092
+        ],
+        [
+         8.5,
+         5.6098
+        ],
+        [
+         8.5333,
+         5.408
+        ],
+        [
+         8.5667,
+         5.2044
+        ],
+        [
+         8.6333,
+         4.7956
+        ],
+        [
+         8.6667,
+         4.592
+        ],
+        [
+         8.7,
+         4.3902
+        ],
+        [
+         8.7333,
+         4.1908
+        ],
+        [
+         8.7667,
+         3.9949
+        ],
+        [
+         8.8,
+         3.8032
+        ],
+        [
+         8.8333,
+         3.6165
+        ],
+        [
+         8.8667,
+         3.4358
+        ],
+        [
+         8.9,
+         3.2618
+        ],
+        [
+         8.9333,
+         3.0954
+        ],
+        [
+         8.9667,
+         2.9375
+        ],
+        [
+         9.0,
+         2.7889
+        ],
+        [
+         9.0333,
+         2.6504
+        ],
+        [
+         9.0667,
+         2.5229
+        ],
+        [
+         9.1,
+         2.4073
+        ],
+        [
+         9.1333,
+         2.3043
+        ],
+        [
+         9.1667,
+         2.2148
+        ],
+        [
+         9.2,
+         2.1397
+        ],
+        [
+         9.2333,
+         2.0799
+        ],
+        [
+         9.2667,
+         2.0361
+        ],
+        [
+         9.3,
+         2.0092
+        ],
+        [
+         9.3333,
+         2.0
+        ],
+        [
+         13.5,
+         2.0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 6,
+     "name": "posui (4)",
+     "slot": 0,
+     "material": "M_fx_ui_lastrite_hua_905",
+     "curves": [
+      {
+       "property": "_TintColorIntensity",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         8.0
+        ],
+        [
+         7.8667,
+         8.0
+        ],
+        [
+         7.9,
+         7.9908
+        ],
+        [
+         7.9333,
+         7.9639
+        ],
+        [
+         7.9667,
+         7.9201
+        ],
+        [
+         8.0,
+         7.8603
+        ],
+        [
+         8.0333,
+         7.7852
+        ],
+        [
+         8.0667,
+         7.6957
+        ],
+        [
+         8.1,
+         7.5927
+        ],
+        [
+         8.1333,
+         7.4771
+        ],
+        [
+         8.1667,
+         7.3496
+        ],
+        [
+         8.2,
+         7.2111
+        ],
+        [
+         8.2333,
+         7.0625
+        ],
+        [
+         8.2667,
+         6.9046
+        ],
+        [
+         8.3,
+         6.7382
+        ],
+        [
+         8.3333,
+         6.5642
+        ],
+        [
+         8.3667,
+         6.3835
+        ],
+        [
+         8.4,
+         6.1968
+        ],
+        [
+         8.4333,
+         6.0051
+        ],
+        [
+         8.4667,
+         5.8092
+        ],
+        [
+         8.5,
+         5.6098
+        ],
+        [
+         8.5333,
+         5.408
+        ],
+        [
+         8.5667,
+         5.2044
+        ],
+        [
+         8.6333,
+         4.7956
+        ],
+        [
+         8.6667,
+         4.592
+        ],
+        [
+         8.7,
+         4.3902
+        ],
+        [
+         8.7333,
+         4.1908
+        ],
+        [
+         8.7667,
+         3.9949
+        ],
+        [
+         8.8,
+         3.8032
+        ],
+        [
+         8.8333,
+         3.6165
+        ],
+        [
+         8.8667,
+         3.4358
+        ],
+        [
+         8.9,
+         3.2618
+        ],
+        [
+         8.9333,
+         3.0954
+        ],
+        [
+         8.9667,
+         2.9375
+        ],
+        [
+         9.0,
+         2.7889
+        ],
+        [
+         9.0333,
+         2.6504
+        ],
+        [
+         9.0667,
+         2.5229
+        ],
+        [
+         9.1,
+         2.4073
+        ],
+        [
+         9.1333,
+         2.3043
+        ],
+        [
+         9.1667,
+         2.2148
+        ],
+        [
+         9.2,
+         2.1397
+        ],
+        [
+         9.2333,
+         2.0799
+        ],
+        [
+         9.2667,
+         2.0361
+        ],
+        [
+         9.3,
+         2.0092
+        ],
+        [
+         9.3333,
+         2.0
+        ],
+        [
+         13.5,
+         2.0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 7,
+     "name": "posui (3)",
+     "slot": 0,
+     "material": "M_fx_ui_lastrite_hua_905",
+     "curves": [
+      {
+       "property": "_TintColorIntensity",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         8.0
+        ],
+        [
+         7.8667,
+         8.0
+        ],
+        [
+         7.9,
+         7.9908
+        ],
+        [
+         7.9333,
+         7.9639
+        ],
+        [
+         7.9667,
+         7.9201
+        ],
+        [
+         8.0,
+         7.8603
+        ],
+        [
+         8.0333,
+         7.7852
+        ],
+        [
+         8.0667,
+         7.6957
+        ],
+        [
+         8.1,
+         7.5927
+        ],
+        [
+         8.1333,
+         7.4771
+        ],
+        [
+         8.1667,
+         7.3496
+        ],
+        [
+         8.2,
+         7.2111
+        ],
+        [
+         8.2333,
+         7.0625
+        ],
+        [
+         8.2667,
+         6.9046
+        ],
+        [
+         8.3,
+         6.7382
+        ],
+        [
+         8.3333,
+         6.5642
+        ],
+        [
+         8.3667,
+         6.3835
+        ],
+        [
+         8.4,
+         6.1968
+        ],
+        [
+         8.4333,
+         6.0051
+        ],
+        [
+         8.4667,
+         5.8092
+        ],
+        [
+         8.5,
+         5.6098
+        ],
+        [
+         8.5333,
+         5.408
+        ],
+        [
+         8.5667,
+         5.2044
+        ],
+        [
+         8.6333,
+         4.7956
+        ],
+        [
+         8.6667,
+         4.592
+        ],
+        [
+         8.7,
+         4.3902
+        ],
+        [
+         8.7333,
+         4.1908
+        ],
+        [
+         8.7667,
+         3.9949
+        ],
+        [
+         8.8,
+         3.8032
+        ],
+        [
+         8.8333,
+         3.6165
+        ],
+        [
+         8.8667,
+         3.4358
+        ],
+        [
+         8.9,
+         3.2618
+        ],
+        [
+         8.9333,
+         3.0954
+        ],
+        [
+         8.9667,
+         2.9375
+        ],
+        [
+         9.0,
+         2.7889
+        ],
+        [
+         9.0333,
+         2.6504
+        ],
+        [
+         9.0667,
+         2.5229
+        ],
+        [
+         9.1,
+         2.4073
+        ],
+        [
+         9.1333,
+         2.3043
+        ],
+        [
+         9.1667,
+         2.2148
+        ],
+        [
+         9.2,
+         2.1397
+        ],
+        [
+         9.2333,
+         2.0799
+        ],
+        [
+         9.2667,
+         2.0361
+        ],
+        [
+         9.3,
+         2.0092
+        ],
+        [
+         9.3333,
+         2.0
+        ],
+        [
+         13.5,
+         2.0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "file": "9.glb",
+   "mount": "Bip001_HeadNub",
+   "kind": "particles",
+   "particles": "9.particles.json",
+   "effect": {
+    "name": "P_fxui_lastrite_ui_overview_start_01_01",
+    "states": [
+     "Base Layer.Overview.FromOveview"
+    ],
+    "finishWhenExit": true,
+    "stationary": false
+   },
+   "meshes": [
+    [
+     "P_fxui_lastrite_ui_overview_start_01_01",
+     "all",
+     "smoke3"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_01",
+     "all",
+     "smoke1"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_01",
+     "all",
+     "steam"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_01",
+     "all",
+     "smoke5"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_01",
+     "all",
+     "lizi"
+    ]
+   ],
+   "materials": [
+    {
+     "node": 4,
+     "name": "smoke3",
+     "slot": 0,
+     "material": "M_fx_ui_smoke_903_1",
+     "curves": [
+      {
+       "property": "_TintColorAlpha",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         1.0
+        ],
+        [
+         4.5,
+         1.0
+        ],
+        [
+         4.5333,
+         0.972
+        ],
+        [
+         4.5667,
+         0.896
+        ],
+        [
+         4.6,
+         0.784
+        ],
+        [
+         4.6333,
+         0.648
+        ],
+        [
+         4.7,
+         0.352
+        ],
+        [
+         4.7333,
+         0.216
+        ],
+        [
+         4.7667,
+         0.104
+        ],
+        [
+         4.8,
+         0.028
+        ],
+        [
+         4.8333,
+         0.0
+        ],
+        [
+         5.1667,
+         0.0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 4,
+     "name": "smoke3",
+     "slot": 1,
+     "material": "M_fx_ui_smoke_903_1",
+     "curves": [
+      {
+       "property": "_TintColorAlpha",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         1.0
+        ],
+        [
+         4.5,
+         1.0
+        ],
+        [
+         4.5333,
+         0.972
+        ],
+        [
+         4.5667,
+         0.896
+        ],
+        [
+         4.6,
+         0.784
+        ],
+        [
+         4.6333,
+         0.648
+        ],
+        [
+         4.7,
+         0.352
+        ],
+        [
+         4.7333,
+         0.216
+        ],
+        [
+         4.7667,
+         0.104
+        ],
+        [
+         4.8,
+         0.028
+        ],
+        [
+         4.8333,
+         0.0
+        ],
+        [
+         5.1667,
+         0.0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 5,
+     "name": "smoke5",
+     "slot": 0,
+     "material": "M_fx_ui_smoke_905_1",
+     "curves": [
+      {
+       "property": "_TintColorAlpha",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         1.0
+        ],
+        [
+         4.5,
+         1.0
+        ],
+        [
+         4.5333,
+         0.896
+        ],
+        [
+         4.5667,
+         0.648
+        ],
+        [
+         4.6,
+         0.352
+        ],
+        [
+         4.6333,
+         0.104
+        ],
+        [
+         4.6667,
+         0.0
+        ],
+        [
+         5.1667,
+         0.0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 5,
+     "name": "smoke5",
+     "slot": 1,
+     "material": "M_fx_ui_smoke_905_1",
+     "curves": [
+      {
+       "property": "_TintColorAlpha",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         1.0
+        ],
+        [
+         4.5,
+         1.0
+        ],
+        [
+         4.5333,
+         0.896
+        ],
+        [
+         4.5667,
+         0.648
+        ],
+        [
+         4.6,
+         0.352
+        ],
+        [
+         4.6333,
+         0.104
+        ],
+        [
+         4.6667,
+         0.0
+        ],
+        [
+         5.1667,
+         0.0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 6,
+     "name": "smoke1",
+     "slot": 0,
+     "material": "M_fx_ui_smoke_901_1",
+     "curves": [
+      {
+       "property": "_TintColorAlpha",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         0.5
+        ],
+        [
+         4.5,
+         0.5
+        ],
+        [
+         4.5333,
+         0.486
+        ],
+        [
+         4.5667,
+         0.448
+        ],
+        [
+         4.6,
+         0.392
+        ],
+        [
+         4.6333,
+         0.324
+        ],
+        [
+         4.7,
+         0.176
+        ],
+        [
+         4.7333,
+         0.108
+        ],
+        [
+         4.7667,
+         0.052
+        ],
+        [
+         4.8,
+         0.014
+        ],
+        [
+         4.8333,
+         0.0
+        ],
+        [
+         5.1667,
+         0.0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 6,
+     "name": "smoke1",
+     "slot": 1,
+     "material": "M_fx_ui_smoke_901_1",
+     "curves": [
+      {
+       "property": "_TintColorAlpha",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         0.5
+        ],
+        [
+         4.5,
+         0.5
+        ],
+        [
+         4.5333,
+         0.486
+        ],
+        [
+         4.5667,
+         0.448
+        ],
+        [
+         4.6,
+         0.392
+        ],
+        [
+         4.6333,
+         0.324
+        ],
+        [
+         4.7,
+         0.176
+        ],
+        [
+         4.7333,
+         0.108
+        ],
+        [
+         4.7667,
+         0.052
+        ],
+        [
+         4.8,
+         0.014
+        ],
+        [
+         4.8333,
+         0.0
+        ],
+        [
+         5.1667,
+         0.0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "file": "10.glb",
+   "mount": null,
+   "kind": "particles",
+   "particles": "10.particles.json",
+   "effect": {
+    "name": "P_fxui_lastrite_ui_overview_start_01_02",
+    "states": [
+     "Base Layer.Overview.FromOveview"
+    ],
+    "finishWhenExit": true,
+    "stationary": false
+   },
+   "meshes": [
+    [
+     "P_fxui_lastrite_ui_overview_start_01_02",
+     "all",
+     "lizi (2)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_02",
+     "all",
+     "bingjin"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_02",
+     "all",
+     "steam (4)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_02",
+     "all",
+     "Particle System",
+     "line (5)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_02",
+     "all",
+     "smoke"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_02",
+     "all",
+     "lizi (1)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_02",
+     "all",
+     "Particle System"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_02",
+     "all",
+     "steam (1)",
+     "steam (2)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_02",
+     "all",
+     "steam (5)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_02",
+     "all",
+     "S_fx_lastrite_piaodai2"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_02",
+     "all",
+     "steam (1)",
+     "steam (3)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_02",
+     "all",
+     "lizi"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_02",
+     "all",
+     "lizi (4)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_02",
+     "all",
+     "S_fx_lastrite_piaodai1"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_02",
+     "all",
+     "steam (1)"
+    ]
+   ],
+   "materials": [
+    {
+     "node": 16,
+     "name": "S_fx_lastrite_piaodai1",
+     "slot": 0,
+     "material": "M_ui_lastrite_smoke_01_4",
+     "curves": [
+      {
+       "property": "_DissolveTex_ST",
+       "component": "z",
+       "points": [
+        [
+         0.0,
+         -0.88
+        ],
+        [
+         0.0333,
+         -0.8782
+        ],
+        [
+         0.0667,
+         -0.8731
+        ],
+        [
+         0.1,
+         -0.8648
+        ],
+        [
+         0.1333,
+         -0.8537
+        ],
+        [
+         0.1667,
+         -0.8401
+        ],
+        [
+         0.2,
+         -0.8242
+        ],
+        [
+         0.2333,
+         -0.8063
+        ],
+        [
+         0.2667,
+         -0.7867
+        ],
+        [
+         0.3,
+         -0.7657
+        ],
+        [
+         0.3333,
+         -0.7436
+        ],
+        [
+         0.3667,
+         -0.7205
+        ],
+        [
+         0.4,
+         -0.6969
+        ],
+        [
+         0.4667,
+         -0.649
+        ],
+        [
+         0.5,
+         -0.6253
+        ],
+        [
+         0.5333,
+         -0.6021
+        ],
+        [
+         0.5667,
+         -0.5796
+        ],
+        [
+         0.6,
+         -0.5583
+        ],
+        [
+         0.6333,
+         -0.5383
+        ],
+        [
+         0.6667,
+         -0.52
+        ],
+        [
+         0.7,
+         -0.5028
+        ],
+        [
+         0.7333,
+         -0.4859
+        ],
+        [
+         0.7667,
+         -0.4694
+        ],
+        [
+         0.8,
+         -0.4531
+        ],
+        [
+         0.8333,
+         -0.437
+        ],
+        [
+         0.9333,
+         -0.389
+        ],
+        [
+         0.9667,
+         -0.3729
+        ],
+        [
+         1.0,
+         -0.3566
+        ],
+        [
+         1.0333,
+         -0.34
+        ],
+        [
+         1.0667,
+         -0.3232
+        ],
+        [
+         1.1,
+         -0.3059
+        ],
+        [
+         1.1333,
+         -0.2882
+        ],
+        [
+         1.1667,
+         -0.27
+        ],
+        [
+         1.2,
+         -0.2532
+        ],
+        [
+         1.2333,
+         -0.237
+        ],
+        [
+         1.2667,
+         -0.2172
+        ],
+        [
+         1.3,
+         -0.1896
+        ],
+        [
+         1.3333,
+         -0.15
+        ],
+        [
+         1.3667,
+         -0.0909
+        ],
+        [
+         1.4,
+         -0.015
+        ],
+        [
+         1.4333,
+         0.0664
+        ],
+        [
+         1.4667,
+         0.1418
+        ],
+        [
+         1.5,
+         0.2
+        ],
+        [
+         1.5333,
+         0.2441
+        ],
+        [
+         1.5667,
+         0.2842
+        ],
+        [
+         1.6,
+         0.3197
+        ],
+        [
+         1.6333,
+         0.3497
+        ],
+        [
+         1.6667,
+         0.3736
+        ],
+        [
+         1.7,
+         0.3906
+        ],
+        [
+         1.7333,
+         0.4
+        ],
+        [
+         1.7667,
+         0.4049
+        ],
+        [
+         1.8,
+         0.4091
+        ],
+        [
+         1.8333,
+         0.4126
+        ],
+        [
+         1.8667,
+         0.4153
+        ],
+        [
+         1.9,
+         0.4174
+        ],
+        [
+         1.9333,
+         0.4189
+        ],
+        [
+         1.9667,
+         0.4197
+        ],
+        [
+         2.0,
+         0.42
+        ],
+        [
+         6.9667,
+         0.42
+        ]
+       ]
+      },
+      {
+       "property": "_DissolveTex_ST",
+       "component": "x",
+       "points": [
+        [
+         0.0,
+         1.0
+        ]
+       ]
+      },
+      {
+       "property": "_DissolveTex_ST",
+       "component": "y",
+       "points": [
+        [
+         0.0,
+         1.0
+        ]
+       ]
+      },
+      {
+       "property": "_DissolveTex_ST",
+       "component": "w",
+       "points": [
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 17,
+     "name": "S_fx_lastrite_piaodai2",
+     "slot": 0,
+     "material": "M_ui_lastrite_smoke_01_7",
+     "curves": [
+      {
+       "property": "_DissolveTex_ST",
+       "component": "z",
+       "points": [
+        [
+         0.0,
+         -0.88
+        ],
+        [
+         0.0333,
+         -0.8782
+        ],
+        [
+         0.0667,
+         -0.8731
+        ],
+        [
+         0.1,
+         -0.8648
+        ],
+        [
+         0.1333,
+         -0.8537
+        ],
+        [
+         0.1667,
+         -0.8401
+        ],
+        [
+         0.2,
+         -0.8242
+        ],
+        [
+         0.2333,
+         -0.8063
+        ],
+        [
+         0.2667,
+         -0.7867
+        ],
+        [
+         0.3,
+         -0.7657
+        ],
+        [
+         0.3333,
+         -0.7436
+        ],
+        [
+         0.3667,
+         -0.7205
+        ],
+        [
+         0.4,
+         -0.6969
+        ],
+        [
+         0.4667,
+         -0.649
+        ],
+        [
+         0.5,
+         -0.6253
+        ],
+        [
+         0.5333,
+         -0.6021
+        ],
+        [
+         0.5667,
+         -0.5796
+        ],
+        [
+         0.6,
+         -0.5583
+        ],
+        [
+         0.6333,
+         -0.5383
+        ],
+        [
+         0.6667,
+         -0.52
+        ],
+        [
+         0.7,
+         -0.5028
+        ],
+        [
+         0.7333,
+         -0.4859
+        ],
+        [
+         0.7667,
+         -0.4694
+        ],
+        [
+         0.8,
+         -0.4531
+        ],
+        [
+         0.8333,
+         -0.437
+        ],
+        [
+         0.9333,
+         -0.389
+        ],
+        [
+         0.9667,
+         -0.3729
+        ],
+        [
+         1.0,
+         -0.3566
+        ],
+        [
+         1.0333,
+         -0.34
+        ],
+        [
+         1.0667,
+         -0.3232
+        ],
+        [
+         1.1,
+         -0.3059
+        ],
+        [
+         1.1333,
+         -0.2882
+        ],
+        [
+         1.1667,
+         -0.27
+        ],
+        [
+         1.2,
+         -0.2532
+        ],
+        [
+         1.2333,
+         -0.237
+        ],
+        [
+         1.2667,
+         -0.2172
+        ],
+        [
+         1.3,
+         -0.1896
+        ],
+        [
+         1.3333,
+         -0.15
+        ],
+        [
+         1.3667,
+         -0.0909
+        ],
+        [
+         1.4,
+         -0.015
+        ],
+        [
+         1.4333,
+         0.0664
+        ],
+        [
+         1.4667,
+         0.1418
+        ],
+        [
+         1.5,
+         0.2
+        ],
+        [
+         1.5333,
+         0.2441
+        ],
+        [
+         1.5667,
+         0.2842
+        ],
+        [
+         1.6,
+         0.3197
+        ],
+        [
+         1.6333,
+         0.3497
+        ],
+        [
+         1.6667,
+         0.3736
+        ],
+        [
+         1.7,
+         0.3906
+        ],
+        [
+         1.7333,
+         0.4
+        ],
+        [
+         1.7667,
+         0.4049
+        ],
+        [
+         1.8,
+         0.4091
+        ],
+        [
+         1.8333,
+         0.4126
+        ],
+        [
+         1.8667,
+         0.4153
+        ],
+        [
+         1.9,
+         0.4174
+        ],
+        [
+         1.9333,
+         0.4189
+        ],
+        [
+         1.9667,
+         0.4197
+        ],
+        [
+         2.0,
+         0.42
+        ],
+        [
+         6.9667,
+         0.42
+        ]
+       ]
+      },
+      {
+       "property": "_DissolveTex_ST",
+       "component": "x",
+       "points": [
+        [
+         0.0,
+         1.0
+        ]
+       ]
+      },
+      {
+       "property": "_DissolveTex_ST",
+       "component": "y",
+       "points": [
+        [
+         0.0,
+         1.0
+        ]
+       ]
+      },
+      {
+       "property": "_DissolveTex_ST",
+       "component": "w",
+       "points": [
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "file": "11.glb",
+   "mount": "Root",
+   "kind": "particles",
+   "particles": "11.particles.json",
+   "effect": {
+    "name": "P_fxui_lastrite_ui_overview_start_01_03",
+    "states": [
+     "Base Layer.Overview.FromOveview"
+    ],
+    "finishWhenExit": true,
+    "stationary": false
+   },
+   "meshes": [
+    [
+     "P_fxui_lastrite_ui_overview_start_01_03",
+     "Particle System (1)"
+    ]
+   ],
+   "materials": [
+    {
+     "node": 1,
+     "name": "Particle System (1)",
+     "slot": 0,
+     "material": "M_ui_lastrite_smoke_01_1",
+     "curves": [
+      {
+       "property": "_TintColorAlpha",
+       "component": null,
+       "points": [
+        [
+         0.0,
+         0.8
+        ],
+        [
+         1.2,
+         0.8
+        ],
+        [
+         1.2333,
+         0.7965
+        ],
+        [
+         1.2667,
+         0.7865
+        ],
+        [
+         1.3,
+         0.7705
+        ],
+        [
+         1.3333,
+         0.749
+        ],
+        [
+         1.3667,
+         0.7226
+        ],
+        [
+         1.4,
+         0.6919
+        ],
+        [
+         1.4333,
+         0.6573
+        ],
+        [
+         1.4667,
+         0.6194
+        ],
+        [
+         1.5,
+         0.5788
+        ],
+        [
+         1.5333,
+         0.536
+        ],
+        [
+         1.5667,
+         0.4916
+        ],
+        [
+         1.6,
+         0.4461
+        ],
+        [
+         1.6667,
+         0.3539
+        ],
+        [
+         1.7,
+         0.3084
+        ],
+        [
+         1.7333,
+         0.264
+        ],
+        [
+         1.7667,
+         0.2212
+        ],
+        [
+         1.8,
+         0.1806
+        ],
+        [
+         1.8333,
+         0.1427
+        ],
+        [
+         1.8667,
+         0.1081
+        ],
+        [
+         1.9,
+         0.0774
+        ],
+        [
+         1.9333,
+         0.051
+        ],
+        [
+         1.9667,
+         0.0295
+        ],
+        [
+         2.0,
+         0.0135
+        ],
+        [
+         2.0333,
+         0.0035
+        ],
+        [
+         2.0667,
+         0.0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "file": "12.glb",
+   "mount": "Bip001_R_Thigh",
+   "kind": "particles",
+   "particles": "12.particles.json",
+   "effect": {
+    "name": "P_fxui_lastrite_ui_overview_start_01_04",
+    "states": [
+     "Base Layer.Overview.FromOveview"
+    ],
+    "finishWhenExit": true,
+    "stationary": false
+   },
+   "meshes": [
+    [
+     "P_fxui_lastrite_ui_overview_start_01_04",
+     "S_fx_lastrite_piaodai3"
+    ]
+   ],
+   "materials": []
+  },
+  {
+   "n": 13,
+   "file": "13.glb",
+   "mount": "Bip001_L_UpperArm",
+   "kind": "particles",
+   "particles": "13.particles.json",
+   "effect": {
+    "name": "P_fxui_lastrite_ui_overview_start_01_05",
+    "states": [
+     "Base Layer.Overview.FromOveview"
+    ],
+    "finishWhenExit": true,
+    "stationary": false
+   },
+   "meshes": [
+    [
+     "P_fxui_lastrite_ui_overview_start_01_05",
+     "S_fx_lastrite_piaodai3"
+    ]
+   ],
+   "materials": []
+  },
+  {
+   "n": 14,
+   "file": "14.glb",
+   "mount": "Bip001_L_Finger2Nub",
+   "kind": "particles",
+   "particles": "14.particles.json",
+   "effect": {
+    "name": "P_fxui_lastrite_ui_overview_start_01_hand_L",
+    "states": [
+     "Base Layer.Overview.FromOveview"
+    ],
+    "finishWhenExit": true,
+    "stationary": false
+   },
+   "meshes": [
+    [
+     "P_fxui_lastrite_ui_overview_start_01_hand_L",
+     "Trail02",
+     "line (5)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_hand_L",
+     "Trail02",
+     "Particle System (5)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_hand_L",
+     "Trail02",
+     "Particle System (6)"
+    ]
+   ],
+   "materials": []
+  },
+  {
+   "n": 15,
+   "file": "15.glb",
+   "mount": "Bip001_R_Finger2Nub",
+   "kind": "particles",
+   "particles": "15.particles.json",
+   "effect": {
+    "name": "P_fxui_lastrite_ui_overview_start_01_hand_R",
+    "states": [
+     "Base Layer.Overview.FromOveview"
+    ],
+    "finishWhenExit": true,
+    "stationary": false
+   },
+   "meshes": [
+    [
+     "P_fxui_lastrite_ui_overview_start_01_hand_R",
+     "Trail02",
+     "line (5)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_hand_R",
+     "Trail02",
+     "Particle System (6)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_start_01_hand_R",
+     "Trail02",
+     "Particle System (2)"
+    ]
+   ],
+   "materials": []
+  },
+  {
+   "n": 16,
+   "file": "16.glb",
+   "mount": null,
+   "kind": "particles",
+   "particles": "16.particles.json",
+   "effect": {
+    "name": "P_fxui_lastrite_ui_overview_to_skill_01_1",
+    "states": [
+     "Base Layer.Skill.FromOverview"
+    ],
+    "finishWhenExit": true,
+    "stationary": false
+   },
+   "meshes": [
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_1",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "steam",
+     "lizi"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_1",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "caihong"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_1",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "steam"
+    ]
+   ],
+   "materials": []
+  },
+  {
+   "n": 17,
+   "file": "17.glb",
+   "mount": null,
+   "kind": "particles",
+   "particles": "17.particles.json",
+   "effect": {
+    "name": "P_fxui_lastrite_ui_overview_to_skill_01_2",
+    "states": [
+     "Base Layer.Skill.SkillIdle"
+    ],
+    "finishWhenExit": true,
+    "stationary": false
+   },
+   "meshes": [
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_2",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "steam"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_2",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "steam",
+     "lizi"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_2",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "caihong"
+    ]
+   ],
+   "materials": []
+  },
+  {
+   "n": 18,
+   "file": "18.glb",
+   "mount": null,
+   "kind": "particles",
+   "particles": "18.particles.json",
+   "effect": {
+    "name": "P_fxui_lastrite_ui_overview_to_skill_01_3",
+    "states": [
+     "Base Layer.Overview.FromSkill"
+    ],
+    "finishWhenExit": true,
+    "stationary": false
+   },
+   "meshes": [
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "GameObject",
+     "flash"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "GameObject",
+     "steam (1)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "posui (2)",
+     "lizi (1)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "GameObject",
+     "flash (1)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "GameObject",
+     "lichang"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "steam",
+     "lizi"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "hua",
+     "steam"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "posui (2)",
+     "posui (3)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "GameObject",
+     "suikuai (2)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "posui (2)",
+     "posui (4)"
+    ],
+    [
+     "P_fxui_lastrite_ui_overview_to_skill_01_3",
+     "Root",
+     "lastrite_base_M_a_01_jnt",
+     "posui (2)"
+    ]
+   ],
+   "materials": []
+  },
+  {
+   "n": 19,
+   "file": "19.glb",
+   "mount": "wep_R",
+   "kind": "particles",
+   "particles": "19.particles.json",
+   "effect": {
+    "name": "P_fxui_wpn_claym_overview_end_01",
+    "states": [
+     "Base Layer.Overview.FromWeapon"
+    ],
+    "finishWhenExit": false,
+    "stationary": false
+   },
+   "meshes": [
+    [
+     "P_fxui_wpn_claym_overview_end_01",
+     "1",
+     "Particle System (4)"
+    ],
+    [
+     "P_fxui_wpn_claym_overview_end_01",
+     "1"
+    ],
+    [
+     "P_fxui_wpn_claym_overview_end_01",
+     "1",
+     "Particle System"
+    ]
+   ],
+   "materials": []
+  },
+  {
+   "n": 20,
+   "file": "20.glb",
+   "mount": "wep_R",
+   "kind": "particles",
+   "particles": "20.particles.json",
+   "effect": {
+    "name": "P_fxui_wpn_claym_overview_fromEquip_end_01",
+    "states": [
+     "Base Layer.Equip.FromWeapon"
+    ],
+    "finishWhenExit": false,
+    "stationary": false
+   },
+   "meshes": [
+    [
+     "P_fxui_wpn_claym_overview_fromEquip_end_01",
+     "1",
+     "Particle System"
+    ],
+    [
+     "P_fxui_wpn_claym_overview_fromEquip_end_01",
+     "1",
+     "Particle System (4)"
+    ],
+    [
+     "P_fxui_wpn_claym_overview_fromEquip_end_01",
+     "1"
+    ]
+   ],
+   "materials": []
+  },
+  {
+   "n": 21,
+   "file": "21.glb",
+   "mount": "wep_R",
+   "kind": "particles",
+   "particles": "21.particles.json",
+   "effect": {
+    "name": "P_fxui_wpn_claym_overview_start_01",
+    "states": [
+     "Base Layer.Weapon.FromEquip",
+     "Base Layer.Weapon.FromOverview"
+    ],
+    "finishWhenExit": false,
+    "stationary": false
+   },
+   "meshes": [
+    [
+     "P_fxui_wpn_claym_overview_start_01",
+     "1",
+     "Particle System"
+    ],
+    [
+     "P_fxui_wpn_claym_overview_start_01",
+     "1"
+    ],
+    [
+     "P_fxui_wpn_claym_overview_start_01",
+     "1",
+     "Particle System (4)"
+    ]
+   ],
+   "materials": []
+  }
+ ],
+ "clips": {
+  "a_actor_lastrite_ui_relax_sp_02.glb": {
+   "1": {
+    "file": "1/a_fxui_lastrite_relax_sp_02.glb",
+    "loop": false,
+    "visible": {
+     "S_fx_lastrite_hua_01": [
+      [
+       0.0,
+       0
+      ],
+      [
+       4.3667,
+       1
+      ],
+      [
+       7.8333,
+       0
+      ]
+     ],
+     "S_fx_lastrite_hua_02": [
+      [
+       0.0,
+       0
+      ],
+      [
+       4.3667,
+       1
+      ],
+      [
+       7.8333,
+       0
+      ]
+     ],
+     "S_fx_lastrite_hua_03": [
+      [
+       0.0,
+       0
+      ],
+      [
+       4.3667,
+       1
+      ],
+      [
+       7.8333,
+       0
+      ]
+     ],
+     "S_fx_lastrite_hua_04": [
+      [
+       0.0,
+       0
+      ],
+      [
+       4.3667,
+       1
+      ],
+      [
+       7.8333,
+       0
+      ]
+     ],
+     "transform (1)": [
+      [
+       0.0,
+       1
+      ],
+      [
+       4.6667,
+       0
+      ]
+     ],
+     "yuanhua": [
+      [
+       0.0,
+       1
+      ],
+      [
+       4.3667,
+       0
+      ]
+     ]
+    },
+    "start": 0.0,
+    "end": 10.0,
+    "shows": true
+   },
+   "2": {
+    "file": "2/a_fxui_lastrite_relax_sp_02.glb",
+    "loop": false,
+    "visible": {
+     "transform": [
+      [
+       0.0,
+       1
+      ],
+      [
+       7.8333,
+       0
+      ]
+     ]
+    },
+    "start": 0.0,
+    "end": 10.0,
+    "shows": true
+   },
+   "7": {
+    "file": "7/a_fxui_lastrite_relax_sp_02.glb",
+    "loop": false,
+    "visible": {
+     "S_fx_lastrite_hua_01": [
+      [
+       0.0,
+       0
+      ],
+      [
+       4.3667,
+       1
+      ],
+      [
+       7.8333,
+       0
+      ]
+     ],
+     "S_fx_lastrite_hua_02": [
+      [
+       0.0,
+       0
+      ],
+      [
+       4.3667,
+       1
+      ],
+      [
+       7.8333,
+       0
+      ]
+     ],
+     "S_fx_lastrite_hua_03": [
+      [
+       0.0,
+       0
+      ],
+      [
+       4.3667,
+       1
+      ],
+      [
+       7.8333,
+       0
+      ]
+     ],
+     "S_fx_lastrite_hua_04": [
+      [
+       0.0,
+       0
+      ],
+      [
+       4.3667,
+       1
+      ],
+      [
+       7.8333,
+       0
+      ]
+     ],
+     "transform (1)": [
+      [
+       0.0,
+       1
+      ],
+      [
+       4.6667,
+       0
+      ]
+     ],
+     "yuanhua": [
+      [
+       0.0,
+       1
+      ],
+      [
+       4.3667,
+       0
+      ]
+     ]
+    },
+    "start": 0.0,
+    "end": 10.0,
+    "shows": true
+   },
+   "8": {
+    "file": "8/a_fxui_lastrite_relax_sp_02.glb",
+    "loop": false,
+    "visible": {
+     "transform": [
+      [
+       0.0,
+       1
+      ],
+      [
+       7.8333,
+       0
+      ]
+     ]
+    },
+    "start": 0.0,
+    "end": 10.0,
+    "shows": true
+   }
+  },
+  "a_actor_lastrite_ui_overview_start_01.glb": {
+   "3": {
+    "file": null,
+    "loop": false,
+    "visible": null,
+    "start": 3.5,
+    "end": 17.0,
+    "shows": true
+   },
+   "9": {
+    "file": null,
+    "loop": false,
+    "visible": null,
+    "start": 3.5,
+    "end": 17.0,
+    "shows": true
+   },
+   "10": {
+    "file": null,
+    "loop": false,
+    "visible": null,
+    "start": 0.0,
+    "end": 5.0,
+    "shows": true
+   },
+   "11": {
+    "file": "11/a_fx_ui_lastrite_ui_overview_start_01_03.glb",
+    "loop": false,
+    "visible": null,
+    "start": 0.0,
+    "end": 3.0,
+    "shows": true
+   },
+   "12": {
+    "file": null,
+    "loop": false,
+    "visible": null,
+    "start": 0.0,
+    "end": 3.0,
+    "shows": true
+   },
+   "13": {
+    "file": null,
+    "loop": false,
+    "visible": null,
+    "start": 0.0,
+    "end": 3.0,
+    "shows": true
+   },
+   "14": {
+    "file": null,
+    "loop": false,
+    "visible": null,
+    "start": 0.8333,
+    "end": 3.8333,
+    "shows": true
+   },
+   "15": {
+    "file": null,
+    "loop": false,
+    "visible": null,
+    "start": 1.0,
+    "end": 4.0,
+    "shows": true
+   }
+  },
+  "a_actor_lastrite_ui_overview_to_skill.glb": {
+   "4": {
+    "file": "4/a_fx_ui_lastrite_ui_overview_to_skill_01_1.glb",
+    "loop": false,
+    "visible": {
+     "S_fx_lastrite_hua_04": [
+      [
+       0.0,
+       0
+      ],
+      [
+       2.1667,
+       1
+      ]
+     ],
+     "S_fx_lastrite_hua_03": [
+      [
+       0.0,
+       0
+      ],
+      [
+       2.1667,
+       1
+      ]
+     ],
+     "S_fx_lastrite_hua_02": [
+      [
+       0.0,
+       0
+      ],
+      [
+       2.1667,
+       1
+      ]
+     ],
+     "S_fx_lastrite_hua_01": [
+      [
+       0.0,
+       0
+      ],
+      [
+       2.1667,
+       1
+      ]
+     ],
+     "transform (1)": [
+      [
+       0.0,
+       0
+      ],
+      [
+       1.3667,
+       1
+      ]
+     ]
+    },
+    "start": 0.0,
+    "end": 3.2,
+    "shows": true
+   },
+   "16": {
+    "file": "16/a_fx_ui_lastrite_ui_overview_to_skill_01_1.glb",
+    "loop": false,
+    "visible": {
+     "S_fx_lastrite_hua_04": [
+      [
+       0.0,
+       0
+      ],
+      [
+       2.1667,
+       1
+      ]
+     ],
+     "S_fx_lastrite_hua_03": [
+      [
+       0.0,
+       0
+      ],
+      [
+       2.1667,
+       1
+      ]
+     ],
+     "S_fx_lastrite_hua_02": [
+      [
+       0.0,
+       0
+      ],
+      [
+       2.1667,
+       1
+      ]
+     ],
+     "S_fx_lastrite_hua_01": [
+      [
+       0.0,
+       0
+      ],
+      [
+       2.1667,
+       1
+      ]
+     ],
+     "transform (1)": [
+      [
+       0.0,
+       0
+      ],
+      [
+       1.3667,
+       1
+      ]
+     ]
+    },
+    "start": 0.0,
+    "end": 3.2,
+    "shows": true
+   }
+  },
+  "a_actor_lastrite_ui_overview_skill_loop.glb": {
+   "5": {
+    "file": "5/a_fx_ui_lastrite_ui_overview_to_skill_01_2.glb",
+    "loop": true,
+    "visible": null,
+    "start": 0.0,
+    "end": null,
+    "shows": true
+   },
+   "17": {
+    "file": "17/a_fx_ui_lastrite_ui_overview_to_skill_01_2.glb",
+    "loop": true,
+    "visible": null,
+    "start": 0.0,
+    "end": null,
+    "shows": true
+   }
+  },
+  "a_actor_lastrite_ui_skill_to_overview.glb": {
+   "6": {
+    "file": "6/a_fx_ui_lastrite_ui_overview_to_skill_01_3.glb",
+    "loop": false,
+    "visible": {
+     "S_fx_lastrite_hua_01": [
+      [
+       0.0,
+       1
+      ],
+      [
+       3.9,
+       0
+      ]
+     ],
+     "S_fx_lastrite_hua_03": [
+      [
+       0.0,
+       1
+      ],
+      [
+       3.9,
+       0
+      ]
+     ],
+     "S_fx_lastrite_hua_04": [
+      [
+       0.0,
+       1
+      ],
+      [
+       3.9,
+       0
+      ]
+     ],
+     "S_fx_lastrite_hua_02": [
+      [
+       0.0,
+       1
+      ],
+      [
+       3.9,
+       0
+      ]
+     ],
+     "transform": [
+      [
+       0.0,
+       1
+      ],
+      [
+       3.9,
+       0
+      ]
+     ]
+    },
+    "start": 0.0,
+    "end": 7.2,
+    "shows": true
+   },
+   "18": {
+    "file": "18/a_fx_ui_lastrite_ui_overview_to_skill_01_3.glb",
+    "loop": false,
+    "visible": {
+     "S_fx_lastrite_hua_01": [
+      [
+       0.0,
+       1
+      ],
+      [
+       3.9,
+       0
+      ]
+     ],
+     "S_fx_lastrite_hua_03": [
+      [
+       0.0,
+       1
+      ],
+      [
+       3.9,
+       0
+      ]
+     ],
+     "S_fx_lastrite_hua_04": [
+      [
+       0.0,
+       1
+      ],
+      [
+       3.9,
+       0
+      ]
+     ],
+     "S_fx_lastrite_hua_02": [
+      [
+       0.0,
+       1
+      ],
+      [
+       3.9,
+       0
+      ]
+     ],
+     "transform": [
+      [
+       0.0,
+       1
+      ],
+      [
+       3.9,
+       0
+      ]
+     ]
+    },
+    "start": 0.0,
+    "end": 7.2,
+    "shows": true
+   }
+  },
+  "a_actor_lastrite_ui_weapon_to_overview.glb": {
+   "19": {
+    "file": null,
+    "loop": false,
+    "visible": null,
+    "start": 2.0,
+    "end": 3.8,
+    "shows": true
+   }
+  },
+  "a_actor_lastrite_ui_weapon_to_equip_01.glb": {
+   "20": {
+    "file": null,
+    "loop": false,
+    "visible": null,
+    "start": 0.05,
+    "end": 1.85,
+    "shows": true
+   }
+  },
+  "a_actor_lastrite_ui_overview_to_weapon.glb": {
+   "21": {
+    "file": null,
+    "loop": false,
+    "visible": null,
+    "start": 0.75,
+    "end": 2.55,
+    "shows": true
+   }
+  }
+ },
+ "hide": {}
+}

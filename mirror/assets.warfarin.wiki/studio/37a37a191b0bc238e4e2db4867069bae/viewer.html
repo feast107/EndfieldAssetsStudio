@@ -1,0 +1,2989 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Endfield 本地模型预览 · 3渲2 Toon</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden;
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  /* 舞台背景层：源站做法是 renderer.setClearColor(0,0) 让画布透明，
+     背后由「backdrop 舞台」承载渐变+暗角。本地无舞台 GLB，改用 DOM 渐变层等价。 */
+  #bg { position: absolute; inset: 0; z-index: 0; }
+  #bg::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 75% 65% at 50% 46%,
+                rgba(0,0,0,0) 45%, rgba(0,0,0,.10) 72%, rgba(0,0,0,.30) 100%);
+    opacity: var(--vig, 1);
+    transition: opacity .18s linear;
+  }
+  #app { position: fixed; inset: 0; background: #11141a; }
+  canvas { display: block; position: relative; z-index: 1; }
+  #ui {
+    position: absolute; top: 12px; left: 12px; z-index: 10;
+    background: rgba(20,24,32,.82); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.08); border-radius: 12px;
+    padding: 12px 14px; color: #e7ecf3; max-width: 300px;
+    max-height: calc(100vh - 24px); overflow-y: auto;
+  }
+  /* 空格键：隐藏面板做纯净预览（Escape 或再按空格唤回） */
+  #ui { transition: opacity .16s ease, transform .16s ease; }
+  body.ui-hidden #ui { opacity: 0; transform: translateX(-12px); pointer-events: none; }
+  #status { transition: opacity .16s ease; }
+  body.ui-hidden #status { opacity: 0; pointer-events: none; }
+  body.ui-hidden #status.err { opacity: 1; }   /* 报错永远看得见 */
+  #toast {
+    position: absolute; left: 50%; bottom: 26px; transform: translate(-50%, 8px); z-index: 20;
+    font-size: 12px; color: #cfd8e4; background: rgba(20,24,32,.8);
+    border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 7px 12px;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+  }
+  #toast.on { opacity: 1; transform: translate(-50%, 0); }
+  /* 自定义纯色背景控件 */
+  #bgColor { width: 36px; height: 24px; padding: 0; cursor: pointer; background: #0d0f14;
+    border: 1px solid rgba(255,255,255,.14); border-radius: 6px; }
+  #bgColor::-webkit-color-swatch-wrapper { padding: 2px; }
+  #bgColor::-webkit-color-swatch { border: none; border-radius: 4px; }
+  #bgHex { width: 78px; background: #0d0f14; color: #cdd6e2; border: 1px solid rgba(255,255,255,.12);
+    border-radius: 6px; padding: 3px 6px; font-size: 11px;
+    font-family: ui-monospace, Consolas, "Courier New", monospace; text-transform: uppercase; }
+  #bgHex.bad { border-color: #a5352f; color: #ff9a9a; }
+  #ui h1 { font-size: 13px; margin: 0 0 8px; font-weight: 600; letter-spacing: .3px; }
+  #ui .row { display: flex; gap: 8px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+  /* 可折叠分区：用原生 details，无需 JS 即可开合 */
+  #ui details.sec { margin: 3px 0; }
+  #ui details.sec > summary {
+    cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px;
+    font-size: 11.5px; color: #aab4c2; letter-spacing: .3px; padding: 6px 2px; user-select: none;
+  }
+  #ui details.sec > summary::-webkit-details-marker { display: none; }
+  #ui details.sec > summary:hover { color: #e7ecf3; }
+  #ui summary .tw { font-size: 9px; color: #6f7c8e; display: inline-block;
+    transition: transform .15s ease; width: 9px; text-align: center; }
+  #ui details.sec[open] > summary .tw { transform: rotate(90deg); }
+  #ui .secbody { padding: 3px 0 5px 2px; }
+  /* 二级分区（嵌在父区内） */
+  #ui details.sub { margin: 6px 0 2px 6px; padding-left: 8px; border-left: 1px solid rgba(255,255,255,.07); }
+  #ui details.sub > summary { font-size: 11px; color: #8b97a8; padding: 4px 2px; }
+  /* 滑杆标签 / 数值：统一宽度，避免各行参差 */
+  .lab { width: 54px; flex: none; color: #8b97a8; }
+  .val { width: 38px; text-align: right; flex: none; font-variant-numeric: tabular-nums; color: #8b97a8; }
+  #ui select { background: #0d0f14; color: #e7ecf3; border: 1px solid rgba(255,255,255,.12);
+    border-radius: 7px; padding: 5px 7px; font-size: 12px; }
+  #ui select option, #ui select optgroup { background: #0d0f14; }
+  #modelSelect { width: 100%; font-size: 13px; padding: 7px 8px; border-radius: 8px; }
+  #bgSelect, #mouthMode { flex: 1; min-width: 96px; }
+  input[type=range]:disabled { cursor: not-allowed; }
+  label.chk.off, .slider.off { opacity: .4; }
+  label.chk { font-size: 12px; color: #aab4c2; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .slider { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #8b97a8; width: 100%; }
+  .slider input[type=range] { flex: 1; }
+  button.mini { background: #1b2230; color: #cdd6e2; border: 1px solid rgba(255,255,255,.1);
+    border-radius: 7px; padding: 5px 9px; font-size: 12px; cursor: pointer; }
+  button.mini:hover { background: #243043; }
+  hr { border: none; border-top: 1px solid rgba(255,255,255,.08); margin: 10px 0; }
+  #status { position: absolute; bottom: 12px; left: 12px; z-index: 10;
+    font-size: 12px; color: #8b97a8; background: rgba(20,24,32,.7);
+    padding: 6px 10px; border-radius: 8px; max-width: 70vw; }
+  #status.err { color: #ff9a9a; }
+  .hint { font-size: 11px; color: #6f7c8e; margin-top: 6px; line-height: 1.5; }
+  .tag { font-size: 10px; color: #5b6675; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js"
+  }
+}
+</script>
+<script>
+  function showError(msg) {
+    var s = document.getElementById('status');
+    if (s) { s.textContent = msg; s.className = 'err'; }
+  }
+  window.addEventListener('error', function (e) {
+    showError('脚本/资源错误：' + (e.message || (e.error && e.error.message) || e.filename || '未知'));
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason; showError('加载失败：' + ((r && (r.message || r.statusText)) || r || '未知'));
+  });
+  setTimeout(function () {
+    var s = document.getElementById('status');
+    if (s && s.textContent === '初始化中…') {
+      showError('初始化超时：请用 Chrome / Edge 打开，并确认通过 http:// 访问（不要直接双击 file:// 打开）。');
+    }
+  }, 8000);
+</script>
+<!-- VTS 面捕绑定（经典脚本，先于下方 module 执行，挂 window.VTSBinding） -->
+<script src="./vts_binding/vts_binding.js"></script>
+</head>
+<body>
+<div id="app">
+  <div id="bg"></div>
+  <div id="ui">
+    <h1>Endfield 本地模型预览 · 3渲2 Toon</h1>
+    <details class="sec" data-sec="view" open>
+      <summary><span class="tw">▸</span>模型与视角</summary>
+      <div class="secbody">
+        <div class="row"><select id="modelSelect"><option>加载中…</option></select></div>
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="autorotate" /> 自动旋转</label>
+          <button class="mini" id="reset">复位视角</button>
+        </div>
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="orthoCam" /> 正交相机</label>
+          <span class="tag">关=透视</span>
+        </div>
+      </div>
+    </details>
+
+    <details class="sec" data-sec="track" open>
+      <summary><span class="tw">▸</span>面捕 Tracking</summary>
+      <div class="secbody">
+        <div class="row"><button class="mini" id="vtsConnect">连接 VTS 面捕</button></div>
+        <div class="row" style="margin-top:-2px">
+          <span id="vtsStatus" title="未连接" style="flex:1 1 100%;min-width:0;font-size:10.5px;line-height:1.35;color:#8b97a8;white-space:nowrap;text-wrap:nowrap;overflow:hidden;text-overflow:ellipsis;">未连接</span>
+        </div>
+        <div class="row">
+          <span class="lab">头部</span>
+          <label class="chk"><input type="checkbox" id="vtsYawInvert" /> 左右反转</label>
+          <label class="chk"><input type="checkbox" id="vtsPitchInvert" checked /> 上下反转</label>
+        </div>
+        <div class="row">
+          <span class="lab">身体</span>
+          <label class="chk"><input type="checkbox" id="vtsBodySway" checked /> 微动</label>
+          <label class="chk"><input type="checkbox" id="vtsBodyInvert" /> 反向</label>
+        </div>
+        <div class="slider"><span class="lab">微动幅度</span><input type="range" id="bodySwayRange" min="0" max="0.2" step="0.005" value="0.04"/><span class="val" id="bodySwayVal">0.040</span></div>
+
+        <details class="sec sub" data-sec="eyes">
+          <summary><span class="tw">▸</span>眼部 Eyes</summary>
+          <div class="secbody">
+            <div class="row">
+              <label class="chk"><input type="checkbox" id="autoBlink" checked /> 自动眨眼</label>
+              <label class="chk"><input type="checkbox" id="vtsEyes" checked /> VTS 眨眼</label>
+              <button class="mini" id="blinkOnce">试眨</button>
+            </div>
+            <div class="slider"><span class="lab">睁眼满值</span><input type="range" id="eyeMax" min="0.1" max="1" step="0.01" value="1"/><span class="val" id="eyeMaxVal">1.00</span></div>
+            <div class="slider"><span class="lab">闭眼零值</span><input type="range" id="eyeMin" min="0" max="0.5" step="0.01" value="0"/><span class="val" id="eyeMinVal">0.00</span></div>
+            <div class="row">
+              <button class="mini" id="eyeCalOpen" title="保持完全睁眼，点一下把当前值当作全睁">标定全睁</button>
+              <button class="mini" id="eyeCalClose" title="保持闭眼，点一下把当前值当作全闭">标定全闭</button>
+              <button class="mini" id="eyeCalReset">重置</button>
+            </div>
+            <div class="row"><span class="tag" id="blinkStatus">—</span><span class="tag" id="eyeRawTxt">raw –</span></div>
+          </div>
+        </details>
+        <details class="sec sub" data-sec="mouth">
+          <summary><span class="tw">▸</span>口型 Mouth</summary>
+          <div class="secbody">
+            <div class="row">
+              <label class="chk"><input type="checkbox" id="vtsMouth" checked /> VTS 口型</label>
+              <select id="mouthMode" title="blend=各通道连续叠加；viseme=只取最大元音（动画式口型）">
+                <option value="blend">连续叠加</option>
+                <option value="viseme">元音切换</option>
+              </select>
+            </div>
+            <div class="slider"><span class="lab">张口</span><input type="range" id="mouthOpenGain" min="0.2" max="3" step="0.05" value="1.6"/><span class="val" id="mouthOpenGainVal">1.60</span></div>
+            <div class="slider"><span class="lab">咧嘴</span><input type="range" id="mouthWideGain" min="0" max="2" step="0.05" value="0.8"/><span class="val" id="mouthWideGainVal">0.80</span></div>
+            <div class="slider"><span class="lab">嘟嘴</span><input type="range" id="mouthPuckerGain" min="0" max="2" step="0.05" value="1.0"/><span class="val" id="mouthPuckerGainVal">1.00</span></div>
+            <div class="slider"><span class="lab">微笑</span><input type="range" id="mouthSmileGain" min="0" max="2" step="0.05" value="0.9"/><span class="val" id="mouthSmileGainVal">0.90</span></div>
+            <div class="slider"><span class="lab">平滑</span><input type="range" id="mouthSmooth" min="0" max="0.9" step="0.05" value="0.4"/><span class="val" id="mouthSmoothVal">0.40</span></div>
+            <div class="row">
+              <label class="chk"><input type="checkbox" id="mouthXInvert" /> 左右反向</label>
+              <span class="tag" id="mouthRawTxt">raw –</span>
+            </div>
+            <div class="row">
+              <button class="mini" id="mouthCalOpen" title="张大嘴并保持，点一下把当前值当作「张大」">标定张大</button>
+              <button class="mini" id="mouthCalClose" title="闭嘴并保持，点一下把当前值当作「闭合」">标定闭合</button>
+              <button class="mini" id="mouthCalReset">重置</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <details class="sec" data-sec="look">
+      <summary><span class="tw">▸</span>画面 Lighting &amp; Style</summary>
+      <div class="secbody">
+        <div class="slider"><span class="lab">亮度</span><input type="range" id="ambI" min="1" max="3" step="0.05" value="2"/><span class="val" id="ambVal">2.00</span></div>
+        <div class="slider"><span class="lab">阴影浓度</span><input type="range" id="tintI" min="0" max="1" step="0.05" value="0.5"/><span class="val" id="tintVal">0.50</span></div>
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="toon" checked /> 卡通着色</label>
+          <label class="chk"><input type="checkbox" id="outline" checked /> 描边</label>
+        </div>
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="faceShadow" checked /> 面部投影</label>
+          <label class="chk"><input type="checkbox" id="lightFollow" checked /> 光随相机</label>
+        </div>
+        <div class="row"><label class="chk"><input type="checkbox" id="bloom" checked /> 辉光 Bloom</label></div>
+        <div class="slider"><span class="lab">辉光强度</span><input type="range" id="bloomStrength" min="0" max="1" step="0.01" value="0.15"/><span class="val" id="bloomVal">0.15</span></div>
+
+        <details class="sec sub" data-sec="extralights">
+          <summary><span class="tw">▸</span>额外灯光（源站默认关）</summary>
+          <div class="secbody">
+            <div class="row"><label class="chk"><input type="checkbox" id="extraLights" /> 启用额外灯光</label></div>
+            <div class="slider"><span class="lab">主光</span><input type="range" id="keyI" min="0" max="5" step="0.1" value="1.45"/><span class="val" id="keyVal">1.45</span></div>
+            <div class="slider"><span class="lab">补光</span><input type="range" id="fillI" min="0" max="3" step="0.1" value="0.55"/><span class="val" id="fillVal">0.55</span></div>
+            <div class="row"><label class="chk"><input type="checkbox" id="rim" checked /> 边缘光 Rim</label></div>
+            <div class="slider"><span class="lab">边缘光</span><input type="range" id="rimStrength" min="0" max="3" step="0.05" value="1.15"/><span class="val" id="rimVal">1.15</span></div>
+            <div class="hint">开启后这 4 盏灯会与主光叠加，画面整体变亮；仅在与源站有差异时才需要。</div>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <details class="sec" data-sec="bg">
+      <summary><span class="tw">▸</span>场景 Background</summary>
+      <div class="secbody">
+        <div class="row"><select id="bgSelect"></select></div>
+        <div class="row" style="gap:6px">
+          <input type="color" id="bgColor" value="#22262e" title="自定义纯色背景" />
+          <input type="text" id="bgHex" value="#22262E" maxlength="7" spellcheck="false"
+                 title="支持 #RRGGBB 或 RRGGBB，回车应用" />
+        </div>
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="vignette" checked /> 暗角</label>
+          <label class="chk"><input type="checkbox" id="showGrid" /> 网格</label>
+        </div>
+      </div>
+    </details>
+
+    <div class="hint">左键旋转 · 滚轮缩放 · 中键拖拽平移<br/>
+      <b style="color:#8b97a8">空格</b> 隐藏/显示面板 · <b style="color:#8b97a8">Esc</b> 唤回</div>
+  </div>
+  <div id="status">初始化中…</div>
+  <div id="toast"></div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from './vendor/GLTFLoader.js';
+import { OrbitControls } from './vendor/OrbitControls.js';
+import { EffectComposer } from './vendor/postprocessing/EffectComposer.js';
+import { RenderPass } from './vendor/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from './vendor/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from './vendor/postprocessing/OutputPass.js';
+import { createFaceMorph, loadFaceRig } from './vts_binding/face_morph.js';
+
+const statusEl = document.getElementById('status');
+const setStatus = (msg, isErr=false) => { statusEl.textContent = msg; statusEl.className = isErr ? 'err' : ''; };
+
+const app = document.getElementById('app');
+const scene = new THREE.Scene();
+// 源站：colour===null 时 renderer.setClearColor(0,0)（画布透明，由 backdrop 舞台提供渐变）
+// 本地无舞台 GLB → 画布透明 + #bg 的 CSS 渐变层等价（且避开 scene.background 被 OutputPass 二次 tonemap）
+scene.background = null;
+
+const PERSP_FOV = 45;
+const perspCamera = new THREE.PerspectiveCamera(PERSP_FOV, innerWidth/innerHeight, 0.01, 1000);
+const orthoCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 1000);
+let camera = perspCamera;   // 当前激活相机：可在透视 / 正交之间切换
+const defaultCamPos = new THREE.Vector3(0, 1.4, 4);
+const defaultCamTarget = new THREE.Vector3(0, 0, 0);
+camera.position.copy(defaultCamPos);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor(0x000000, 0);              // alpha=0 → 露出 #bg 渐变舞台
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;   // OutputPass 会据此做影调映射
+renderer.toneMappingExposure = 1.0;                   // 源站默认 exposure = 1
+renderer.shadowMap.enabled = true;                     // 1:1：启用真实自阴影（等价源站 Q289/R147）
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+app.appendChild(renderer.domElement);
+
+// 场景光照已由「自定义 rig + R312」完全接管（源站就是这样绕开 Three 灯光系统的）。
+// 这里只保留一盏 DirectionalLight，作用仅是驱动 Three 的阴影贴图渲染
+// —— 等价源站 o8/Q289 的私有自阴影渲染器，供片元里 getShadowMask() 采样。
+const key = new THREE.DirectionalLight(0xffffff, 0);
+scene.add(key);
+scene.add(key.target);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.near = 0.1;  key.shadow.camera.far = 60;
+key.shadow.camera.left = -3;   key.shadow.camera.right = 3;
+key.shadow.camera.top = 3;     key.shadow.camera.bottom = -3;
+key.shadow.bias = -0.0008;
+key.shadow.normalBias = 0.02;
+
+// 网格：源站默认 grid:false；配色取源站 makeGrid light 档（0x9CA3AF / 0xC7CCD4, opacity .6）
+const grid = new THREE.GridHelper(10, 20, 0x9ca3af, 0xc7ccd4);
+grid.position.y = -0.001; scene.add(grid);
+grid.visible = false;   // 源站 Ns.grid = false
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.autoRotate = false;      // 默认不自动旋转（面板勾选框可手动开）
+controls.autoRotateSpeed = 1.2;
+controls.target.set(0, 1.0, 0);
+
+// ---- 鼠标操作：左键旋转 / 中键（滚轮按下）拖拽平移 / 滚轮缩放 ----
+// 右键拖拽在部分浏览器会触发右键菜单或手势快捷键 → 这里禁用右键、改用中键拖拽平移
+controls.mouseButtons = {
+  LEFT:   THREE.MOUSE.ROTATE,
+  MIDDLE: THREE.MOUSE.PAN,     // 滚轮按下 + 拖拽 = 平移
+  RIGHT:  null                 // 禁用右键，避免浏览器右键菜单 / 手势
+};
+// 中键按下默认会触发浏览器「自动滚动」图标，需显式阻止
+renderer.domElement.addEventListener('mousedown', (e) => {
+  if (e.button === 1) e.preventDefault();
+});
+renderer.domElement.addEventListener('auxclick', (e) => {
+  if (e.button === 1) e.preventDefault();
+});
+// 兜底：右键菜单一律不弹（OrbitControls 自身也会阻止）
+renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
+
+// ---------- 3渲2 核心资源 ----------
+// 做法：克隆原始 PBR 材质（保留全部 map / normalMap / metalnessMap …），仅在 onBeforeCompile 把
+// 「漫反射」按 MToon 方式重算：用 ramp 贴图采样 NdotL，把受光色与「冷色阴影」混合 + wrap 包裹光 +
+// 垂直明暗 + 饱和度提升。这套正是源站 class Fx 的核心（源站用自定义 shader + ShadingGradientMap）。
+// 金属度/高光(env 反射)保持 PBR 不变 → 装甲/武器仍是正确的镜面反射。
+
+// ============================================================================
+// 1:1 移植：源站 HGRP/CharacterNPR 私有 NPR 管线
+// 逆向来源 studio.warfarin.wiki/_app/immutable/chunks/BKD6jSn4.js（REA 定位）
+//   · 灯光 rig：Q160 位置 / Q166 颜色+模式 / Q236 方向+衰减 / Q356 锥光 / Q278 参数
+//   · R312() 灯光累加：mode 0=wrap 1=ramped 2=specular 3=rim 4=fog
+//   · R53 饱和度混合 · R30 luma · R183 smoothstep · R10 GGX 近似 · R219 朝向
+//   · 主片元：R328=ramp 坐标 → Q285(_DiffRampMap) → R138/R192 双重 ramp → 硬终止线
+//   · R110() 受光描边（描边色跟随光照，非纯黑）
+// 源站常量：nz=.2877  Aa={rangeBias:-.4, envMul:.8, ambient:.725}  Im=16
+// ============================================================================
+const NPR = {
+  MAX_LIGHTS: 16,            // Im
+  RANGE_BIAS: -0.4,          // Q317 = Aa.rangeBias
+  ENV_MUL: 0.8,              // Q117 = Aa.envMul
+  AMBIENT: 0.725,            // R327 = Aa.ambient（skin 分支用）
+  NZ: 0.2877,                // R119 = nz
+  SHADOW_BRIGHTNESS: 0.5,    // Q353 = _ShadowColorBrightness
+  SHADOW_SATURATION: 1.0     // Q274 = _ShadowColorSaturation
+};
+
+// ramp 贴图（等价源站 _DiffRampMap / Q285）
+//   a   = 受光/阴影混合系数（硬终止线）   rgb = 阴影染色（冷色，仅暗部有色度）
+//   源站 R328 = clamp(NdotL + rangeBias, -1, 1)*0.5+0.5，rangeBias=-0.4
+//   → NdotL=0 时 R328=0.30，故终止线落在 x≈0.30
+function smooth(e0, e1, x){ const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); }
+function makeRampTex(term = 0.30, soft = 0.05) {
+  const W = 256, d = new Uint8Array(W * 4);
+  const ST = [0.62, 0.72, 0.98];              // 冷色阴影（线性空间）
+  for (let i = 0; i < W; i++) {
+    const x = i / (W - 1);
+    const a = smooth(term - soft, term + soft, x);          // 硬终止线
+    const k = smooth(term - soft * 2.5, term + soft * 2.5, x); // 染色过渡
+    const r = ST[0] + (1 - ST[0]) * k;
+    const g = ST[1] + (1 - ST[1]) * k;
+    const b = ST[2] + (1 - ST[2]) * k;
+    d[i*4+0] = Math.round(r*255); d[i*4+1] = Math.round(g*255);
+    d[i*4+2] = Math.round(b*255); d[i*4+3] = Math.round(a*255);
+  }
+  const tex = new THREE.DataTexture(d, W, 1, THREE.RGBAFormat);
+  tex.colorSpace = THREE.NoColorSpace;
+  tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter;
+  tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping; tex.needsUpdate = true;
+  return tex;
+}
+
+// Studio 环境贴图：给金属/装甲正确的 IBL 反射（源站也是 PBR + 环境光照）
+function makeStudioEnv() {
+  const c = document.createElement('canvas'); c.width = 16; c.height = 128;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 128);
+  g.addColorStop(0.0, '#8b94a6'); g.addColorStop(0.5, '#5a6273'); g.addColorStop(1.0, '#191c24');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 16, 128);
+  const tex = new THREE.CanvasTexture(c);
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const rt = pmrem.fromEquirectangular(tex);
+  tex.dispose(); pmrem.dispose();
+  return rt.texture;
+}
+scene.environment = makeStudioEnv();
+
+// ============================================================================
+// 场景背景：1:1 对齐源站 Du3n0Azw.js 的 Ki 预设表 + setBackground()
+//   源站：colour===null → renderer.setClearColor(0,0)（画布透明，背后是 backdrop 舞台渐变）
+//         colour!==null → renderer.setClearColor(colour,1)（纯色）
+//         vignette 由 preset.vignette 决定；默认 id = "stage"（sf(){return "stage"}）
+//   本地无 backdrop GLB → 用 #bg 的 CSS 渐变层等价承载舞台渐变（同样不进 3D tonemap）。
+// ============================================================================
+const BG_PRESETS = [
+  { id:'stage',      label:'舞台 Stage',      tone:'light', colour:null,
+    css:'linear-gradient(to bottom, #bbbbbb 0%, #d4d4d4 45%, #e6e6e6 100%)', vignette:true  },
+  { id:'stage-dark', label:'舞台 Stage Dark', tone:'dark',  colour:null,
+    css:'linear-gradient(to bottom, #303030 0%, #3d3d3d 45%, #4a4a4a 100%)', vignette:true  },
+  { id:'black',      label:'纯黑 Black',      tone:'dark',  colour:'#000000', css:'#000000', vignette:false },
+  { id:'white',      label:'纯白 White',      tone:'light', colour:'#ffffff', css:'#ffffff', vignette:false },
+  { id:'grey',       label:'中灰 Grey',       tone:'light', colour:'#808080', css:'#808080', vignette:false },
+  // 自定义纯色：colour 在运行时由取色器填入（见 currentBgPreset）
+  { id:'custom',     label:'自定义纯色 Custom', tone:'dark', colour:'#22262e', css:'#22262e', vignette:true }
+];
+const bgEl = document.getElementById('bg');
+const bgSelect = document.getElementById('bgSelect');
+let current = null;   // 当前模型根节点（提前声明，避免 applyBackground() 首调时踩 TDZ）
+BG_PRESETS.forEach(p => {
+  const o = document.createElement('option');
+  o.value = p.id; o.textContent = p.label;
+  bgSelect.appendChild(o);
+});
+bgSelect.value = 'stage';   // 源站默认 sf(){return "stage"}
+
+// ---- 自定义纯色背景：取色器 + 十六进制输入（localStorage 持久化）----
+const BG_STATE_KEY = 'viewerBg';
+const bgColorEl = document.getElementById('bgColor');
+const bgHexEl = document.getElementById('bgHex');
+
+function normHex(s) {
+  let t = String(s || '').trim().replace(/^#/, '');
+  if (/^[0-9a-f]{3}$/i.test(t)) t = t.split('').map(c => c + c).join('');
+  return /^[0-9a-f]{6}$/i.test(t) ? '#' + t.toLowerCase() : null;
+}
+// 相对亮度 → 决定 tone（light 舞台提亮 IBL / dark 压暗），纯色背景也跟随这层联动
+function hexLum(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+}
+function currentBgPreset() {
+  const p = BG_PRESETS.find(x => x.id === bgSelect.value) || BG_PRESETS[0];
+  if (p.id !== 'custom') return p;
+  const c = normHex(bgColorEl.value) || '#22262e';
+  return Object.assign({}, p, { colour: c, css: c, tone: hexLum(c) > 0.5 ? 'light' : 'dark' });
+}
+function saveBgState() {
+  try {
+    localStorage.setItem(BG_STATE_KEY, JSON.stringify({ preset: bgSelect.value, custom: bgColorEl.value }));
+  } catch (e) { /* 隐私模式忽略 */ }
+}
+function loadBgState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(BG_STATE_KEY) || 'null');
+    if (!s) return;
+    const c = normHex(s.custom);
+    if (c) { bgColorEl.value = c; bgHexEl.value = c.toUpperCase(); }
+    if (BG_PRESETS.some(p => p.id === s.preset)) bgSelect.value = s.preset;
+  } catch (e) { /* 忽略损坏的本地值 */ }
+}
+
+function applyBackground() {
+  const p = currentBgPreset();
+  const vigOn = document.getElementById('vignette').checked;
+  if (p.colour) {
+    // 纯色（含自定义）：画布透明 + DOM 色层 = 所见即所得。
+    // 走 setClearColor 会让 OutputPass 的 ACES 参与进来（#808080 实际输出 #c5c5c5、#ffffff 变 #e8e8e8）。
+    renderer.setClearColor(0x000000, 0);
+    if (scene.background?.isTexture) scene.background.dispose();
+    scene.background = null;
+    bgEl.style.display = 'block';
+    bgEl.style.background = p.css;
+    bgEl.style.setProperty('--vig', (vigOn && p.vignette) ? '1' : '0');
+  } else {
+    // 渐变舞台：画进 scene.background（three 对 plain texture 背景做全屏 quad；
+    // 经 composer 渲染到 RT 时不做 tonemap，由 OutputPass 统一 ACES —— 与源站 backdrop mesh 行为一致）
+    renderer.setClearColor(0x000000, 0);
+    if (scene.background?.isTexture) scene.background.dispose();
+    scene.background = makeStageTexture(p, vigOn && p.vignette);
+    bgEl.style.display = 'none';
+  }
+  // 环境 IBL 随舞台明暗联动（等价源站 backdrop 的 stageFactor：light=1 / dark=ZQ）
+  // 注：Scene.environmentIntensity 是 r163+ 才有，此 vendored three 为 r160 → 走材质 envMapIntensity
+  envIntensity = p.tone === 'light' ? 1.0 : 0.42;
+  applyEnvIntensity();
+}
+let envIntensity = 1.0;
+function applyEnvIntensity() {
+  if (!current) return;
+  current.traverse(o => {
+    if (!o.isMesh) return;
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
+      if (m && 'envMapIntensity' in m) m.envMapIntensity = envIntensity;
+    });
+  });
+}
+// 按源站 swatch 色标画「上暗下亮」渐变 + 屏幕空间暗角
+function makeStageTexture(p, withVignette) {
+  const W = 256, H = 256;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  const stops = p.id === 'stage'
+    ? [['0', '#bbbbbb'], ['0.45', '#d4d4d4'], ['1', '#e6e6e6']]
+    : [['0', '#303030'], ['0.45', '#3d3d3d'], ['1', '#4a4a4a']];
+  const g = ctx.createLinearGradient(0, 0, 0, H);   // to bottom：顶部暗 → 底部亮（摄影棚背景纸）
+  stops.forEach(([o, col]) => g.addColorStop(parseFloat(o), col));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  if (withVignette) {
+    const rg = ctx.createRadialGradient(W/2, H*0.46, H*0.18, W/2, H*0.46, H*0.78);
+    rg.addColorStop(0, 'rgba(0,0,0,0)');
+    rg.addColorStop(0.72, 'rgba(0,0,0,0.10)');
+    rg.addColorStop(1, 'rgba(0,0,0,0.30)');
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+loadBgState();     // 恢复上次的背景选择 + 自定义颜色
+applyBackground();
+
+// ============================================================================
+// NPR 资产桥接层：把 GLB extras 里被埋没的源站专属资产取回来
+// ----------------------------------------------------------------------------
+// 实锤纠正：此前判断「GLB 里没有 SDF / LUT / LineMap」是错的。
+// 这些 GLB 的 materials[].extras 保留了完整 Unity 材质定义：
+//    shader 名 / floats 参数表 / textures 槽位(槽位名 -> textureIndex) / colors / st
+// 而源站 class Fx 正是从这里读取：
+//    Q285 = _DiffRampMap    Q195 = _ShadowLutTex    Q326 = _SDFLightmap
+//    Q151 = _SDFMask        Q333 = _LineMap         Q15  = _MatcapTex
+// 这些贴图早已随 consolidate 内联进 optimized/，无需重新下载任何东西。
+// 另外 node 'Head_Local' 与几何属性 '_OUTLINE_NORMAL' 也确认存在。
+// ============================================================================
+const SHADER_KIND = {
+  'HGRP/CharacterNPR':               'cloth',
+  'HGRP/CharacterNPR_Skin':          'skin',
+  'HGRP/CharacterNPR_Hair':          'hair',
+  'HGRP/CharacterNPR_Eye':           'eye',
+  'HGRP/CharacterNPR_OverlayShadow': 'overlay'
+};
+
+let currentAssets = new Map();   // THREE.Material -> desc
+let headFrame = null;            // { head, forward, right } 用于面部 SDF 的 Q19/Q178
+// 源站的用户开关：Q291 selfShadow / Q107 saturationLift / Q47 hairShine（默认全开）
+const NPR_OPTS = { selfShadow: true, satLift: true, hairShine: true };
+
+// 源站 iz = /^Head_Local(_\d+)?$/ → Head_Local 骨骼的世界矩阵构成「面部光照基」
+function findHeadFrame(root) {
+  let head = null;
+  root.traverse(o => { if (!head && /^Head_Local(_\d+)?$/.test(o.name || '')) head = o; });
+  if (!head) {
+    root.traverse(o => { if (!head && /^Root(_\d+)?$/.test(o.name || '')) head = o; });
+  }
+  if (!head) return null;
+  return { head, forward: new THREE.Vector3(0, 0, 1), right: new THREE.Vector3(1, 0, 0) };
+}
+
+// 每个材质的 NPR 描述：kind + 真实 floats + 真实贴图槽位
+function descUniforms(desc) {
+  const f = desc.floats || {};
+  const u = {};
+  const setupData = (t) => {   // 数据贴图：线性采样 + 钳到边缘
+    if (!t) return null;
+    t.colorSpace = THREE.NoColorSpace;
+    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+    t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter;
+    t.generateMipmaps = false;
+    return t;
+  };
+
+  // ramp 是数据贴图，必须线性采样
+  if (desc.slots._DiffRampMap) u.uRamp = { value: setupData(desc.slots._DiffRampMap) };
+  u.uShadowBrightness = { value: f._ShadowColorBrightness ?? NPR.SHADOW_BRIGHTNESS };
+  u.uShadowSaturation = { value: f._ShadowColorSaturation ?? NPR.SHADOW_SATURATION };
+
+  // ---- Q195 = _ShadowLutTex：N×N 展开的 3D LUT（Q75 = height = n）----
+  // 源站条件：_UseShadowLutTex===1 且 width === height*height
+  const lut = desc.slots._ShadowLutTex;
+  const lutOk = lut && lut.image && lut.image.width === lut.image.height * lut.image.height;
+  u.uLut = { value: lutOk ? setupData(lut) : null };
+  u.uLutSize = { value: lutOk ? lut.image.height : 1 };
+  u.uHasLut = { value: (lutOk && f._UseShadowLutTex === 1) ? 1 : 0 };
+
+  // ---- Q326/_SDFLightmap + Q151/_SDFMask：面部 SDF 阴影 ----
+  const sdf = desc.slots._SDFLightmap, sdfMask = desc.slots._SDFMask;
+  const useSDF = !!sdf && f._UseSDFLightmap === 1;
+  u.uSDF = { value: useSDF ? setupData(sdf) : null };
+  u.uSDFMask = { value: useSDF && sdfMask ? setupData(sdfMask) : null };
+  u.uHasSDF = { value: useSDF ? 1 : 0 };
+  u.uHasSDFMask = { value: (useSDF && sdfMask) ? 1 : 0 };
+
+  // ---- 头发：Q192/Q72/Q226 各向异性 Kajiya-Kay 高光 ----
+  if (desc.kind === 'hair') {
+    u.uAniso = { value: new THREE.Vector4(
+      f._AnisotropyValue ?? 0.5, f._AnisotropyValue2 ?? 0.5,
+      f._AnisotropyIntensity ?? 1, f._AnisotropyEdgeFade ?? 1) };
+    u.uAnisoDirX = { value: -(f._AnisotropyDirX ?? 0) };
+    // Q152 = _UseSpecRampMap → 高光颜色取自 _SpecRampMap
+    if (desc.slots._SpecRampMap && f._UseSpecRampMap === 1) {
+      u.uSpecRamp = { value: setupData(desc.slots._SpecRampMap) };
+      u.uHasSpecRamp = { value: 1 };
+    } else {
+      u.uSpecRamp = { value: null };
+      u.uHasSpecRamp = { value: 0 };
+    }
+  }
+  const adj = (t) => { // 颜色贴图（BaseMap / Matcap / Emission…）
+    if (!t) return null; return t;
+  };
+  const c3 = (arr, def) => {
+    const c = new THREE.Color();
+    if (Array.isArray(arr) && arr.length >= 3) c.setRGB(arr[0], arr[1], arr[2]);
+    else c.setRGB(def[0], def[1], def[2]);
+    return c.convertSRGBToLinear();
+  };
+
+  // ---- Q115 = (metallic, specular, 1, smoothness)；_UseMetallicGlossMap 时为全 1 ----
+  u.uParam = { value: (f._UseMetallicGlossMap === 1)
+    ? new THREE.Vector4(1, 1, 1, 1)
+    : new THREE.Vector4(f._Metallic ?? 0, f._Specular ?? 1, 1, f._Smoothness ?? 0.5) };
+  u.uSpecular       = { value: f._Specular ?? 1 };                    // Q216
+  u.uSpecRampMode   = { value: f._SpecRampIridescentMode ?? 0 };      // Q204
+  u.uAlphaPremul    = { value: f._AlphaPremultiply ?? 0 };            // Q251
+  u.uClipThreshold  = { value: f._AlphaClipThreshold ?? 0.5 };        // Q193
+  // Q282/_MetallicGlossMap、Q329/_EmissionMap、Q140/_BumpMap、Q302/_SplitNormalMap
+  if (desc.slots._MetallicGlossMap) u.uMetalMap = { value: adj(desc.slots._MetallicGlossMap) };
+  if (desc.slots._EmissionMap) {
+    u.uEmissionMap  = { value: adj(desc.slots._EmissionMap) };
+    u.uEmissionTint = { value: c3(desc.colors._EmissionColor, [0, 0, 0])
+                          .multiplyScalar(f._EmissionBrightness ?? 1) };   // Q321
+  }
+  if (desc.slots._BumpMap) u.uBumpMap = { value: adj(desc.slots._BumpMap) };
+  u.uBumpScale      = { value: f._BumpScale ?? 1 };                   // Q38
+  if (desc.slots._SplitNormalMap) u.uSplitNormal = { value: adj(desc.slots._SplitNormalMap) };
+  u.uSpecBumpScale  = { value: f._SpecBumpScale ?? 1 };               // Q119
+
+  // ---- 皮肤 / 面部 ----
+  u.uSDFRim     = { value: c3(desc.colors._SDFRimColor, [1, 1, 1]) };  // Q67
+  u.uSkinRimOff = { value: f._SkinRimOffScale ?? 1 };                  // Q79
+  u.uFaceRimOff = { value: f._FaceRimOffScale ?? 1 };                  // Q76
+  if (desc.slots._HighlightMap) u.uHighlight = { value: adj(desc.slots._HighlightMap) };
+  const hv = desc.colors._HighlightMapVector || [0, 0];
+  u.uHighlightVec = { value: new THREE.Vector2(hv[0] ?? 0, hv[1] ?? 0) }; // Q13
+
+  // ---- 眼睛 matcap（Q15/HAS_MATCAP）----
+  if (desc.slots._MatcapTex) u.uMatcap = { value: adj(desc.slots._MatcapTex) };
+  const mc = desc.colors._MatcapColor || [0, 0, 0, 1];
+  u.uMatcapColor = { value: new THREE.Vector4(mc[0] ?? 0, mc[1] ?? 0, mc[2] ?? 0, mc[3] ?? 1) };
+  u.uEyeHL    = { value: c3(desc.colors._EyeHighLightColor, [1, 1, 1]) };   // Q104
+  u.uEyeScatter = { value: c3(desc.colors._EyeScatteringColor, [1, 1, 1]) };// Q283
+  u.uMatcapNormalScale = { value: f._MatcapNormalScale ?? 1 };             // Q114
+
+  // ---- 头发 LineMap（Q333）与各向异性 ----
+  if (desc.slots._LineMap) u.uLineMap = { value: adj(desc.slots._LineMap) };
+  const lst = desc.st._LineMap || [1, 1, 0, 0];
+  u.uLineST = { value: new THREE.Vector4(lst[0], lst[1], lst[2], lst[3]) };
+  u.uLineParam = { value: new THREE.Vector4(          // Q59
+    f._UseLineMap ?? 1, f._LineAmount ?? 0, f._LineValue ?? 0.5, f._LineIntensity ?? 1) };
+  u.uLineRangeSat = { value: new THREE.Vector2(       // Q82
+    Math.trunc(200*Math.max(1 - (f._LineRange ?? 1), 0)), f._LineSaturation ?? 1) };
+  const a2 = desc.colors._AnisotropyColor2 || [0, 0, 0];
+  u.uAnisoColor2 = { value: new THREE.Vector4(        // Q110
+    a2[0], a2[1], a2[2], Math.trunc(200*Math.max(1 - (f._AnisotropyRange2 ?? 0), 0))) };
+
+  return u;
+}
+
+async function buildNPRAssets(gltf) {
+  const parser = gltf.parser;
+  const map = new Map();
+  const jobs = [];
+
+  gltf.scene.traverse(o => {
+    if (!o.isMesh) return;
+    const list = Array.isArray(o.material) ? o.material : [o.material];
+    for (const mat of list) {
+      if (!mat || map.has(mat)) continue;
+      const ex = mat.userData || {};
+      const kind = SHADER_KIND[ex.shader] || 'cloth';
+      const desc = {
+        mat, kind, shader: ex.shader || '',
+        floats: ex.floats || {}, colors: ex.colors || {}, st: ex.st || {},
+        renderQueue: (ex.renderQueue === undefined || ex.renderQueue === null) ? -1 : ex.renderQueue,
+        slots: {}, uniforms: null,
+        alphaTest: mat.alphaTest || 0,
+        transparent: !!mat.transparent,
+        hasTangent: !!o.geometry.attributes.tangent,
+        hasOutlineNormal: !!o.geometry.attributes._OUTLINE_NORMAL
+      };
+      for (const slot in (ex.textures || {})) jobs.push({ mat, slot, idx: ex.textures[slot] });
+      map.set(mat, desc);
+    }
+  });
+
+  // getDependency('texture', i) 幂等且带缓存；缺失槽位静默跳过
+  await Promise.all(jobs.map(async ({ mat, slot, idx }) => {
+    try { map.get(mat).slots[slot] = await parser.getDependency('texture', idx); }
+    catch (e) { /* 槽位不存在 → 保持 undefined */ }
+  }));
+
+  for (const d of map.values()) if (d.kind !== 'overlay') d.uniforms = descUniforms(d);
+  currentAssets = map;
+  headFrame = findHeadFrame(gltf.scene);
+  return map;
+}
+
+// ---- 灯光 rig（等价源站 YB rig 的 uniform 数组）----
+// 模式：源站 Lx = { wrap:0, ramped:1, specular:2, rim:3, fog:4 }
+const MODE = { WRAP: 0, RAMPED: 1, SPECULAR: 2, RIM: 3, FOG: 4 };
+const MAXL = NPR.MAX_LIGHTS;
+const vec4arr = () => Array.from({ length: MAXL }, () => new THREE.Vector4());
+
+// rig 定义：dir = 世界空间指向光源的方向
+const rigDefs = [
+  { key: 'key',  mode: MODE.RAMPED,   dir: [ 0.42, 0.78, 0.55], hex: 0xffffff, intensity: 1.45, param: [0.00, 1.0, 0, 0], specMul: 1.0, mul: 1 },
+  { key: 'fill', mode: MODE.WRAP,     dir: [-0.72, 0.22, 0.38], hex: 0x9fc2ff, intensity: 0.55, param: [0.60, 0.5, 0, 0], specMul: 0.0, mul: 1 },
+  { key: 'spec', mode: MODE.SPECULAR, dir: [ 0.42, 0.78, 0.55], hex: 0xffffff, intensity: 0.50, param: [0.50, 0.5, 0.5, 0], specMul: 1.0, mul: 1 },
+  { key: 'back', mode: MODE.RIM,      dir: [-0.22, 0.40,-0.92], hex: 0xffe2b8, intensity: 1.15, param: [0.35, 0.6, 0, 0], specMul: 0.0, mul: 1 }
+];
+
+const U = {
+  uRigCount:  { value: 0 },
+  uRigPos:    { value: vec4arr() },   // xyz=位置, w=1/range
+  uRigCol:    { value: vec4arr() },   // rgb=颜色, w=mode
+  uRigDir:    { value: vec4arr() },   // xyz=朝向, w=衰减指数（0=无衰减）
+  uRigCone:   { value: vec4arr() },   // x=cos,y=inv,z=启用,w=高光倍率
+  uRigParam:  { value: vec4arr() },   // 各 mode 的 R16 参数
+  uRigOrigin: { value: new THREE.Vector3(0, 1, 0) }, // Q190
+  uRigMain:   { value: new THREE.Vector3(0.42, 0.78, 0.55) }, // Q240 主光方向
+  uCamAxis:   { value: new THREE.Vector3(0, 0, 1) },           // R106 相机后向轴
+  uRamp:      { value: makeRampTex() },
+  // ---- 源站 Gn / Aa / YB 常量（逐项对齐 BKD6jSn4.js）----
+  // Gn.color=white, Gn.multiplier=.9 → Q41 = color*intensity = (0.9,0.9,0.9)
+  uLightColor:{ value: new THREE.Color(0.9, 0.9, 0.9) },  // Q41
+  // Gn.shadowTint = (0.878, 0.93, 1.122)  → 冷色阴影
+  uShadowTint:{ value: new THREE.Color(0.878, 0.93, 1.122) },  // Q234
+  uRangeBias: { value: NPR.RANGE_BIAS },   // Q317 = Aa.rangeBias = -0.4
+  uEnvMul:    { value: NPR.ENV_MUL },      // Q117 = Aa.envMul = 0.8
+  uAmbient:   { value: NPR.AMBIENT },      // R327 = Aa.ambient = 0.725
+  uNz:        { value: NPR.NZ },           // R119 = nz = 0.2877
+  uShadowBrightness: { value: NPR.SHADOW_BRIGHTNESS },
+  uShadowSaturation: { value: NPR.SHADOW_SATURATION },
+  uMainInt:   { value: 2.0 },        // Q269 = mainLightIntensity = ab = 2（源站 brightness 默认 2）
+  uSatLift:   { value: 1.0 },         // Q107 饱和度提升
+  // 面部光照基：源站 Q19(forward) / Q178(right)，由 Head_Local 骨骼世界矩阵导出
+  uHeadFwd:   { value: new THREE.Vector3(0, 0, 1) },
+  uHeadRight: { value: new THREE.Vector3(1, 0, 0) },
+  // 以下默认关闭，由每材质 desc.uniforms 覆盖（描边材质不走这些分支，给默认值避免未绑定）
+  uLut:        { value: null },
+  uLutSize:    { value: 1 },
+  uHasLut:     { value: 0 },
+  uSDF:        { value: null },
+  uSDFMask:    { value: null },
+  uHasSDF:     { value: 0 },
+  uHasSDFMask: { value: 0 },
+  uAniso:      { value: new THREE.Vector4(0.5, 0.5, 1, 1) },
+  uAnisoDirX:  { value: 0 },
+  uAnisoFrame: { value: new THREE.Matrix3() },
+  uAnisoColor2:{ value: new THREE.Vector4(0, 0, 0, 100) }, // Q110
+  uSpecRamp:   { value: null },
+  uHasSpecRamp:{ value: 0 },
+  // ---- 源站 surfaceMaterial() 里逐材质赋值的 Q-uniform（本地统一放在 U 里，由 desc 覆盖）----
+  uParam:      { value: new THREE.Vector4(0, 1, 1, 0.5) }, // Q115 = (metal, spec, 1, smooth)
+  uSpecular:   { value: 1.0 },        // Q216 = _Specular
+  uSpecRampMode:{ value: 0.0 },       // Q204 = _SpecRampIridescentMode
+  uAlphaPremul:{ value: 0.0 },        // Q251 = _AlphaPremultiply
+  uEnvShadowMul:{ value: 0.8 },       // Q288 = envShadowMul = ob = 0.8
+  // 皮肤：Q259 = skinLightColor*intensity = (0.9,0.9,0.9)；Gn.skinShadowTint = (1.187,0.927,0.813)
+  uSkinLightColor: { value: new THREE.Color(0.9, 0.9, 0.9) },
+  uSkinShadowTint: { value: new THREE.Color(1.187, 0.927, 0.813) },
+  uSDFRim:     { value: new THREE.Color(1, 1, 1) },  // Q67 = _SDFRimColor
+  uSkinRimOff: { value: 1.0 },        // Q79 = _SkinRimOffScale
+  uFaceRimOff: { value: 1.0 },        // Q76 = _FaceRimOffScale
+  uHighlight:  { value: null },       // Q297 = _HighlightMap
+  uHighlightVec:{ value: new THREE.Vector2(0, 0) },  // Q13 = _HighlightMapVector.xy
+  uHeadPos:    { value: new THREE.Vector3(0, 0, 0) }, // Q43
+  // 眼睛：Q235/_MatcapTex + Q42/_MatcapColor + Q104/_EyeHighLightColor + Q283/_EyeScatteringColor
+  uMatcap:     { value: null },
+  uMatcapColor:{ value: new THREE.Vector4(0, 0, 0, 1) },
+  uEyeHL:      { value: new THREE.Color(1, 1, 1) },
+  uEyeScatter: { value: new THREE.Color(1, 1, 1) },
+  uMatcapNormalScale: { value: 1.0 }, // Q114
+  // 头发 LineMap：Q157/_LineMap + Q92(ST) + Q59 + Q82
+  uLineMap:    { value: null },
+  uLineST:     { value: new THREE.Vector4(1, 1, 0, 0) },
+  uLineParam:  { value: new THREE.Vector4(1, 0, 0.5, 1) },
+  uLineRangeSat:{ value: new THREE.Vector2(0, 1) },
+  // Q282/_MetallicGlossMap、Q329/_EmissionMap、Q140/_BumpMap、Q302/_SplitNormalMap
+  uMetalMap:   { value: null },
+  uEmissionMap:{ value: null },
+  uEmissionTint:{ value: new THREE.Color(0, 0, 0) },
+  uBumpMap:    { value: null },
+  uBumpScale:  { value: 1.0 },        // Q38 = _BumpScale
+  uSplitNormal:{ value: null },
+  uSpecBumpScale:{ value: 1.0 },      // Q119 = _SpecBumpScale
+  uClipThreshold:{ value: 0.5 }       // Q193 = _AlphaClipThreshold
+};
+
+const _tv = new THREE.Vector3();
+const _m4rot = new THREE.Matrix4();
+const _m3f = new THREE.Matrix3();
+
+// 源站 Fx 的 toonLight rig（YB）只有一个灯光方向 Q240，额外的 Q309 灯光阵列
+// 在默认设置（additionalLights:false、无 wikiVolume 光源）下为空。
+// → 默认不再叠加本地早期那套 4 灯近似，避免与 R312 重复计光。
+let RIG_EXTRA = false;
+
+// 源站 lb()：由相机朝向推导 Q240（yawBias=10°, minPitch=32°，Gn 默认值）
+//   注意 three 的 Camera.getWorldDirection 已取负 = 相机前向（-Z），与源站一致
+const _camDir = new THREE.Vector3();
+const FIXED_FORWARD = new THREE.Vector3(0, 0, -1);   // Ka = Bi.front.negate()
+function nprMenuLight(out, dir) {
+  const s = dir || camera.getWorldDirection(_camDir);
+  const r = THREE.MathUtils.radToDeg(Math.atan2(-s.x, s.z)) + 10;      // Gn.yawBias
+  const o = THREE.MathUtils.radToDeg(Math.asin(THREE.MathUtils.clamp(-s.y, -1, 1)));
+  const a = Math.max(32, o);                                          // Gn.minPitch
+  const l = THREE.MathUtils.degToRad(r), c = THREE.MathUtils.degToRad(a);
+  out.set(Math.sin(l) * Math.cos(c), Math.sin(c), -Math.cos(l) * Math.cos(c));
+}
+
+// 每帧刷新 rig：把 rigDefs 写进 uniform 数组
+function updateRig() {
+  const DIST = 40;
+  for (let i = 0; i < rigDefs.length; i++) {
+    const d = rigDefs[i];
+    _tv.fromArray(d.dir).normalize();
+    U.uRigPos.value[i].set(_tv.x * DIST, _tv.y * DIST, _tv.z * DIST, 0.0);
+    U.uRigDir.value[i].set(-_tv.x, -_tv.y, -_tv.z, 0.0);   // D.w=0 → 无距离衰减
+    U.uRigCone.value[i].set(0, 0, 0, d.specMul);           // cone.z=0 → 不启用锥光
+    const c = _colorCache[d.key];
+    const I = d.intensity * (d.mul ?? 1);
+    U.uRigCol.value[i].set(c.r * I, c.g * I, c.b * I, d.mode);
+    U.uRigParam.value[i].fromArray(d.param);
+  }
+  // 源站默认无额外场景灯 → R312 只做兜底，不重复计光
+  U.uRigCount.value = RIG_EXTRA ? rigDefs.length : 0;
+  U.uRigMain.value.fromArray(rigDefs[0].dir).normalize();
+  U.uCamAxis.value.set(0, 0, 1).applyQuaternion(camera.quaternion);
+  U.uRigOrigin.value.copy(controls.target);
+
+  // 面部光照基（源站 Q19/Q178）与头发切线框（源站 Q226）
+  // 二者都取自 Head_Local 骨骼的世界矩阵，逐帧跟随头部姿态
+  if (headFrame) {
+    headFrame.head.updateWorldMatrix(true, false);
+    U.uHeadFwd.value.copy(headFrame.forward).transformDirection(headFrame.head.matrixWorld);
+    U.uHeadRight.value.copy(headFrame.right).transformDirection(headFrame.head.matrixWorld);
+    U.uHeadPos.value.setFromMatrixPosition(headFrame.head.matrixWorld);   // Q43
+    _m4rot.extractRotation(headFrame.head.matrixWorld);
+    _m3f.setFromMatrix4(_m4rot);
+    for (const d of currentAssets.values()) {
+      if (d.uniforms && d.uniforms.uAnisoFrame) d.uniforms.uAnisoFrame.value.copy(_m3f);
+    }
+  }
+}
+// 颜色缓存（线性工作空间）
+const _colorCache = {};
+rigDefs.forEach(d => { _colorCache[d.key] = new THREE.Color(d.hex); });
+
+// ---- 共享 GLSL：uniform 声明 + 源站函数 + R312 灯光累加 ----
+const NPR_GLSL = /* glsl */`
+uniform int   uRigCount;
+uniform vec4  uRigPos[16];
+uniform vec4  uRigCol[16];
+uniform vec4  uRigDir[16];
+uniform vec4  uRigCone[16];
+uniform vec4  uRigParam[16];
+uniform vec3  uRigOrigin;
+uniform vec3  uRigMain;
+uniform vec3  uCamAxis;
+uniform sampler2D uRamp;
+uniform vec3  uLightColor;
+uniform vec3  uShadowTint;
+uniform float uRangeBias;
+uniform float uEnvMul;
+uniform float uAmbient;
+uniform float uNz;
+uniform float uShadowBrightness;
+uniform float uShadowSaturation;
+uniform float uMainInt;
+uniform float uSatLift;
+varying vec3  vWP;
+// three 在带 map 时会自动 #define USE_UV 并声明 vUv；此处只在没有时才自行声明，避免重复定义
+#ifndef USE_UV
+varying vec2  vUv;
+#endif
+
+// ---- Q195 = _ShadowLutTex / Q75 = n ----
+uniform sampler2D uLut;
+uniform float uLutSize;
+uniform float uHasLut;
+// ---- Q326 = _SDFLightmap / Q151 = _SDFMask ----
+uniform sampler2D uSDF;
+uniform sampler2D uSDFMask;
+uniform vec3  uHeadFwd;
+uniform vec3  uHeadRight;
+uniform float uHasSDF;
+uniform float uHasSDFMask;
+// ---- 头发各向异性 Q192 / Q72 / Q152 ----
+uniform vec4  uAniso;
+uniform float uAnisoDirX;
+uniform mat3  uAnisoFrame;
+uniform vec4  uAnisoColor2;   // Q110 = (_AnisotropyColor2.rgb, 200*(1-_AnisotropyRange2))
+uniform sampler2D uSpecRamp;
+uniform float uHasSpecRamp;
+// ---- 源站 surfaceMaterial() 的逐材质 uniform ----
+uniform vec4  uParam;          // Q115 = (metallic, specular, 1, smoothness)
+uniform float uSpecular;       // Q216
+uniform float uSpecRampMode;   // Q204
+uniform float uAlphaPremul;    // Q251
+uniform float uEnvShadowMul;   // Q288
+uniform vec3  uSkinLightColor; // Q259
+uniform vec3  uSkinShadowTint; // skin 专用 shadowTint
+uniform vec3  uSDFRim;         // Q67
+uniform float uSkinRimOff;     // Q79
+uniform float uFaceRimOff;     // Q76
+uniform sampler2D uHighlight;  // Q297
+uniform vec2  uHighlightVec;   // Q13
+uniform vec3  uHeadPos;        // Q43
+uniform sampler2D uMatcap;     // Q235
+uniform vec4  uMatcapColor;    // Q42
+uniform vec3  uEyeHL;          // Q104
+uniform vec3  uEyeScatter;     // Q283
+uniform float uMatcapNormalScale; // Q114
+uniform sampler2D uLineMap;    // Q157
+uniform vec4  uLineST;         // Q92
+uniform vec4  uLineParam;      // Q59 = (use, amount, value, intensity)
+uniform vec2  uLineRangeSat;   // Q82 = (lineRange*200, saturation)
+uniform sampler2D uMetalMap;   // Q282
+uniform sampler2D uEmissionMap;// Q329
+uniform vec3  uEmissionTint;   // Q321
+uniform sampler2D uBumpMap;    // Q140
+uniform float uBumpScale;      // Q38
+uniform sampler2D uSplitNormal;// Q302
+uniform float uSpecBumpScale;  // Q119
+uniform float uClipThreshold;  // Q193
+#ifdef NPR_TANGENT
+varying vec4  vTan;            // Q247 = 世界切线 + handedness
+#endif
+
+const float NPR_SDF_BIAS = 0.000;   // Aa.sdfBias
+const float NPR_UB       = 0.030;   // ub：SDF 角度阈值半宽
+
+// 源站 R90：3D LUT 调色（linear→sRGB→查表→linear）
+vec3 nprL2S(vec3 c){ c = clamp(c, 0.0, 1.0); return mix(c*12.92, 1.055*pow(c, vec3(1.0/2.4)) - 0.055, step(0.0031308, c)); }
+vec3 nprS2L(vec3 c){ return mix(c/12.92, pow((c + 0.055)/1.055, vec3(2.4)), step(0.04045, c)); }
+vec3 nprR90(vec3 col){
+  float n = uLutSize;
+  vec3  c = nprL2S(col) * (n - 1.0);
+  float b0 = floor(c.b);
+  float b1 = min(b0 + 1.0, n - 1.0);
+  float v  = 1.0 - (c.g + 0.5)/n;
+  vec3  s0 = texture2D(uLut, vec2((b0*n + c.r + 0.5)/(n*n), v)).rgb;
+  vec3  s1 = texture2D(uLut, vec2((b1*n + c.r + 0.5)/(n*n), v)).rgb;
+  return nprS2L(mix(s0, s1, c.b - b0));
+}
+
+// 源站 R230：按光照方向在头骨局部的角度查 SDF 表 → 面部硬阴影
+float nprR230(vec3 L){
+  float f = dot(L, uHeadFwd);
+  float s = dot(L, uHeadRight);
+  float len = length(vec2(f, s));
+  float angle = len < 1e-4 ? 0.0 : acos(clamp(f/len, -1.0, 1.0))/3.141592653589793;
+  vec2  uvS = s < 0.0 ? vUv : vec2(1.0 - vUv.x, vUv.y);
+  float R75 = texture2D(uSDF, uvS).b;
+  return smoothstep(angle - NPR_UB, angle + NPR_UB, R75);
+}
+
+float R183(float x){ x = clamp(x, 0.0, 1.0); return x*x*(3.0 - 2.0*x); }
+float R30(vec3 c){ return dot(c, vec3(0.212673, 0.715152, 0.072175)); }
+vec3  R53(vec3 c, float s){ float l = R30(c); return max(mix(vec3(l), c, s), 0.0); }
+float R10(vec3 N, vec3 V, vec3 L, float a, float R222){
+  vec3 R231 = normalize(L + V);
+  float R31 = dot(N, R231);
+  float a2 = a*a;
+  float dd = R31*R31*(a2 - 1.0) + 1.0;
+  dd *= dd;
+  float D = dd != a2 ? a2/dd : 1.0;
+  return clamp(D*0.5/(2.0*R222 + a + 0.0001) - 0.000061, 0.0, 20.0);
+}
+vec3 R219(){ vec3 r = vWP - uRigOrigin; return normalize(vec3(r.x, 0.000061, r.z)); }
+
+vec3  R190 = vec3(0.0);
+vec3  R250 = vec3(0.0);
+vec3  R284 = vec3(0.0);
+float R332 = 1.0;
+float R88  = 1.0;
+float R157 = 0.0;
+vec3  R330 = vec3(0.0, 1.0, 0.0);
+float R251 = 1.0;
+float R46  = 1.0;
+float R82  = 1.0;
+vec3  R166 = vec3(0.0, 1.0, 0.0);
+vec4  R207 = vec4(1.0);
+float R216 = 0.0;
+float R266 = 0.0;
+
+// 源站 R243：skin 分支的 SDF 变体（逐行移植）—— 返回值用于替代 NdotL，并写 R46 影响 rim
+float nprR243(vec3 L){
+  float f = dot(L, uHeadFwd);
+  float s = dot(L, uHeadRight);
+  vec2  l = vec2(s, f)/max(length(vec2(s, f)), 1e-4);
+  float t = clamp(l.y + NPR_SDF_BIAS, -1.0, 1.0);
+  vec2  uv = s < 0.0 ? vUv : vec2(1.0 - vUv.x, vUv.y);
+  vec4  m  = texture2D(uSDF, uv);
+  R46 = m.a;
+  float R295 = 0.5*(m.r + m.g);
+  float e = clamp(0.5 - 0.5*t, 0.001, 0.999);
+  float k = smoothstep(max(2.0*e - 1.0, 0.0), min(2.0*e, 1.0), R295);
+  return 2.0*k - 1.0 + max(t, 0.0);
+}
+
+// 源站 R51：眼睛 matcap 的 UV 位移（把 UV 网格中心之外压回，避免拉伸采样）
+vec2 nprR51(vec3 N, vec3 V){
+  vec2 R319 = vec2(vUv.x, 1.0 - vUv.y);
+  vec2 f = fract(R319);
+  float w = R183(5.0*(0.25 - dot(f - 0.5, f - 0.5)));
+  #ifdef NPR_TANGENT
+    vec3 T = normalize(vTan.xyz);
+    vec3 B = cross(N, T)*vTan.w;
+  #else
+    vec3 R274 = dFdx(vWP); vec3 R128 = dFdy(vWP);
+    vec2 R277 = dFdx(R319); vec2 R149 = dFdy(R319);
+    vec3 p2 = cross(R128, N); vec3 p1 = cross(N, R274);
+    vec3 T = normalize(p2*R277.x + p1*R149.x);
+    vec3 B = normalize(p2*R277.y + p1*R149.y);
+  #endif
+  vec3 R131 = normalize(vec3(dot(T, V), dot(B, V), dot(N, V)));
+  R319 -= R131.xy * uMatcapNormalScale * vec2(1.0, 0.25) * w;
+  return vec2(R319.x, 1.0 - R319.y);
+}
+
+// 源站 R28：cloth 的 GGX 高光（Q273），Q204>0 时可选地取 SpecRamp 染色
+vec3 nprR28(vec3 N, vec3 V, vec3 L, vec3 camZ, vec4 g, vec3 baseCol, out vec3 R87){
+  float R282 = 1.0 - g.a;                       // 粗糙度
+  float a  = max(R282*R282, 0.007812);
+  float a2 = a*a;
+  vec3  R325 = normalize(L + 2.0*normalize(vec3(camZ.x, L.y, camZ.z)) + 3.0*V);
+  float R31 = dot(N, R325);
+  float dd = R31*R31*(a2 - 1.0) + 1.0;
+  dd *= dd;
+  float D = dd != a2 ? a2/dd : 1.0;
+  float R222c = clamp(dot(N, V), 0.0, 1.0);
+  float spec = clamp(D*0.5/(2.0*R222c + a + 0.0001) - 0.000061, 0.0, 20.0);
+  vec3  R101 = mix(vec3(0.04*g.g), baseCol, g.r);
+  R87 = R101;
+  #ifdef NPR_SPECRAMP
+    float u = mix(D*(a2 + 0.0001), R222c*R222c, uSpecRampMode);
+    R101 *= texture2D(uSpecRamp, vec2(u, 1.0 - R282*(1.0 - g.r))).rgb;
+    R87 = mix(R87, R101, uSpecRampMode);
+  #endif
+  R284 = R101; R332 = a; R88 = R282; R157 = g.r;
+  return spec*R101;
+}
+
+
+// 源站 R242：Kajiya-Kay 各向异性（动漫头发高光）
+vec3 nprR242(vec3 R231){
+  float x = dot(R166, R231);
+  float s = max(sqrt(max(1.0 - x*x, 0.0)), 1e-4);
+  float u = clamp(R207.g * exp2(200.0*log2(s)), 0.0, 1.0);
+  float v = x > 0.0 ? R216*R216 : 0.0;
+  vec3  tint = vec3(1.0);
+  #ifdef NPR_HAIR_SPECRAMP
+    tint = texture2D(uSpecRamp, clamp(vec2(u, 1.0 - v), 0.002, 0.998)).rgb;
+  #endif
+  return tint * u * R216;
+}
+
+// 源站 R312：自定义灯光阵列累加（绕开 Three 灯光系统）
+vec3 R312(vec3 R49, vec3 N, vec3 R66, vec3 R329, vec3 V, vec3 R74, vec3 R294, float F, float R136){
+  vec3 Z = vec3(viewMatrix[0][2], viewMatrix[1][2], viewMatrix[2][2]);
+  float u = 1.0 - abs(dot(N, V));
+  float R222 = clamp(dot(N, V), 0.0, 1.0);
+  // 源站 Q182（skin && ramp）→ R299 = 0.5：皮肤的 wrap 更宽，明暗过渡更柔
+  #ifdef NPR_SKINRAMP
+    const float R299 = 0.5;
+  #else
+    const float R299 = 0.25;
+  #endif
+  for (int i = 0; i < 16; i++) {
+    if (i >= uRigCount) break;
+    vec4 P = uRigPos[i];
+    vec4 D = uRigDir[i];
+    vec4 cone = uRigCone[i];
+    vec4 R16 = uRigParam[i];
+    vec3 C = uRigCol[i].rgb;
+    int mode = int(uRigCol[i].w + 0.5);
+    vec3 R285 = P.xyz - vWP;
+    float e = D.w;
+    if (mode == 4) { e = max(2.0*R16.y, 0.1); if (R16.z > 0.5 && cone.z > 0.5) R285 = D.xyz*dot(R285, D.xyz); }
+    float d2 = max(dot(R285, R285), 1e-8);
+    vec3 L = R285 * inversesqrt(d2);
+    float t = d2 * P.w * P.w;
+    float A;
+    if (e < 0.0) { float w = max(1.0 - t*t, 0.0); A = w*w/(d2 + 1.0); }
+    else { A = pow(max(1.0 - min(t, 1.0), 0.0), e); }
+    if (cone.z > 0.5) { float c = clamp((dot(L, -D.xyz) - cone.x)*cone.y, 0.0, 1.0); A *= c*c; }
+    if (A <= 0.0001) continue;
+    if (mode == 4) { float k = R16.x*A*((1.0 - R16.w) + R16.w*R183(dot(R330, L) + 0.5)); R49 = mix(R49, C, k); continue; }
+    float R142 = dot(N, L);
+    float w = clamp(R142, 0.0, 1.0);
+    float S = clamp(dot(R329, L) + 1.0, 0.0, 1.0);
+    vec3 R293 = A*C;
+    vec3 diffuse = R74;
+    float R267 = 1.0;
+    float R146 = R332;
+    if (mode == 0) {
+      float n = (1.0 - R16.y) + R16.y/max(max(R293.r, max(R293.g, R293.b))*0.75, 1.0);
+      float wrap = R299*R16.x + (1.0 - R299*R16.x)*clamp(dot(R66, L) + 0.5, 0.0, 1.0);
+      R293 *= n*wrap;
+    } else if (mode == 1) {
+      #ifdef NPR_FACE
+        // 源站 Q265：ramped 模式在有面部 SDF 时改用 SDF 驱动的软化轮廓
+        float rx = clamp(R142 + R16.x, -1.0, 1.0) + R16.z*(1.0 - R82);
+        float R296 = R183( rx/(0.1 + 0.9*R82) );
+        w = max( R296*S, R183(5.0*(R16.w - R46)) );
+      #else
+        w = S*clamp(R142 + R16.x, 0.0, 1.0);
+      #endif
+      diffuse = mix(R250*R16.y, R190, w);
+    } else if (mode == 2) {
+      diffuse = vec3(0.0);
+      R267 = R183(-10.0*(R88 - R16.x - 0.05))*mix(1.0, R157, R16.z);
+      R146 = mix(R332, 0.01, R16.y);
+    }
+    if (mode != 3) {
+      #ifdef NPR_HAIR
+        vec3 spec = nprR242( normalize(L + V) ) * R266;
+      #else
+        vec3 spec = R10(N, V, L, R146, R222)*R284*R267;
+      #endif
+      R49 += R293*(diffuse*R251 + w*spec*cone.w);
+    } else {
+      vec3 R177 = cross(Z, cross(Z, L));
+      float pl = length(R177);
+      float R195 = pl > 1e-5 ? clamp(dot(N, -R177/pl), 0.0, 1.0) : 0.0;
+      float band = R183((u - (0.8 - 0.6*R16.x))/(0.1 + 0.2*R16.x));
+      #ifdef NPR_SKINRAMP
+        // 源站 Q182：皮肤把 rim 光混入[F, F*R136]（nPRlips—边缘/SDF 权重）
+        float R18 = mix(band*F, F*R136, clamp(10.0*R16.x - 3.0, 0.0, 1.0))*S;
+      #else
+        float R18 = band*S;
+      #endif
+      R49 += A*R18*C*R195*(0.5 + R16.y*(R294 - 0.5))*R251;
+    }
+  }
+  return R49;
+}
+`;
+
+// ---- 主片元：源站 fz 的 main() 逐分支移植（skin / hair / cloth / eye）----
+// 分支结构对齐 BKD6jSn4.js 的 fz：
+//   #if defined(Q245) && defined(Q267)   → skin 主分支（rim 色 + skinLight + GGX + HighlightMap）
+//   #elif defined(Q267)                  → cloth/hair/eye 的单 ramp 分支
+//   #elif defined(Q130)                  → 未启用资源的高级 PBR 分支（本地无 IBL 资源，占位）
+const NPR_MAIN = /* glsl */`
+#include <lights_fragment_end>
+{
+  vec3 N = normalize( normal * mat3( viewMatrix ) );   // 视空间 → 世界
+  vec3 V = normalize( cameraPosition - vWP );
+  vec3 L = normalize( uRigMain );
+
+  vec4 base4 = diffuseColor;
+  #ifdef NPR_ALPHACLIP
+    if ( base4.a < uClipThreshold ) discard;
+  #endif
+  vec3 base = base4.rgb;
+
+  // ---- Q15：眼睛的 matcap UV 位移（ Stevenson 位移后再重新合成 base）----
+  #ifdef NPR_MATCAP
+    base = base;
+  #endif
+
+  // ---- 法线：Q54 split normal（hair）/ Q355 bump map ----
+  vec3 R248 = N;                       // 高光法线（不受扰动）
+  #ifdef NPR_TANGENT
+    vec3 wT = normalize( vTan.xyz );
+    vec3 wB = cross( N, wT ) * vTan.w;
+  #endif
+  #ifdef NPR_SPLIT
+    vec4 split = texture2D( uSplitNormal, vUv )*2.0 - 1.0;
+    float R60 = sqrt( max(1.0 - min(dot(split.xy, split.xy), 1.0), 0.0) );
+    float R196 = sqrt( max(1.0 - min(dot(split.zw, split.zw), 1.0), 0.0) );
+    vec2 R311 = split.zw * uSpecBumpScale;
+    R248 = normalize( R311.x*wT + R311.y*wB + R196*N );
+    vec2 R78 = split.xy * uBumpScale;
+    N = normalize( R78.x*wT + R78.y*wB + R60*N );
+  #endif
+  #ifdef NPR_BUMP
+    vec4 bump = texture2D( uBumpMap, vUv );
+    vec2 R77 = vec2( bump.r*bump.a, bump.g )*2.0 - 1.0;
+    float R54 = sqrt( max(1.0 - min(dot(R77, R77), 1.0), 0.0) );
+    R77 *= uBumpScale;
+    N = normalize( R77.x*wT + R77.y*wB + R54*N );
+  #endif
+
+  // ---- Q44：眼睛法线重建（在 matcap UV 网格上重建成球面）+ Q104/Q283 染色 ----
+  vec3 R323 = vec3( 1.0 );
+  #ifdef NPR_EYE
+  {
+    vec2 R270 = vec2( vUv.x, 1.0 - vUv.y );
+    vec2 R244 = fract( R270 );
+    float R226 = dot(R244 - 0.5, R244 - 0.5) < 0.25 ? 1.0 : 0.0;
+    vec3 R92 = N;
+    vec3 R55 = dFdx( vWP ); vec3 R48 = dFdy( vWP );
+    vec2 R122 = dFdx( R270 ); vec2 R321 = dFdy( R270 );
+    vec3 R5 = cross( R48, N ); vec3 R143 = cross( N, R55 );
+    vec3 R204 = R5*R122.x + R143*R321.x;
+    vec3 R240 = R5*R122.y + R143*R321.y;
+    R204 *= inversesqrt( max(dot(R204, R204), 1e-20) );
+    R240 *= inversesqrt( max(dot(R240, R240), 1e-20) );
+    vec2 R235 = R244*2.0 - 1.0;
+    vec3 R306 = vec3( -R235*uMatcapNormalScale, sqrt(1.0 - min(dot(R235, R235), 1.0)) );
+    vec3 R62 = R226 > 0.5 ? vec3( -R306.xy*0.125, R306.z ) : vec3( 0.0, 0.0, 1.0 );
+    N = normalize( R204*R62.x + R240*R62.y + R92*R62.z );
+    // Q226：眼睛切线框（源站取 Head_Local 旋转），这里用同一套 uAnisoFrame
+    vec3 R85 = normalize( uAnisoFrame[1] );
+    vec3 R276 = L - R85*dot(L, R85);
+    if ( dot(R276, R276) > 1e-8 ) L = normalize( R276 );
+    #ifdef NPR_MATCAP
+      R323 = mix( uEyeHL, vec3(1.0), R226 ) * mix( vec3(1.0), uEyeScatter, base4.a );
+    #endif
+  }
+  #endif
+
+  float R142 = dot( N, L );
+  float R105 = clamp( dot( N, V ), 0.0, 1.0 );
+
+  vec4 R80 = vec4( 1.0 );
+  #ifdef NPR_METALMASK
+    R80 = texture2D( uMetalMap, vUv );
+  #endif
+
+  // 自阴影：源站 R156 = R147()（私有阴影渲染器）→ Three 阴影贴图等价
+  float R156 = 1.0;
+  #if defined( USE_SHADOWMAP ) && ( NUM_DIR_LIGHT_SHADOWS > 0 )
+    R156 = receiveShadow ?
+      getShadow( directionalShadowMap[0], directionalLightShadows[0].shadowMapSize,
+                 directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius,
+                 vDirectionalShadowCoord[0] ) : 1.0;
+  #endif
+
+  vec3  color;
+  vec3  light;
+  vec3  R313;
+  float R138;
+  vec3  R137 = base * 0.96;
+  vec3  R232 = N;
+  float R278 = 0.0;
+  float R174a = 0.0;
+  vec3  R73  = N;
+
+  #if defined( NPR_SKIN ) && defined( NPR_RAMP )
+  // ============================ skin 主分支（Q245 && Q267）============================
+  {
+    float x = clamp( R142 + uRangeBias, -1.0, 1.0 );
+    float R324 = uSkinRimOff;
+    #ifdef NPR_FACE
+      vec4 msk = vec4( 1.0 );
+      #ifdef NPR_FACEMASK
+        msk = texture2D( uSDFMask, vUv );
+      #endif
+      x = mix( nprR243(L), x, msk.g );
+      R324 = mix( uFaceRimOff, uSkinRimOff, msk.b ) * msk.r;
+    #endif
+    float R11 = clamp( 0.85*(1.0 - R105)*R324, 0.0, 1.0 );
+    vec4 R97 = texture2D( uRamp, vec2( clamp(x*0.5 + 0.5, 0.002, 0.998), 0.5 ) );
+
+    #ifdef NPR_SHADOW
+      vec3 camZ = vec3(viewMatrix[0][2], viewMatrix[1][2], viewMatrix[2][2]);
+      vec2 R71 = vec2( dot(camZ, uHeadRight), dot(camZ, uHeadFwd) );
+      float R159 = clamp( 1.5 - 2.0*R71.y/max(length(R71), 1e-4), 0.0, 1.0 );
+      R159 = R159*R159*(3.0 - 2.0*R159);
+      #ifdef NPR_FACE
+        float R227 = max( msk.b*R159, msk.g );
+        float R148 = msk.g;
+      #else
+        float R227 = R159;
+        float R148 = 1.0;
+      #endif
+      float R70 = mix( 1.0, R156, R227 );
+      R138 = min( base4.a, min( R70, R97.a ) );
+      float R22 = base4.a * mix( 1.0, R70, R148 );
+    #else
+      R138 = min( base4.a, R97.a );
+      float R22 = base4.a;
+    #endif
+
+    vec3 R173 = ( uHasLut > 0.5 ) ? nprR90( base )
+                                  : R53( base, uShadowSaturation ) * uShadowBrightness;
+    R250 = R173 * 0.96;
+    R173 *= 0.96 * uEnvMul;
+    // Q67 = _SDFRimColor：皮肤边缘往 tend应有的 rim 色偏（源站 R126）
+    vec3 R126 = base * mix( vec3(1.0), uSDFRim, R11 ) * 0.96;
+    R190 = R126;
+
+    float R290 = R30( 0.65*R173 );
+    vec3  R57  = mix( R290 + 1.2*(0.65*R173 - R290), R173, clamp( R22 + R97.a, 0.0, 1.0 ) );
+    R57 = mix( R57, R126, R138 );
+    float R29 = max(R97.r, max(R97.g, R97.b)) - min(R97.r, min(R97.g, R97.b));
+    color = R57 * mix( vec3(1.0), R97.rgb, R29 );
+    color *= clamp( R30(R57) / max(R30(color), 0.001), 0.0, 1.5 );
+    R313 = color;
+
+    // 源站 L4150：R221 = mix(Q234,1,R138)*R327*R119*Q259 + mix(R30(R200),R200,R138)
+    // 皮肤分支的 Q234 在 surfaceMaterial() 里被重映射为 rig.uSkinShadowTint
+    vec3 R200 = uSkinLightColor * uMainInt;
+    light = mix( uSkinShadowTint, vec3(1.0), R138 ) * uAmbient * uNz * uSkinLightColor
+          + mix( vec3(R30(R200)), R200, R138 );
+    color *= light;
+
+    // Q260 = _HighlightMap：贴在皮肤上的高光贴图（源站乘 R221=light）
+    #ifdef NPR_HIGHLIGHT
+      vec2 R170 = vUv + vec2( -dot(V, uHeadRight), 0.0 )*uHighlightVec.x;
+      color += texture2D( uHighlight, R170 ).rgb * light * mix( uEnvMul, 1.0, R138 ) * (0.5 + 0.5*R138);
+    #endif
+
+    // 直通 GGX 高光（源站 R84/R284 段）
+    float R224 = uParam.g;
+    #ifdef NPR_FACE
+      R224 *= msk.g;
+    #endif
+    R284 = mix( vec3(0.04*R224), base, uParam.r );
+    R88  = 1.0 - uParam.a;
+    R332 = max( R88*R88, 0.007812 );
+    R157 = uParam.r;
+    vec3 R107 = vec3(viewMatrix[0][2], viewMatrix[1][2], viewMatrix[2][2]);
+    vec3 R281 = normalize( L + 2.0*normalize(vec3(R107.x, L.y, R107.z)) + 3.0*V );
+    float R32 = dot( N, R281 );
+    float R261 = R332*R332;
+    float R164 = R32*R32*(R261 - 1.0) + 1.0;
+    R164 *= R164;
+    float R120 = R164 != R261 ? R261/R164 : 1.0;
+    float R84 = clamp( R120*0.5/(2.0*R105 + R332 + 0.0001) - 0.000061, 0.0, 20.0 );
+    color += light*(0.5 + 0.5*R138)*mix( uEnvMul, 1.0, R138 )*R84*R284;
+
+    // 源站 R93/R278/R174：面部 SDF mask 混合出的法线权重 → 传给 R312
+    #ifdef NPR_FACE
+      R82 = msk.g;
+      vec3 R38 = vWP - uHeadPos;
+      R73 = normalize( vec3(R38.x, 0.000061, R38.z) );
+      R232 = normalize( mix( R73, N, msk.g ) );
+      R174a = msk.a;
+      R137 = R126;
+    #endif
+  }
+  #elif defined( NPR_RAMP )
+  // ====================== cloth / hair / eye 的单 ramp 分支（Q267）======================
+  {
+    float R328 = clamp( R142 + uRangeBias, -1.0, 1.0 ) * 0.5 + 0.5;
+    #ifdef NPR_FACE
+      float R20 = 1.0;
+      #ifdef NPR_FACEMASK
+        R20 = 1.0 - texture2D( uSDFMask, vUv ).g;
+      #endif
+      R328 = mix( R328, nprR230(L), R20 );
+    #endif
+
+    vec3 R151 = ( uHasLut > 0.5 ) ? nprR90( base )
+                                  : R53( base, uShadowSaturation ) * uShadowBrightness;
+    R250 = R151*0.96;
+    R190 = base*0.96;
+    R151 *= 0.96 * uEnvMul;
+
+    float R125;
+    #ifdef NPR_EYE
+      R125 = clamp( normalize( vec3(N.x, 0.000061, N.z) ).y + 0.15, 0.0, 1.0 )*1.5 + 0.5;
+    #else
+      R125 = clamp( N.y + 0.15, 0.0, 1.0 )*1.5 + 0.5;
+    #endif
+    vec3 R36 = uLightColor * uMainInt;
+
+    float mask = 1.0;
+    #ifdef NPR_METALMASK
+      mask = R80.b;
+    #endif
+    vec4 R97 = texture2D( uRamp, vec2( clamp(R328, 0.002, 0.998), 0.5 ) );
+    vec3 camZ = vec3(viewMatrix[0][2], viewMatrix[1][2], viewMatrix[2][2]);
+    float R300 = texture2D( uRamp, vec2( clamp(dot(N, camZ)*0.5 + 0.5, 0.002, 0.998), 0.5 ) ).a;
+    #ifdef NPR_SHADOW
+      R138 = min( R97.a, min( mask, R156 ) );
+      float R192 = R300*mask*R156;
+    #else
+      R138 = min( R97.a, mask );
+      float R192 = R300*mask;
+    #endif
+
+    vec3 R173 = R151;
+    vec3 R126 = base*0.96;
+    #ifdef NPR_EYE
+      R126 *= R323*(1.0 - uParam.r);
+      R173 *= 1.0 - uParam.r;
+      R190 = R126;
+      R250 *= 1.0 - uParam.r;
+    #endif
+
+    float R290 = R30( 0.65*R173 );
+    vec3  R57  = mix( R290 + 1.2*(0.65*R173 - R290), R173, clamp( R97.a + R192, 0.0, 1.0 ) );
+    R57 = mix( R57, R126, R138 );
+    float R29 = max(R97.r, max(R97.g, R97.b)) - min(R97.r, min(R97.g, R97.b));
+    color = R57 * mix( vec3(1.0), R97.rgb, R29 );
+    color *= clamp( R30(R57) / max(R30(color), 0.001), 0.0, 1.5 );
+
+    R313 = color;
+    light = mix( uShadowTint, vec3(1.0), R138 ) * R125 * uNz * uLightColor
+          + mix( vec3(R30(R36)), R36, R138 );
+    color *= light;
+
+    R137 = R126;
+  }
+  #else
+  // ==================== 无 ramp 的简化 PBR 分支（Q130）——本地占位 ====================
+  {
+    float R328 = clamp( R142 + uRangeBias, -1.0, 1.0 ) * 0.5 + 0.5;
+    vec3 R151 = R53( base, uShadowSaturation ) * uShadowBrightness;
+    R138 = smoothstep( 0.48, 0.52, R328 );
+    color = mix( R151, base, R138 );
+    float R125 = clamp( N.y + 0.15, 0.0, 1.0 )*1.5 + 0.5;
+    vec3 R36 = uLightColor * uMainInt;
+    light = mix( uShadowTint, vec3(1.0), R138 ) * R125 * uNz * uLightColor
+          + mix( vec3(R30(R36)), R36, R138 );
+    color *= light;
+    R313 = color;
+    R137 = base*0.96;
+  }
+  #endif
+
+  // ---- 头发：Kajiya-Kay 各向异性（Q308 && Q47）+ R161 二次 lobe + Q333 LineMap ----
+  #ifdef NPR_HAIRSHINE
+  {
+    R207 = vec4( 1.0 );
+    #ifdef NPR_METALMASK
+      R207 = R80;
+    #endif
+    mat3 R289 = uAnisoFrame;
+    vec3 R132 = normalize( R289[0] );
+    vec3 R72b = normalize( R289[2] );
+    vec3 R218 = normalize( R289 * vec3( uAnisoDirX, 1.0, 0.0 ) );
+    vec3 R65  = cross( R248, R218 );
+    vec3 R302 = cross( R248, R65 );
+    #ifdef NPR_TANGENT
+      #ifdef NPR_METALMASK
+        float R117 = R80.r;
+      #else
+        float R117 = uParam.r;
+      #endif
+      R302 = cross( R248, mix( R65, -wT, R117 ) ) * mix( 1.0, -vTan.w, R117 );
+    #endif
+    vec2 R103 = vec2( dot(R248, R132), dot(R248, R72b) );
+    vec2 R56  = vec2( dot(V, R132),     dot(V, R72b) );
+    R103 *= inversesqrt( max(dot(R103, R103), 1e-8) );
+    R56  *= inversesqrt( max(dot(R56, R56), 1e-8) );
+    R216 = pow( clamp( dot(R103, R56), 0.0, 1.0 ), uAniso.w );
+    vec3 R33  = R132*dot(V, R132) + normalize(R289[1])*L.y + R72b*dot(V, R72b);
+    vec3 R273 = normalize( normalize(2.0*R33 + L) + V );
+    R166 = normalize( R248*(2.0*uAniso.x - 1.0) + R302 );
+    R266 = 0.2 * R207.g * uAniso.z;
+    vec3 R176 = nprR242( R273 );
+
+    #ifdef NPR_LINEMAP
+      // 源站 Q333：沿切线方向的「手绘线条」纹理，压暗并去饱和 specular 高光带
+      vec2 R52  = vec2( vUv.x, 1.0 - vUv.y )*uLineST.xy + uLineST.zw;
+      float R188 = texture2D( uLineMap, vec2( R52.x, 1.0 - R52.y ) ).r;
+      float R162 = ceil( max( fract( vUv.x*uLineParam.y ) - 0.5, 0.0 ) );
+      float R217 = mix( R162, 1.0 - R188, uLineParam.x )*uLineParam.w + (1.0 - uLineParam.w);
+      R217 = mix( R217, 1.0, max(R176.r, max(R176.g, R176.b)) );
+      vec3  R297n = normalize( R248*(2.0*uLineParam.z - 1.0) + R302 );
+      float R301 = dot( R297n, R273 );
+      float R167 = exp2( uLineRangeSat.x * log2( max( sqrt(max(1.0 - R301*R301, 0.0)), 1e-4 ) ) );
+      float R262 = 1.0 + R207.g*R167*(R217 - 1.0);
+      vec3  R185 = color*R262;
+      float R93  = R30( R185 );
+      color = R93 + mix( uLineRangeSat.y, 1.0, R262 )*(R185 - R93);
+    #endif
+
+    vec3 R130 = normalize( R248*(2.0*uAniso.y - 1.0) + R302 );
+    float R256 = dot( R130, R273 );
+    float R9   = max( sqrt(max(1.0 - R256*R256, 0.0)), 1e-4 );
+    vec3 R161  = R207.a * uAnisoColor2.rgb * exp2( uAnisoColor2.w*log2(R9) )
+               * R216 * (1.0 - max(R176.r, max(R176.g, R176.b)));
+    color += ( R176*R266 + R161 ) * light * mix( uEnvMul, 1.0, R138 ) * (0.5 + 0.5*R138 );
+  }
+  #endif
+
+  // ---- cloth：GGX 高光（Q273）—— _SpecRampMap 存在时可被染色 ----
+  #if defined( NPR_CLOTH ) && defined( NPR_GGX )
+  {
+    vec4 g = uParam;
+    #ifdef NPR_METALMASK
+      g = R80;
+    #endif
+    vec3 camZ = vec3(viewMatrix[0][2], viewMatrix[1][2], viewMatrix[2][2]);
+    vec3 R141;
+    color += light*(0.5 + 0.5*R138)*mix( uEnvMul, 1.0, R138 ) * nprR28( N, V, L, camZ, g, base, R141 );
+  }
+  #endif
+
+  // ---- cloth：自发光（Q156）----
+  #if defined( NPR_CLOTH ) && defined( NPR_EMISSION )
+    color += texture2D( uEmissionMap, vUv ).rgb * uEmissionTint * mix( 1.0, base4.a, uAlphaPremul );
+  #endif
+
+  // ---- eye：matcap（HAS_MATCAP）----
+  #ifdef NPR_MATCAP
+  {
+    vec2 R246 = normalize( mat3(viewMatrix)*N ).xy*0.5 + 0.5;
+    vec4 R181 = texture2D( uMatcap, vec2( R246.x, 1.0 - R246.y ) );
+    vec3 R307 = R181.rgb*uMatcapColor.a + R181.a*uMatcapColor.rgb;
+    color += R307 * mix( uEnvMul, 1.0, R138 )*(0.5 + 0.5*R138)*light;
+    float R310 = R30(color);
+    float R59 = clamp( R310 - 0.5, 0.0, 0.5 );
+    color = R310 + (color - R310)*(R59*R59 + 1.0);
+  }
+  #endif
+
+  // ---- Q107 饱和度提升 ----
+  #ifdef NPR_SATLIFT
+  {
+    float R63 = R30(color);
+    float R42 = clamp( R63 - 0.5, 0.0, 0.5 );
+    color = R63 + (color - R63)*(R42*R42 + 1.0);
+  }
+  #endif
+
+  // ---- 喂给 R312 的状态量 ----
+  R251 = 1.0;
+  #ifdef NPR_PREMUL
+    R251 = mix( 1.0, base4.a, uAlphaPremul );
+    color *= R251;
+  #endif
+  R330 = N;
+  #if !defined( NPR_SKIN ) || !defined( NPR_RAMP )
+    R284 = mix( vec3(0.04), base, clamp( uParam.r, 0.0, 1.0 ) ) * 0.96;
+    R332 = max( pow( max(1.0 - clamp(uParam.a, 0.0, 1.0), 0.0), 2.0 ), 0.007812 );
+    R88  = 1.0 - clamp( uParam.a, 0.0, 1.0 );
+    R157 = clamp( uParam.r, 0.0, 1.0 );
+  #endif
+  #if defined( NPR_CLOTH ) || defined( NPR_HAIR )
+    R73 = R219();
+  #endif
+
+  color = R312( color, N, N, R73, V, R313, R137, R278, R174a );
+
+  reflectedLight.directDiffuse   = color;
+  reflectedLight.indirectDiffuse = vec3( 0.0 );
+  reflectedLight.indirectSpecular = vec3( 0.0 );
+  reflectedLight.directSpecular  = vec3( 0.0 );
+}
+`;
+
+// ============================================================================
+// 按源站 surfaceMaterial() 的规则生成 defines（BKD6jSn4.js 逐条移植）
+//   kind         : cb = { skin:Q245, hair:Q308, cloth:Q266, eye:Q44 }
+//   Q267 = _UseDiffRampMap            Q152 = _UseSpecRampMap && _SpecRampMap
+//   Q318 = _UseMetallicGlossMap       Q134 = Q318 && kind!=skin
+//   Q265/Q177/Q260 = 面部帧 && (_SDFMask / _HighlightMap)
+//   Q239 = _UseShadowLutTex（且 lut 为正方形）  Q333 = hair && _LineMap
+//   Q15 + HAS_MATCAP = eye && _EyeHighLight && _UseMatcap && _MatcapTex
+//   Q273/Q232 = cloth 且启用 ramp 且未启用 ClearCoat/SilkStockings（Q130 分支无资源 → 占位）
+//   Q156 = cloth && _UseEmission && _EmissionMap   Q8 = cloth && _UseParallax（无资源 → 占位）
+//   Q355/Q54/Q37 = 几何带 tangent && (_BumpMap / hair+_SplitNormalMap / 任一需切线)
+//   Q291/Q107/Q47 = 用户开关（自阴影 / 饱和度提升 / 头发高光）
+// ============================================================================
+const EZ = ['_SilkStockings', '_Pantyhose', '_ClearCoat', '_UseAnisotropy',
+            '_EnableRealisticLighting', '_UseCharacterErosion', '_UsePuppet',
+            '_UsePuppetProceduralDCurve', '_UseCharacterFur', '_EnableStylizedFresnel',
+            '_UseUV2Color'];
+const TZ = ['_SilkStockings', '_ClearCoat'];
+
+function nprDefines(desc, opts) {
+  const f = desc.floats, s = desc.slots, kind = desc.kind;
+  const d = {};
+  const on = (k, v) => { if (v) d[k] = ''; };
+  if (kind === 'skin') on('NPR_SKIN', true);
+  else if (kind === 'hair') on('NPR_HAIR', true);
+  else if (kind === 'cloth') on('NPR_CLOTH', true);
+  else if (kind === 'eye') on('NPR_EYE', true);
+  else on('NPR_CLOTH', true);                     // OverlayShadow 等 unknown → 按 cloth
+
+  on('NPR_RAMP', f._UseDiffRampMap === 1);        // Q267
+  if (on('NPR_SKINRAMP', kind === 'skin' && f._UseDiffRampMap === 1)) { /* Q182 */ }
+  on('NPR_SPECRAMP', f._UseSpecRampMap === 1 && !!s._SpecRampMap);   // Q152
+  const metal = f._UseMetallicGlossMap === 1 && !!s._MetallicGlossMap;
+  on('NPR_METALMAP', metal);                      // Q318
+  on('NPR_METALMASK', metal && kind !== 'skin');  // Q134
+  on('NPR_FACE', !!opts.hasFaceFrame && kind === 'skin');            // Q265
+  on('NPR_FACEMASK', !!opts.hasFaceFrame && kind === 'skin' && !!s._SDFMask); // Q177
+  on('NPR_HIGHLIGHT', !!opts.hasFaceFrame && kind === 'skin' && !!s._HighlightMap); // Q260
+  on('NPR_LUT', f._UseShadowLutTex === 1);        // Q239（descUniforms 已判合法性）
+  const advanced = EZ.filter(k => (f[k] ?? 0) !== 0);
+  const bothSpec = f._UseSpecRampMap === 1 && f._UseMatcap === 1;
+  const simple = kind === 'cloth' && !bothSpec && advanced.every(k => TZ.includes(k));
+  on('NPR_GGX', simple && f._UseDiffRampMap === 1);                  // Q273 && !Q130
+  on('NPR_EMISSION', kind === 'cloth' && f._UseEmission === 1 && !!s._EmissionMap); // Q156
+  on('NPR_LINEMAP', kind === 'hair' && !!s._LineMap);                // Q333
+  const eyeMatcap = kind === 'eye' && f._EyeHighLight === 1 && f._UseMatcap === 1 && !!s._MatcapTex;
+  on('NPR_MATCAP', eyeMatcap);                    // Q15 → HAS_MATCAP
+  if (opts.hasTangent) {
+    if (kind === 'hair' && !!s._SplitNormalMap) on('NPR_SPLIT', true);          // Q54
+    if (opts.hasTangent && !!s._BumpMap) on('NPR_BUMP', true);                  // Q355
+    if ('NPR_SPLIT' in d || 'NPR_BUMP' in d || kind === 'hair' || eyeMatcap) on('NPR_TANGENT', true); // Q37
+  }
+  on('NPR_SHADOW', !!opts.selfShadow && kind !== 'eye');             // Q291
+  on('NPR_SATLIFT', !!opts.satLift && f._UseDiffRampMap === 1);      // Q107
+  on('NPR_HAIRSHINE', kind === 'hair' && !!opts.hairShine);          // Q47
+  on('NPR_ALPHACLIP', origAlphaTest(desc) > 0);                      // Q184
+  on('NPR_TRANS', !!opts.transparent);                               // Q189
+  on('NPR_PREMUL', !!opts.transparent && f._AlphaPremultiply === 1); // Q135
+  return d;
+}
+function origAlphaTest(desc) { return desc.alphaTest || 0; }
+
+function makeNPR(orig, desc) {
+  if (orig.userData.__npr) return orig.userData.__npr;
+  const m = orig.clone();
+  m.name = (orig.name || 'npr') + '_npr';
+  const localU = desc ? desc.uniforms : null;
+  const kind = desc ? desc.kind : 'cloth';
+
+  const opts = {
+    hasFaceFrame: !!headFrame,
+    hasTangent: !!(desc && desc.hasTangent),
+    selfShadow: NPR_OPTS.selfShadow,
+    satLift: NPR_OPTS.satLift,
+    hairShine: NPR_OPTS.hairShine,
+    transparent: !!(desc && desc.transparent)
+  };
+  const defs = desc ? nprDefines(desc, opts) : { NPR_CLOTH: '', NPR_RAMP: '' };
+  m.defines = Object.assign({}, m.defines, defs);
+
+  m.onBeforeCompile = (shader) => {
+    // 全局共享 uniform 引用 → 每帧改 U.* 自动生效
+    for (const k in U) shader.uniforms[k] = U[k];
+    // 再用该材质的真实资产覆盖（真实 _DiffRampMap / _ShadowColorBrightness …）
+    if (localU) for (const k in localU) shader.uniforms[k] = localU[k];
+
+    // 顶点：传世界坐标（源站 Q112）与 UV（SDF / LineMap 采样需要）
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWP;\n#ifndef USE_UV\nvarying vec2 vUv;\n#endif\n#ifdef NPR_TANGENT\nattribute vec4 aTan;\nvarying vec4 vTan;\n#endif')
+      .replace('#include <begin_vertex>',
+               '#include <begin_vertex>\n  vUv = uv;\n  vWP = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;\n' +
+               '  #ifdef NPR_TANGENT\n' +
+               '    vTan = vec4( normalize( mat3( modelMatrix ) * aTan.xyz ), aTan.w );\n' +
+               '  #endif');
+
+    // 片元：前置共享库，然后接管光照
+    shader.fragmentShader = NPR_GLSL + '\n' + shader.fragmentShader;
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <lights_fragment_end>', NPR_MAIN);
+  };
+  // 环境 IBL 强度随舞台明暗（等价源站 stageFactor）；r160 无 Scene.environmentIntensity
+  m.envMapIntensity = envIntensity;
+
+  const key = Object.keys(defs).sort().join(',');
+  m.customProgramCacheKey = () => 'npr_v3|' + key;
+  orig.userData.__npr = m;
+  return m;
+}
+
+// ============================================================================
+// 源站 Qz()：HGRP/CharacterNPR_OverlayShadow
+// 「刘海阴影 / 面具阴影 / 眼白阴影 / 眼影」这批半透明贴片，不是 NPR 材质，
+// 而是一个 MeshBasicMaterial + 自定义混合的「乘法投影板」：
+//
+//   blending = CustomBlending, blendEquation = Add
+//   blendSrc = ZeroFactor, blendDst = SrcColorFactor
+//     → result = dst * srcColor  （正片叠底 / Multiply）
+//
+//   片元末尾：
+//     gl_FragColor = vec4( mix(vec3(1.0), rgb, a), 1.0 )
+//   配上上面的混合即：
+//     贴图黑 (a=0) → srcColor 白 → dst*1 = 画面不变
+//     贴图白 (a=1) → srcColor = _BaseColor → dst*_BaseColor = 完整阴影
+//   所以贴图是「阴影强度遮罩」，模型外壳本身不会被涂白（这正是之前
+//   它们被 NPR 主材质渲染成「大型发光体」的原因）。
+//
+// _UseGrayAsAlpha===1：用 baseColor 贴图的灰度当 alpha（linear，NoColorSpace）
+// _ShadowOverIris     ：是否盖在虹膜上（4 = 不画在虹膜上，20 = 盖在虹膜上）
+// _EnablePreDepthPass ：阴影板自身先写一遍深度，避免被自身曲面穿透
+// ============================================================================
+// 源站 stencil 位常量：$f=1 zx=2 Yc=4(虹膜) ko=16(头发) m2=32
+const STENCIL_IRIS = 4;
+function makeOverlayShadow(orig, desc) {
+  if (orig.userData.__ovl) return orig.userData.__ovl;
+  const f = (desc && desc.floats) || {};
+  const c = (desc && desc.colors && desc.colors._BaseColor) || [1, 1, 1, 1];
+
+  // _UseGrayAsAlpha===1 时 alphaMap = baseColor 贴图的克隆（灰度直接当 alpha）
+  let alphaMap = null;
+  if (f._UseGrayAsAlpha === 1 && orig.map) {
+    alphaMap = orig.map.clone();
+    alphaMap.colorSpace = THREE.NoColorSpace;
+    alphaMap.needsUpdate = true;
+  }
+
+  const m = new THREE.MeshBasicMaterial({
+    color: new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace),
+    alphaMap,
+    opacity: c[3] * c[3],          // 源站：opacity = _BaseColor.a * _BaseColor.a
+    transparent: true,
+    depthWrite: false,
+    depthTest: true,
+    side: THREE.DoubleSide,
+    blending: THREE.CustomBlending,
+    blendEquation: THREE.AddEquation,
+    blendSrc: THREE.ZeroFactor,
+    blendDst: THREE.SrcColorFactor,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1
+  });
+  m.name = (orig.name || 'overlay') + '_ovl';
+  m.toneMapped = true;
+  // 源站把这些板子做成紧贴皮肤的壳，靠 polygonOffset -1 就能通过深度测试。
+  // 本项目这份 GLB 的壳比皮肤表面内缩约 1cm（几何 bbox 实测），polygonOffset 的
+  // 单位量级跨不过去，因此额外沿视空间 z 推近一小段（decal 常用做法）。
+  // 这样仍保留「被刘海/面罩/手挡住」的正确遮挡，只是把板子抬回皮肤表面。
+  const uPush = { value: 0.035 };   // 实际值由 rebuildStyle 按模型尺度覆盖
+  m.userData.uPush = uPush;
+
+  // ---- 源站 stencil（Qz）：stencilFunc=Equal、stencilRef=_ShadowOverIris、
+  //      stencilFuncMask=Yc|ko|zx(=22)、stencilWriteMask=0（只测不写）。
+  // 源站的缓冲值来自 Oz()：每个不透明材质渲染时 stencilFunc=Always + stencilZPass=Replace，
+  // 按层的 (ref,writeMask) 把标记写进缓冲 —— cloth/skin 写 36、hair 写 52、eye 写 38（掩码 47），
+  // 于是 Equal(4,22) 只在「皮肤」位上通过、在头发(20)和眼睛(6)上都不通过。
+  // 本项目没有移植那套分层写入（会连带影响头发描边等分支），这里只取它对本需求的那一半语义：
+  //   虹膜网格写 1 位标记（STENCIL_IRIS=4），本材质 stencilFunc=NotEqual(ref=V, mask=V)
+  //     V = 4  → 4&4 == 4，虹膜片上相等 → 丢弃      = 不画在虹膜上（刘海阴影 / 眼白阴影）
+  //     V = 20 → 20&4 == 4 ≠ 20，虹膜片上不等 → 通过 = 盖在虹膜上（眼影）
+  // 结果与源站「4=不覆盖瞳孔 / 20=覆盖瞳孔」一致，且不动其它几何的模板位。
+  let overIris = (f._ShadowOverIris === undefined || f._ShadowOverIris === null)
+    ? STENCIL_IRIS : (f._ShadowOverIris | 0);
+  if (!overIris) overIris = STENCIL_IRIS;         // 防御：0 会让 mask=0 永远不通过
+  m.stencilWrite = true;
+  m.stencilFunc = THREE.NotEqualStencilFunc;
+  m.stencilRef = overIris;
+  m.stencilFuncMask = overIris;
+  m.stencilWriteMask = 0;                          // 只做测试，绝不写模板
+  m.stencilFail = THREE.KeepStencilOp;
+  m.stencilZFail = THREE.KeepStencilOp;
+  m.stencilZPass = THREE.KeepStencilOp;
+  m.userData.overIris = overIris;
+  m.onBeforeCompile = (shader) => {
+    shader.uniforms.uOvlPush = uPush;
+    shader.vertexShader = 'uniform float uOvlPush;\n' + shader.vertexShader.replace(
+      '#include <project_vertex>',
+      '#include <project_vertex>\n' +
+      '  gl_Position = projectionMatrix * vec4( mvPosition.xyz + vec3( 0.0, 0.0, uOvlPush ), 1.0 );');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <alphamap_fragment>',
+        '#ifdef USE_ALPHAMAP\ndiffuseColor.a *= texture2D( alphaMap, vAlphaMapUv ).r;\n#endif')
+      .replace('#include <colorspace_fragment>',
+        'gl_FragColor = vec4( mix( vec3(1.0), gl_FragColor.rgb, gl_FragColor.a ), 1.0 );\n#include <colorspace_fragment>');
+  };
+  m.customProgramCacheKey = () => 'ovl_shadow_v1';
+  m.userData.renderQueue = (desc && desc.renderQueue >= 0) ? desc.renderQueue : 2900;
+
+  orig.userData.__ovl = m;
+  return m;
+}
+
+// 虹膜 = 源站 stencil 写入方（Nz/Oz 里 eye 层负责 Yc 位）。这里只写 STENCIL_IRIS 这一位，
+// 且用 Replace + 只开放该位的 writeMask，避免污染其它位（将来补头发位 ko 时可直接叠加）。
+function isIrisMesh(o, desc) {
+  if (!desc || desc.kind !== 'eye') return false;
+  const nm = (o.name || '') + ' ' + (o.parent && o.parent.name || '') + ' ' +
+             (desc.mat && desc.mat.name || '');
+  return /iris/i.test(nm);
+}
+function applyIrisStencil(mat) {
+  if (!mat || Array.isArray(mat)) return;
+  mat.stencilWrite = true;
+  mat.stencilFunc = THREE.AlwaysStencilFunc;
+  mat.stencilRef = STENCIL_IRIS;
+  mat.stencilFuncMask = STENCIL_IRIS;
+  mat.stencilWriteMask = STENCIL_IRIS;      // 只置这一位
+  mat.stencilFail = THREE.KeepStencilOp;
+  mat.stencilZFail = THREE.KeepStencilOp;
+  mat.stencilZPass = THREE.ReplaceStencilOp;
+}
+
+// 源站 addPreDepth()：给阴影板再做一份「只写深度」的副本
+// （_EnablePreDepthPass===1 的面具阴影需要，防止板子被自己的曲面挡住）
+function makeOverlayPreDepth(srcMesh, ovlMat) {
+  const dm = new THREE.MeshBasicMaterial({
+    colorWrite: false,
+    depthWrite: true,
+    depthTest: true,
+    transparent: true,
+    side: THREE.DoubleSide,
+    polygonOffset: ovlMat.polygonOffset,
+    polygonOffsetFactor: ovlMat.polygonOffsetFactor,
+    polygonOffsetUnits: ovlMat.polygonOffsetUnits
+  });
+  dm.name = ovlMat.name + ' (depth)';
+  // 深度副本同样要过 stencil：否则它会把深度写到虹膜前面，主材质反而被这块深度挡住
+  dm.stencilWrite = ovlMat.stencilWrite;
+  dm.stencilFunc = ovlMat.stencilFunc;
+  dm.stencilRef = ovlMat.stencilRef;
+  dm.stencilFuncMask = ovlMat.stencilFuncMask;
+  dm.stencilWriteMask = 0;
+  dm.stencilFail = THREE.KeepStencilOp;
+  dm.stencilZFail = THREE.KeepStencilOp;
+  dm.stencilZPass = THREE.KeepStencilOp;
+  // 源站：主材质 polygonOffsetUnits -= 4，让实色板稳定压在深度副本之上
+  ovlMat.polygonOffsetUnits -= 4;
+  const mesh = srcMesh.isSkinnedMesh
+    ? new THREE.SkinnedMesh(srcMesh.geometry, dm)
+    : new THREE.Mesh(srcMesh.geometry, dm);
+  if (srcMesh.isSkinnedMesh) mesh.bind(srcMesh.skeleton, srcMesh.bindMatrix);
+  mesh.name = (srcMesh.name || 'overlay') + ' (depth)';
+  mesh.renderOrder = (srcMesh.renderOrder || 2900) - 0.001;
+  mesh.frustumCulled = false;
+  mesh.visible = false;
+  mesh.castShadow = false;
+  mesh.receiveShadow = false;
+  return mesh;
+}
+
+// ---- 受光描边：源站 R110（描边走同一套 ramp + R312，故受光侧变浅、背光侧变深）----
+const NPR_OUTLINE = /* glsl */`
+{
+  // ===== 源站 fz：描边基色 =====
+  //   #ifdef Q293(_OutlineTintEnable) → 直接用 Q62=_OutlineTintColor
+  //   #else → R53(base, Q253=_OutlineColorSaturation) * Q183=_OutlineColorBrightness
+  //   base = _BaseColor * texture(_BaseMap, vUv)  → 逐纹素取色，故皮肤/衣服/头发自动不同色
+  vec4 base = vec4( uBaseColor, 1.0 );
+  #ifdef NPR_OUTLINE_BASEMAP
+    base *= texture2D( uBaseMap, vUv * uBaseST.xy + uBaseST.zw );
+  #endif
+  #ifdef NPR_OUTLINE_ALPHACLIP
+    if ( base.a < uClipThreshold ) discard;
+  #endif
+  #ifdef NPR_OUTLINE_TINT
+    vec3 outline = uOutlineTint;
+  #else
+    vec3 outline = R53( base.rgb, uOutlineSaturation ) * uOutlineBrightness;
+  #endif
+
+  vec3 R294 = outline;
+  vec3 N = normalize( vON );
+  vec3 V = normalize( cameraPosition - vWP );
+  vec3 L = normalize( uRigMain );
+
+  vec3 R173 = R53( R294, uShadowSaturation ) * uShadowBrightness;
+  R173 *= 0.96 * uEnvMul;
+
+  float x = clamp( dot(N, L) + uRangeBias, -1.0, 1.0 );
+  vec4  R97 = texture2D( uRamp, vec2( clamp(x*0.5 + 0.5, 0.002, 0.998), 0.5 ) );
+  float R138 = min( R97.a, 1.0 );
+
+  // 非 skin 分支：deep 叠加「法线 vs 相机轴」的 View 项（vx），让描边随朝向变化
+  float vx = clamp( ( dot(N, normalize(uCamAxis)) - 0.25 ) * 1.333333, 0.0, 1.0 );
+  vec3  R126 = R294 * 0.96;
+  float deep = clamp( R97.a + vx*vx*(3.0 - 2.0*vx), 0.0, 1.0 );
+
+  float R290 = R30( 0.65 * R173 );
+  vec3  R57  = mix( R290 + 1.2*(0.65*R173 - R290), R173, deep );
+  R57 = mix( R57, R126, R138 );
+
+  float R29 = max(R97.r, max(R97.g, R97.b)) - min(R97.r, min(R97.g, R97.b));
+  vec3  color = R57 * mix( vec3(1.0), R97.rgb, R29 );
+  color *= clamp( R30(R57) / max(R30(color), 0.001), 0.0, 1.5 );
+  vec3  R313 = color;
+
+  float R125 = clamp( N.y + 0.15, 0.0, 1.0 ) * 1.5 + 0.5;
+  vec3  R36  = uLightColor * uMainInt;
+  color *= mix( uShadowTint, vec3(1.0), R138 ) * R125 * uNz * uLightColor
+         + mix( vec3(R30(R36)), R36, R138 );
+
+  float R247 = R30(color);
+  float R209 = clamp( R247 - 0.5, 0.0, 0.5 );
+  color = mix( color, R247 + (color - R247)*(R209*R209 + 1.0), uSatLift );
+
+  R190 = R126;
+  R250 = R173 / max( uEnvMul, 1e-4 );
+  R330 = N;
+  R251 = 1.0;
+  R284 = vec3( 0.0 );
+  R332 = 1.0;
+  R88  = 1.0;
+  R157 = 0.0;
+
+  color = R312( color, N, N, N, V, R313, R294 * 0.96, 0.0, 0.0 );
+  gl_FragColor = vec4( color, diffuseColor.a );
+}
+`;
+
+// 描边颜色统一在 shader 内按逐纹素 base map 计算（源站 fz），
+// 各部位自动不同色：Q62=_OutlineTintColor / Q253=_OutlineColorSaturation / Q183=_OutlineColorBrightness
+// Unity 材质面板的颜色是 sRGB，进 shader 前需转到 linear（等价源站 av()）
+function outlineTintColor(arr) {
+  const c = new THREE.Color();
+  if (Array.isArray(arr) && arr.length >= 3) c.setRGB(arr[0], arr[1], arr[2]);
+  else c.setRGB(1, 1, 1);
+  return c.convertSRGBToLinear();
+}
+
+// 全局描边 uniform：uResolution 每帧/每 resize 同步 drawingBuffer 尺寸（源站 Q31）
+const outlineUniforms = {
+  uResolution:    { value: new THREE.Vector2(1, 1) },
+  uOutlineWidth:  { value: 0.5 },        // 源站 Q159 = _OutlineWidth ?? 0.5
+  uOutlineOffsetZ:{ value: 0.0 }         // 源站 Q203 = _OutlineOffsetZ ?? 0
+};
+function syncOutlineResolution() {
+  renderer.getDrawingBufferSize(outlineUniforms.uResolution.value);
+}
+
+// 源站描边顶点着色器 pz 的屏幕空间宽度算法（逐行移植自 BKD6jSn4.js）
+//   屏幕空间常量宽度（不随距离缩放过分），支持 _OutlineMask(rg)：r=宽度系数 g=Z偏移系数
+function makeOutlineMat(srcMat, useOutlineNormal, desc) {
+  const mat = new THREE.MeshBasicMaterial({ side: THREE.BackSide });
+  mat.defines = {};
+  // 源站 JB = '_outline_normal'：用美术指定的描边法线，避免硬边模型描边断裂
+  if (useOutlineNormal) mat.defines.NPR_OUTLINE_NORMAL = '';
+  // 源站 Q185 = _EnableOutlineMask===1 && _OutlineMask
+  const f = (desc && desc.floats) || {};
+  const cols = (desc && desc.colors) || {};
+  const maskTex = desc && desc.slots ? desc.slots._OutlineMask : null;
+  if (f._EnableOutlineMask === 1 && maskTex) mat.defines.NPR_OUTLINE_MASK = '';
+  // Q293 = _OutlineTintEnable：描边直接用 _OutlineTintColor（美术手绘的分区颜色）
+  if ((f._OutlineTintEnable ?? 0) !== 0) mat.defines.NPR_OUTLINE_TINT = '';
+  // base map：GLTF 的 baseColorTexture 在 three 侧即 srcMat.map（ident=_BaseMap）
+  const baseMap = (desc && desc.slots && desc.slots._BaseMap) || (srcMat && srcMat.map) || null;
+  if (baseMap) mat.defines.NPR_OUTLINE_BASEMAP = '';
+  // Q184/Q193 = _AlphaClip / _AlphaClipThreshold：透明镂空处不描边
+  if (f._AlphaClip === 1) mat.defines.NPR_OUTLINE_ALPHACLIP = '';
+
+  mat.onBeforeCompile = (shader) => {
+    for (const k in U) shader.uniforms[k] = U[k];
+    shader.uniforms.uResolution     = outlineUniforms.uResolution;
+    shader.uniforms.uOutlineWidth   = { value: f._OutlineWidth  ?? 0.5 };
+    shader.uniforms.uOutlineOffsetZ = { value: f._OutlineOffsetZ ?? 0.0 };
+    shader.uniforms.uOutlineBrightness = { value: f._OutlineColorBrightness ?? 0.5 };   // Q183
+    shader.uniforms.uOutlineSaturation = { value: f._OutlineColorSaturation ?? 1.0 };   // Q253
+    shader.uniforms.uOutlineTint   = { value: outlineTintColor(cols._OutlineTintColor) }; // Q62
+    shader.uniforms.uBaseColor     = { value: (srcMat && srcMat.color)
+                                                ? srcMat.color.clone() : new THREE.Color(1,1,1) };
+    if (maskTex) shader.uniforms.uOutlineMask = { value: maskTex };
+    if (baseMap) {
+      shader.uniforms.uBaseMap = { value: baseMap };
+      shader.uniforms.uBaseST  = { value: new THREE.Vector4(
+        baseMap.repeat.x, baseMap.repeat.y, baseMap.offset.x, baseMap.offset.y) };
+    }
+    if (mat.defines.NPR_OUTLINE_ALPHACLIP) {
+      shader.uniforms.uClipThreshold = { value: f._AlphaClipThreshold ?? 0.5 };
+    }
+
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>',
+               '#include <common>\nvarying vec3 vWP;\nvarying vec3 vON;\n#ifndef USE_UV\nvarying vec2 vUv;\n#endif\n' +
+               'uniform vec2 uResolution;\nuniform float uOutlineWidth;\nuniform float uOutlineOffsetZ;\n' +
+               '#ifdef NPR_OUTLINE_MASK\nuniform sampler2D uOutlineMask;\n#endif\n' +
+               '#ifdef NPR_OUTLINE_NORMAL\nattribute vec3 aOutlineNormal;\n#endif')
+      .replace('#include <project_vertex>', `#include <project_vertex>
+  vWP = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;
+  vUv = uv;
+  {
+    // ===== 源站 pz：屏幕空间描边（BKD6jSn4.js 逐行移植）=====
+    #ifdef NPR_OUTLINE_NORMAL
+      vec3 oN = normalize( aOutlineNormal );
+    #else
+      vec3 oN = normalize( objectNormal );
+    #endif
+    vON = normalize( mat3( modelMatrix ) * oN );
+    vec3 nVS = normalize( normalMatrix * oN );
+    vec2 pn  = ( projectionMatrix * vec4( nVS, 0.0 ) ).xy;
+    pn *= inversesqrt( max( dot( pn, pn ), 1e-12 ) );   // 归一化投影法线
+    pn.x *= uResolution.y / uResolution.x;              // 分辨率 aspect 校正（Q31）
+    float halfFov = atan( 1.0 / projectionMatrix[1][1] );
+    float w = gl_Position.w;
+    // 基础宽度：0.392699(=PI/8)/halfFov * width * 近距衰减 * 0.005
+    vec2 off = pn * ( 0.392699 / halfFov * uOutlineWidth
+                      * clamp( w * halfFov * 4.583663, 0.0, 1.0 ) * 0.005 );
+    // 宽度上限（防远处的描边超限发闪）
+    vec2 cap = min( max( w, 0.0 ), 1.570796 / halfFov ) / uResolution;
+    off = mix( off, sign( off ) * cap, vec2( lessThan( abs( off ), cap ) ) );
+    float zOff = uOutlineOffsetZ;                        // 源站 Q203
+    #ifdef NPR_OUTLINE_MASK
+      vec2 mk = texture2D( uOutlineMask, uv ).rg;        // _OutlineMask: r=宽度 g=Z偏移
+      off *= mk.r;  zOff *= mk.g;
+    #endif
+    gl_Position.xy += off;
+    // Z 前移（贴模型表面，避免自遮挡）
+    vec4 pz = projectionMatrix * vec4( mvPosition.xy, mvPosition.z - 0.1 * zOff, 1.0 );
+    gl_Position.z = pz.z * w / pz.w;
+  }`);
+
+    // 注意：varying vUv 由 NPR_GLSL 统一声明，此处不要重复声明
+    shader.fragmentShader =
+      'varying vec3 vON;\n' +
+      'uniform float uOutlineBrightness;\nuniform float uOutlineSaturation;\n' +
+      'uniform vec3  uOutlineTint;\nuniform vec3  uBaseColor;\n' +
+      '#ifdef NPR_OUTLINE_BASEMAP\nuniform sampler2D uBaseMap;\nuniform vec4 uBaseST;\n#endif\n' +
+      '#ifdef NPR_OUTLINE_ALPHACLIP\nuniform float uClipThreshold;\n#endif\n' +
+      NPR_GLSL + '\n' + shader.fragmentShader;
+    shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', NPR_OUTLINE);
+  };
+  const variants = Object.keys(mat.defines).sort().join(',');
+  mat.customProgramCacheKey = () => 'npr_outline_v3|' + variants;
+  return mat;
+}
+
+// ---------- 模型加载 ----------
+const loader = new GLTFLoader();
+let outlineGroup = null;
+
+// 源站面部形变层（face.json → ctrls/blinks/emotions）
+let faceMorph = null;
+let vtsBinding = null;           // VTS 面捕绑定实例（按钮创建；眼部参数喂给 faceMorph）
+let faceRigUrl = null;
+let faceLoading = null;
+let lastFrameMs = performance.now();
+let lastRawMs = 0;               // 眼部 raw 回显节流
+
+function setBlinkStatus(msg) {
+  const el = document.getElementById('blinkStatus');
+  if (el) el.textContent = msg;
+}
+
+async function attachFace(gltf, label) {
+  faceMorph = null;
+  faceRigUrl = `./faces/${label}.face.json`;
+  setBlinkStatus('面部：加载中…');
+  faceLoading = loadFaceRig(faceRigUrl)
+    .then(rig => {
+      if (!current || current !== gltf.scene) return null;
+      const fm = createFaceMorph(THREE, rig, gltf.scene, {
+        blink: document.getElementById('autoBlink')?.checked !== false,
+      });
+      fm.reset();
+      faceMorph = fm;
+      window.__face = fm;
+      // 把新面部层交给已连接的 VTS（换模型后眨眼仍能持续）
+      if (vtsBinding) {
+        // 换模型 → 头部骨骼也换了，旧的已不在场景里，重绑一次（否则头不动）
+        if (vtsBinding.rebindIfStale && vtsBinding.rebindIfStale()) {
+          console.log('[VTS] 已随模型切换重新绑定头部骨骼：' + (vtsBinding.bone && vtsBinding.bone.name));
+        }
+        vtsBinding.setFace(fm);
+      }
+      let blinkName = '(无)';
+      const emo = rig.emotions[fm.emotion];
+      if (emo && emo.blink) blinkName = emo.blink;
+      if (fm.missing.length) console.warn('[face] 模型缺少骨骼：', fm.missing);
+      setBlinkStatus(`面部：${fm.bones.filter(Boolean).length}/${rig.bones.length} 骨 · ${fm.emotion} · ${blinkName}`);
+      return fm;
+    })
+    .catch(e => {
+      faceMorph = null;
+      setBlinkStatus('面部：' + (e.message || e));
+      return null;
+    });
+  return faceLoading;
+}
+
+function clearModel() {
+  if (!current) return;
+  clearStyle();
+  scene.remove(current);
+  current.traverse(o => {
+    if (o.isMesh) {
+      o.geometry?.dispose();
+      const m = o.material;
+      (Array.isArray(m) ? m : [m]).forEach(mm => {
+        for (const k in mm) { const v = mm[k]; if (v && v.isTexture) v.dispose(); }
+        mm.dispose?.();
+      });
+    }
+  });
+  current = null;
+  currentAssets = new Map();
+  headFrame = null;
+  faceMorph = null;
+  window.__face = null;
+  if (vtsBinding) vtsBinding.setFace(null);
+}
+
+// 注意：traverse 内部会缓存 children.length，回调里增删子节点会越过数组边界，
+// 所以所有结构性修改都先取快照再执行。
+function collectMeshes(root) {
+  const out = [];
+  root.traverse(o => { if (o.isMesh) out.push(o); });
+  return out;
+}
+
+function clearStyle() {
+  if (!current) return;
+  for (const o of collectMeshes(current)) {
+    const pd = o.userData.preDepthMesh;
+    if (pd) {
+      pd.parent?.remove(pd);
+      pd.material?.dispose?.();
+      o.userData.preDepthMesh = null;
+    }
+    if (o.userData.origMat) o.material = o.userData.origMat;
+    if (o.userData.isOverlay) o.visible = true;
+  }
+  if (outlineGroup) {
+    outlineGroup.traverse(o => { if (o.isMesh) o.material?.dispose?.(); });
+    current.remove(outlineGroup);
+    outlineGroup = null;
+  }
+}
+
+function rebuildStyle() {
+  clearStyle();
+  if (!current) return;
+  const toonOn = document.getElementById('toon').checked;
+  const outlineOn = document.getElementById('outline').checked;
+  const faceShadowOn = document.getElementById('faceShadow').checked;
+  const meshes = collectMeshes(current);
+  // 阴影板沿视深的推近量按模型尺度自适应（壳与皮肤的间隙与模型大小成正比）
+  let ovlPush = 0.035;
+  {
+    const bb = new THREE.Box3().setFromObject(current);
+    const h = bb.getSize(new THREE.Vector3()).y;
+    if (h > 1e-6) ovlPush = Math.max(h * 0.022, 0.004);
+  }
+
+  // 屏幕空间描边：宽度由各材质 _OutlineWidth 决定，不再按模型尺度缩放
+  syncOutlineResolution();
+
+  // ---- 源站 Qx.prepare()：先把 OverlayShadow 阴影板识别出来 ----
+  for (const o of meshes) {
+    if (o.userData.isOverlayDepth) continue;
+    const src = Array.isArray(o.material) ? o.material[0] : o.material;
+    const desc = currentAssets.get(src);
+    if (desc && desc.kind === 'overlay') {
+      if (!o.userData.ovlMat) o.userData.ovlMat = makeOverlayShadow(src, desc);
+      o.userData.isOverlay = true;
+    }
+  }
+
+  const newPreDepths = [];
+  for (const o of meshes) {
+    if (o.userData.isOverlayDepth) continue;
+    // 自阴影（源站 o8/Q289 私有阴影 → 用 Three 阴影贴图等价实现）
+    o.castShadow = true;
+    o.receiveShadow = true;
+    if (!o.userData.origMat) o.userData.origMat = o.material;
+
+    // ---- 阴影贴片：乘法投影板，不参与 NPR / 描边 / 投影 ----
+    if (o.userData.isOverlay) {
+      const om = o.userData.ovlMat;
+      if (om.userData.uPush) om.userData.uPush.value = ovlPush;
+      o.material = om;
+      o.renderOrder = om.userData.renderQueue;
+      o.visible = faceShadowOn && toonOn;
+      o.castShadow = false;
+      o.receiveShadow = false;
+      // _EnablePreDepthPass===1 → 补一份只写深度的副本（源站 addPreDepth）
+      const od = currentAssets.get(Array.isArray(o.userData.origMat) ? o.userData.origMat[0] : o.userData.origMat);
+      if (od && od.floats && od.floats._EnablePreDepthPass === 1) {
+        if (!o.userData.preDepthMesh) {
+          const dm = makeOverlayPreDepth(o, om);
+          dm.userData.isOverlayDepth = true;
+          dm.visible = o.visible;
+          newPreDepths.push({ parent: o.parent || current, mesh: dm });
+          o.userData.preDepthMesh = dm;
+        }
+        o.userData.preDepthMesh.visible = o.visible;
+      }
+      continue;
+    }
+
+    if (toonOn) {
+      if (!o.userData.nprMat) {
+        const src = Array.isArray(o.userData.origMat) ? o.userData.origMat[0] : o.userData.origMat;
+        // 'tangent' 是 three 保留的 attribute 名；Q37 需要世界切线，这里同样用安全别名零拷贝指向
+        const desc = currentAssets.get(src);
+        if (desc && desc.hasTangent && o.geometry.attributes.tangent && !o.geometry.attributes.aTan) {
+          o.geometry.setAttribute('aTan', o.geometry.attributes.tangent);
+        }
+        o.userData.nprMat = makeNPR(o.userData.origMat, desc);
+      }
+      o.material = o.userData.nprMat;
+    } else {
+      o.material = o.userData.origMat;
+    }
+
+    // ---- 虹膜写 stencil 标记位 → 让 _ShadowOverIris=4 的阴影板跳过瞳孔 ----
+    // 只在开启面部阴影时才需要；关掉时阴影板本来就 invisible，写不写无所谓。
+    const irisDesc = currentAssets.get(Array.isArray(o.userData.origMat) ? o.userData.origMat[0] : o.userData.origMat);
+    if (faceShadowOn && isIrisMesh(o, irisDesc)) applyIrisStencil(o.material);
+  }
+  // 结构性修改统一放到遍历结束后执行
+  for (const { parent, mesh } of newPreDepths) if (mesh && mesh.isObject3D) parent.add(mesh);
+
+  if (outlineOn) {
+    const g = new THREE.Group();
+    for (const o of meshes) {
+      if (o.userData.isOverlay || o.userData.isOverlayDepth) continue;   // 阴影板不描边
+      const src = Array.isArray(o.userData.origMat) ? o.userData.origMat[0] : o.userData.origMat;
+      // '_OUTLINE_NORMAL' 以下划线+大写开头属 GLSL 保留字，不能直接用作 attribute 名，
+      // 故另存一份安全别名（同一 BufferAttribute 对象，零拷贝）。
+      const useON = !!(o.geometry.attributes && o.geometry.attributes._OUTLINE_NORMAL);
+      if (useON && !o.geometry.attributes.aOutlineNormal) {
+        o.geometry.setAttribute('aOutlineNormal', o.geometry.attributes._OUTLINE_NORMAL);
+      }
+      const om = makeOutlineMat(src, useON, currentAssets.get(src));
+      let om2;
+      if (o.isSkinnedMesh) {
+        om2 = new THREE.SkinnedMesh(o.geometry, om);
+        om2.bind(o.skeleton, o.bindMatrix);
+      } else {
+        om2 = new THREE.Mesh(o.geometry, om);
+      }
+      om2.frustumCulled = false;
+      if (om2 && om2.isObject3D) g.add(om2);
+    }
+    outlineGroup = g;
+    current.add(g);
+  }
+}
+
+function fitCameraToObject(obj) {
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z) || 1;
+  obj.position.sub(center);
+  const dist = maxDim * 1.6;
+  camera.position.set(0, size.y * 0.15, dist);
+  camera.near = maxDim / 100; camera.far = maxDim * 100;
+  refreshCameraProjection();
+  controls.target.set(0, 0, 0);
+  defaultCamPos.copy(camera.position);
+}
+
+// 模型真实高度：只能用骨骼世界坐标量。
+// （SkinnedMesh 的 geometry boundingBox 在 Z-up 绑定空间里，Box3.setFromObject 会算出错的值）
+function measureByBones(obj) {
+  let minY = Infinity, maxY = -Infinity, n = 0;
+  const p = new THREE.Vector3();
+  obj.traverse(o => {
+    if (!o.isBone) return;
+    o.getWorldPosition(p);
+    if (!isFinite(p.y)) return;
+    if (p.y < minY) minY = p.y;
+    if (p.y > maxY) maxY = p.y;
+    n++;
+  });
+  return n ? { minY, maxY, height: Math.max(maxY - minY, 0.1), count: n } : null;
+}
+
+// 默认视角对准头部：target=头部骨骼世界坐标，距离按骨骼量出的身高推算，保持 +Z 正前方
+// 模型加载完成后调用；「复位视角」也回到这个位置。
+function focusOnHead() {
+  if (!current) return false;
+  scene.updateMatrixWorld(true);
+
+  let head = null;
+  current.traverse(o => { if (!head && (o.name === 'Head_Local' || o.name === 'Head')) head = o; });
+
+  const target = new THREE.Vector3();
+  if (head) head.getWorldPosition(target);
+
+  const bb = measureByBones(current);
+  const h = bb ? bb.height : 1.7;
+
+  if (!head) {
+    // 兜底：骨骼包围盒顶部往下 8%
+    target.set(0, bb ? bb.maxY - h * 0.08 : 1.6, 0);
+  }
+
+  target.y += h * 0.05;                     // 从颈部关节稍微上移到头部中心
+  const dist = Math.max(h * 0.40, 0.3);     // 头 + 肩的取景距离
+
+  camera.position.set(target.x, target.y, target.z + dist);
+  camera.near = Math.max(dist / 100, 0.001);
+  camera.far = Math.max(dist * 200, 100);
+  refreshCameraProjection();
+  controls.target.copy(target);
+  controls.update();
+
+  defaultCamPos.copy(camera.position);
+  defaultCamTarget.copy(target);
+  return true;
+}
+
+// ---------- 透视 / 正交相机切换 ----------
+// 正交相机的视锥从「当前激活相机到 target 的距离」推导（world units），使两种相机在切换瞬间取景一致：
+//   半高 = tan(FOV/2) × 距离，半宽 = 半高 × 宽高比
+// 这样正交模式不会因没透视而把角色缩成一团，也不会放大到出框。
+function syncOrthoFrustum() {
+  const d = camera.position.distanceTo(controls.target) || 1;
+  const halfH = Math.tan(THREE.MathUtils.degToRad(PERSP_FOV) / 2) * d;
+  const halfW = halfH * (innerWidth / innerHeight);
+  orthoCamera.left = -halfW; orthoCamera.right = halfW;
+  orthoCamera.top = halfH;   orthoCamera.bottom = -halfH;
+  orthoCamera.near = 0.01;   orthoCamera.far = d * 4 + 100;
+  orthoCamera.zoom = 1;
+  orthoCamera.updateProjectionMatrix();
+}
+
+// 按当前激活相机刷新投影矩阵（两种相机都适用）
+function refreshCameraProjection() {
+  if (camera === orthoCamera) syncOrthoFrustum();
+  else camera.updateProjectionMatrix();
+}
+
+// 在透视 / 正交之间切换；复制位姿避免视角跳变，并同步 OrbitControls 与渲染管线
+function setCameraOrtho(ortho) {
+  const next = ortho ? orthoCamera : perspCamera;
+  if (next === camera) return;
+  next.position.copy(camera.position);
+  next.quaternion.copy(camera.quaternion);
+  next.up.copy(camera.up);
+  if (ortho) syncOrthoFrustum();
+  camera = next;
+  controls.object = camera;     // OrbitControls 改用新相机
+  renderPass.camera = camera;   // 渲染管线改用新相机
+  camera.updateProjectionMatrix();
+  controls.update();
+}
+
+function loadModel(path, label) {
+  setStatus('加载中：' + path);
+  clearModel();
+  loader.load(path, async (gltf) => {
+    current = gltf.scene;
+    scene.add(current);
+    fitCameraToObject(current);
+    focusOnHead();               // 默认视角直接对准头部（不走全身）
+    setStatus('解析 NPR 材质资产…');
+
+    // 面部形变（源站 face.json，独立于 NPR 材质，失败不影响渲染）
+    const chr = label || (path.match(/(chr_\d+_[a-z0-9]+)/i) || [])[1];
+    if (chr) attachFace(gltf, chr);
+
+    // 先从 GLB extras 取回源站专属资产，再据此构建 NPR 材质
+    let summary = '';
+    try {
+      const map = await buildNPRAssets(gltf);
+      const kinds = {};
+      for (const d of map.values()) kinds[d.kind] = (kinds[d.kind] || 0) + 1;
+      const slotNames = new Set();
+      let nSlots = 0;
+      for (const d of map.values()) for (const s in d.slots) { slotNames.add(s); nSlots++; }
+      // 高级特性的实际启用情况（便于确认移植是否真的生效）
+      const cnt = k => [...map.values()].filter(d => d.uniforms && d.uniforms[k] && d.uniforms[k].value).length;
+      const nHair = [...map.values()].filter(d => d.kind === 'hair').length;
+      summary =
+        ` · 材质 ${map.size} [${Object.entries(kinds).map(([k, v]) => k + ':' + v).join(' ')}]` +
+        ` · 专属贴图 ${nSlots} 张` +
+        ` · LUT ${cnt('uHasLut')} / SDF ${cnt('uHasSDF')} / 各向异性 ${nHair}` +
+        ` · 头部骨骼 ${headFrame ? headFrame.head.name : '未找到'}`;
+    } catch (e) {
+      summary = ' · 资产解析失败：' + (e.message || e);
+    }
+
+    rebuildStyle();
+    const anims = gltf.animations?.length || 0;
+    setStatus(`已加载：${path}${summary} · 动画 clip：${anims}（未下载）`);
+  }, (xhr) => {
+    if (xhr.total) setStatus(`加载中 ${Math.round(xhr.loaded/xhr.total*100)}%`);
+  }, (err) => {
+    console.error(err);
+    setStatus('加载失败：' + path + ' — ' + (err.message || err), true);
+  });
+}
+
+// ---------- 后处理 ----------
+// 模板缓冲：OverlayShadow 的 _ShadowOverIris 要靠 stencil 把「虹膜/瞳孔」从阴影板里排除。
+// EffectComposer 默认 RT 不带 stencilBuffer（＝ stencil 测试恒读到 0），必须显式给一个。
+const composerRT = new THREE.WebGLRenderTarget(1, 1, {
+  type: THREE.HalfFloatType,
+  depthBuffer: true,
+  stencilBuffer: true
+});
+composerRT.texture.name = 'EffectComposer.rt1.stencil';
+const composer = new EffectComposer(renderer, composerRT);
+composer.setSize(innerWidth, innerHeight);   // 传了 RT 时构造函数会拿 RT 像素尺寸当 _width，这里纠正回 CSS 尺寸
+const renderPass = new RenderPass(scene, camera);
+// 源站 Mn.bloom = { threshold: .92, intensity: .15, scatter: .4 }（nodes/5.BxGG5F1z.js 的 Sn 类）
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.15, 0.4, 0.92);
+const outputPass = new OutputPass();
+composer.addPass(renderPass);
+composer.addPass(bloomPass);
+composer.addPass(outputPass);
+
+// Bloom 的叠加合成用 AdditiveBlending（alpha 也相加）→ 空背景像素会累积出 ~0.2 的 alpha，
+// 画布不再是「真透明」，背后 #bg 色层被压暗 20%（#808080 显示成 #666666）。
+// 改成「rgb 照旧相加、alpha 只保留目标值」，纯色背景才能像素级等于取色值。
+(function keepDstAlphaOnBloomComposite() {
+  const m = bloomPass.blendMaterial;
+  if (!m) return;
+  m.blending = THREE.CustomBlending;
+  m.blendEquation = THREE.AddEquation;
+  m.blendSrc = THREE.SrcAlphaFactor;
+  m.blendDst = THREE.OneFactor;
+  m.blendSrcAlpha = THREE.ZeroFactor;   // 不写 alpha
+  m.blendDstAlpha = THREE.OneFactor;    // 保留 RenderPass 清出来的 alpha
+  m.needsUpdate = true;
+})();
+
+// ---------- UI 绑定 ----------
+fetch('./models_opt.json').then(r => r.json()).then(models => {
+  const sel = document.getElementById('modelSelect');
+  sel.innerHTML = '';
+  const groups = {};
+  models.forEach((m, i) => { (groups[m.group] ||= []).push({ m, i }); });
+  for (const g in groups) {
+    const og = document.createElement('optgroup'); og.label = g;
+    groups[g].forEach(({ m, i }) => {
+      const o = document.createElement('option'); o.value = i; o.textContent = m.label;
+      og.appendChild(o);
+    });
+    sel.appendChild(og);
+  }
+  sel.addEventListener('change', () => loadModel(models[+sel.value].path, models[+sel.value].label));
+  loadModel(models[0].path, models[0].label);
+}).catch(e => setStatus('无法读取 models.json：' + e, true));
+
+bgSelect.addEventListener('change', () => { applyBackground(); saveBgState(); });
+document.getElementById('vignette').addEventListener('change', applyBackground);
+document.getElementById('showGrid').addEventListener('change', e => grid.visible = e.target.checked);
+
+// 取色器 ↔ 十六进制输入：任一改动都切到「自定义纯色」并即时生效
+bgColorEl.addEventListener('input', () => {
+  bgHexEl.value = bgColorEl.value.toUpperCase();
+  bgHexEl.classList.remove('bad');
+  if (bgSelect.value !== 'custom') bgSelect.value = 'custom';
+  applyBackground(); saveBgState();
+});
+bgHexEl.addEventListener('input', () => {
+  const c = normHex(bgHexEl.value);
+  bgHexEl.classList.toggle('bad', !c);
+  if (!c) return;
+  bgColorEl.value = c;
+  if (bgSelect.value !== 'custom') bgSelect.value = 'custom';
+  applyBackground(); saveBgState();
+});
+bgHexEl.addEventListener('keydown', e => { if (e.key === 'Enter') bgHexEl.blur(); });
+
+document.getElementById('autoBlink').addEventListener('change', e => {
+  faceMorph?.setBlinkEnabled(e.target.checked);
+});
+// VTS 眨眼：关掉后立即把眨眼控制权交还给自动眨眼
+document.getElementById('vtsEyes').addEventListener('change', e => {
+  const b = vtsBinding;
+  if (!b) return;
+  b.cfg.eyes.enabled = e.target.checked;
+  if (!e.target.checked) { b.eyeClose = { l: 0, r: 0 }; b.eyeSeen = false; b._releaseEyes(); }
+});
+document.getElementById('blinkOnce').addEventListener('click', () => {
+  if (!faceMorph) { setBlinkStatus('面部：未加载'); return; }
+  faceMorph.setBlinkEnabled(true);
+  if (!faceMorph.trigger()) setBlinkStatus('面部：该角色无眨眼数据');
+});
+
+// ---------- VTS 头部方向反转（摄像头镜像 / 设备朝向差异导致左右或上下看着反了）----------
+const HEAD_INV_KEY = 'vtsHeadInvert';
+const yawInvEl = document.getElementById('vtsYawInvert');
+const pitchInvEl = document.getElementById('vtsPitchInvert');
+
+function loadHeadInvert() {
+  try {
+    const s = JSON.parse(localStorage.getItem(HEAD_INV_KEY) || 'null');
+    if (s && typeof s.yaw === 'boolean') yawInvEl.checked = s.yaw;
+    if (s && typeof s.pitch === 'boolean') pitchInvEl.checked = s.pitch;
+  } catch (e) { /* 忽略损坏的本地值 */ }
+}
+function pushHeadInvert(persist) {
+  if (vtsBinding && vtsBinding.setHeadInvert) {
+    vtsBinding.setHeadInvert(yawInvEl.checked, pitchInvEl.checked);
+  }
+  if (persist) {
+    try {
+      localStorage.setItem(HEAD_INV_KEY, JSON.stringify({ yaw: yawInvEl.checked, pitch: pitchInvEl.checked }));
+    } catch (e) {}
+  }
+}
+yawInvEl.addEventListener('change', () => pushHeadInvert(true));
+pitchInvEl.addEventListener('change', () => pushHeadInvert(true));
+loadHeadInvert();
+
+// ---------- VTS 眼部量程（raw 到不了 1 → 人全睁模型还半睁，用它拉满）----------
+const EYE_RANGE_KEY = 'vtsEyeRange';
+const eyeMaxEl = document.getElementById('eyeMax');
+const eyeMinEl = document.getElementById('eyeMin');
+const eyeMaxVal = document.getElementById('eyeMaxVal');
+const eyeMinVal = document.getElementById('eyeMinVal');
+const eyeRawTxt = document.getElementById('eyeRawTxt');
+
+function loadEyeRange() {
+  try {
+    const s = JSON.parse(localStorage.getItem(EYE_RANGE_KEY) || 'null');
+    if (s && typeof s.max === 'number') eyeMaxEl.value = String(Math.min(1, Math.max(0.1, s.max)));
+    if (s && typeof s.min === 'number') eyeMinEl.value = String(Math.min(0.5, Math.max(0, s.min)));
+  } catch (e) { /* 忽略损坏的本地值 */ }
+}
+function saveEyeRange() {
+  try { localStorage.setItem(EYE_RANGE_KEY, JSON.stringify({ min: +eyeMinEl.value, max: +eyeMaxEl.value })); } catch (e) {}
+}
+function pushEyeRange(persist) {
+  // 保证 min 至少比 max 低 0.03，否则除零
+  if (+eyeMinEl.value > +eyeMaxEl.value - 0.03) eyeMinEl.value = String(Math.max(0, +eyeMaxEl.value - 0.03));
+  eyeMaxVal.textContent = (+eyeMaxEl.value).toFixed(2);
+  eyeMinVal.textContent = (+eyeMinEl.value).toFixed(2);
+  // 拖动时立刻生效（下一帧 VTS 数据到达即重绘，33ms）
+  if (vtsBinding && vtsBinding.setEyeRange) vtsBinding.setEyeRange(+eyeMinEl.value, +eyeMaxEl.value);
+  updateEyeReadout();
+  if (persist) saveEyeRange();
+}
+/** raw 原值 + 当前量程回显（调量程时对着看「全睁到底给到多少」） */
+function updateEyeReadout() {
+  if (!eyeRawTxt) return;
+  const b = vtsBinding;
+  const fr = v => (typeof v === 'number' ? v.toFixed(2) : '–');
+  const raw = b && b.eyeRaw ? (fr(b.eyeRaw.l) + ' / ' + fr(b.eyeRaw.r)) : '– / –';
+  eyeRawTxt.textContent = 'raw ' + raw + ' · 量程 ' + (+eyeMinEl.value).toFixed(2) + '~' + (+eyeMaxEl.value).toFixed(2);
+}
+eyeMaxEl.addEventListener('input', () => pushEyeRange(true));
+eyeMinEl.addEventListener('input', () => pushEyeRange(true));
+
+document.getElementById('eyeCalOpen').addEventListener('click', () => {
+  const v = vtsBinding && vtsBinding.calibrateOpen();
+  if (v == null) { setBlinkStatus('标定全睁：还没收到 VTS 眼部数据'); return; }
+  eyeMaxEl.value = String(Math.min(1, Math.max(0.1, v)));
+  pushEyeRange(true);
+  setBlinkStatus('已标定：完全睁眼 = raw ' + v.toFixed(2));
+});
+document.getElementById('eyeCalClose').addEventListener('click', () => {
+  const v = vtsBinding && vtsBinding.calibrateClose();
+  if (v == null) { setBlinkStatus('标定全闭：还没收到 VTS 眼部数据'); return; }
+  eyeMinEl.value = String(Math.min(0.5, Math.max(0, v)));
+  pushEyeRange(true);
+  setBlinkStatus('已标定：完全闭眼 = raw ' + v.toFixed(2));
+});
+document.getElementById('eyeCalReset').addEventListener('click', () => {
+  eyeMaxEl.value = '1'; eyeMinEl.value = '0';
+  pushEyeRange(true);
+  setBlinkStatus('眼部量程已重置为 0..1');
+});
+loadEyeRange();
+pushEyeRange(false);
+
+// ---------- VTS 身体微动（头部 yaw → 整个模型根水平微移，幅度可调）----------
+const BODY_SWAY_KEY = 'vtsBodySway';
+const bodySwayEl = document.getElementById('vtsBodySway');
+const bodySwayInvEl = document.getElementById('vtsBodyInvert');
+const bodySwayRangeEl = document.getElementById('bodySwayRange');
+const bodySwayVal = document.getElementById('bodySwayVal');
+
+function loadBodySway() {
+  try {
+    const s = JSON.parse(localStorage.getItem(BODY_SWAY_KEY) || 'null');
+    if (s && typeof s.enabled === 'boolean') bodySwayEl.checked = s.enabled;
+    if (s && typeof s.invert === 'boolean') bodySwayInvEl.checked = s.invert;
+    if (s && typeof s.range === 'number') bodySwayRangeEl.value = String(Math.min(0.2, Math.max(0, s.range)));
+  } catch (e) { /* 忽略损坏的本地值 */ }
+}
+function saveBodySway() {
+  try {
+    localStorage.setItem(BODY_SWAY_KEY, JSON.stringify({
+      enabled: bodySwayEl.checked, invert: bodySwayInvEl.checked, range: +bodySwayRangeEl.value
+    }));
+  } catch (e) {}
+}
+function pushBodySway(persist) {
+  bodySwayVal.textContent = (+bodySwayRangeEl.value).toFixed(3);
+  const b = vtsBinding;
+  if (b && b.setBodySway) {
+    b.setBodySway({ enabled: bodySwayEl.checked, invert: bodySwayInvEl.checked, range: +bodySwayRangeEl.value });
+  }
+  if (persist) saveBodySway();
+}
+bodySwayEl.addEventListener('change', () => pushBodySway(true));
+bodySwayInvEl.addEventListener('change', () => pushBodySway(true));
+bodySwayRangeEl.addEventListener('input', () => pushBodySway(true));
+loadBodySway();
+pushBodySway(false);
+
+// ---------- VTS 口型（VTS 嘴部参数 → face.json 的元音口型 ctrl a/i/u）----------
+const MOUTH_KEY = 'vtsMouth';
+const mouthEl   = document.getElementById('vtsMouth');
+const mouthModeEl = document.getElementById('mouthMode');
+const mouthGains = {
+  open:   document.getElementById('mouthOpenGain'),
+  wide:   document.getElementById('mouthWideGain'),
+  pucker: document.getElementById('mouthPuckerGain'),
+  smile:  document.getElementById('mouthSmileGain')
+};
+const mouthGainsVal = {
+  open:   document.getElementById('mouthOpenGainVal'),
+  wide:   document.getElementById('mouthWideGainVal'),
+  pucker: document.getElementById('mouthPuckerGainVal'),
+  smile:  document.getElementById('mouthSmileGainVal')
+};
+const mouthSmoothEl = document.getElementById('mouthSmooth');
+const mouthSmoothVal = document.getElementById('mouthSmoothVal');
+const mouthXInvEl = document.getElementById('mouthXInvert');
+const mouthRawTxt = document.getElementById('mouthRawTxt');
+
+function loadMouth() {
+  try {
+    const s = JSON.parse(localStorage.getItem(MOUTH_KEY) || 'null');
+    if (!s) return;
+    if (typeof s.enabled === 'boolean') mouthEl.checked = s.enabled;
+    if (s.mode === 'viseme' || s.mode === 'blend') mouthModeEl.value = s.mode;
+    if (typeof s.smoothing === 'number') mouthSmoothEl.value = String(Math.min(0.9, Math.max(0, s.smoothing)));
+    if (typeof s.xInvert === 'boolean') mouthXInvEl.checked = s.xInvert;
+    for (const k in mouthGains) {
+      if (typeof s.gains?.[k] === 'number') mouthGains[k].value = String(s.gains[k]);
+    }
+  } catch (e) { /* 忽略损坏的本地值 */ }
+}
+function saveMouth() {
+  try {
+    const gains = {};
+    for (const k in mouthGains) gains[k] = +mouthGains[k].value;
+    localStorage.setItem(MOUTH_KEY, JSON.stringify({
+      enabled: mouthEl.checked, mode: mouthModeEl.value, smoothing: +mouthSmoothEl.value,
+      xInvert: mouthXInvEl.checked, gains
+    }));
+  } catch (e) {}
+}
+function pushMouth(persist) {
+  for (const k in mouthGainsVal) mouthGainsVal[k].textContent = (+mouthGains[k].value).toFixed(2);
+  mouthSmoothVal.textContent = (+mouthSmoothEl.value).toFixed(2);
+  const b = vtsBinding;
+  if (b && b.setMouth) {
+    const gains = {};
+    for (const k in mouthGains) gains[k] = +mouthGains[k].value;
+    b.setMouth({
+      enabled: mouthEl.checked, mode: mouthModeEl.value, smoothing: +mouthSmoothEl.value,
+      xInvert: mouthXInvEl.checked, gains
+    });
+  }
+  updateMouthReadout();
+  if (persist) saveMouth();
+}
+/** raw 张口原值 + 当前量程回显 */
+function updateMouthReadout() {
+  if (!mouthRawTxt) return;
+  const b = vtsBinding;
+  const r = b && b.mouthRaw;
+  const f = v => (typeof v === 'number' ? v.toFixed(2) : '–');
+  const txt = r
+    ? 'raw 张' + f(r.open) + ' 咧' + f(r.wide) + ' 嘟' + f(r.pucker) + ' 笑' + f(r.smile)
+    : (b && b.face && b.face.mouthCapable === false ? '该角色无口型数据' : 'raw –');
+  mouthRawTxt.textContent = txt;
+}
+mouthEl.addEventListener('change', () => pushMouth(true));
+mouthModeEl.addEventListener('change', () => pushMouth(true));
+mouthXInvEl.addEventListener('change', () => pushMouth(true));
+for (const k in mouthGains) mouthGains[k].addEventListener('input', () => pushMouth(true));
+mouthSmoothEl.addEventListener('input', () => pushMouth(true));
+
+document.getElementById('mouthCalOpen').addEventListener('click', () => {
+  const v = vtsBinding && vtsBinding.calibrateMouthOpen && vtsBinding.calibrateMouthOpen();
+  if (v == null) { setBlinkStatus('标定张大：还没收到 VTS 嘴部数据'); return; }
+  setBlinkStatus('已标定：张大嘴 = raw ' + v.toFixed(2));
+});
+document.getElementById('mouthCalClose').addEventListener('click', () => {
+  const v = vtsBinding && vtsBinding.calibrateMouthClose && vtsBinding.calibrateMouthClose();
+  if (v == null) { setBlinkStatus('标定闭合：还没收到 VTS 嘴部数据'); return; }
+  setBlinkStatus('已标定：闭嘴 = raw ' + v.toFixed(2));
+});
+document.getElementById('mouthCalReset').addEventListener('click', () => {
+  if (vtsBinding && vtsBinding.setMouthRange) vtsBinding.setMouthRange(0, 1);
+  setBlinkStatus('口型量程已重置为 0..1');
+});
+loadMouth();
+pushMouth(false);
+
+function bindToggle(id, fn) {
+  document.getElementById(id).addEventListener('change', () => { fn(); });
+}
+bindToggle('toon', rebuildStyle);
+bindToggle('outline', rebuildStyle);
+bindToggle('rim', () => { rigDefs[3].mul = document.getElementById('rim').checked ? 1 : 0; });
+bindToggle('bloom', () => { bloomPass.enabled = document.getElementById('bloom').checked; });
+
+document.getElementById('rimStrength').addEventListener('input', e => {
+  document.getElementById('rimVal').textContent = e.target.value;
+  rigDefs[3].intensity = parseFloat(e.target.value);
+});
+document.getElementById('bloomStrength').addEventListener('input', e => {
+  document.getElementById('bloomVal').textContent = e.target.value;
+  bloomPass.strength = parseFloat(e.target.value);
+});
+
+// 光照强度滑杆
+function bindSlider(id, valId, fn) {
+  const el = document.getElementById(id), v = document.getElementById(valId);
+  el.addEventListener('input', () => { v.textContent = el.value; fn(parseFloat(el.value)); });
+}
+const rigByKey = k => rigDefs.find(d => d.key === k);
+bindSlider('keyI',  'keyVal',  x => rigByKey('key').intensity  = x);   // ramped 主光
+bindSlider('fillI', 'fillVal', x => rigByKey('fill').intensity = x);   // wrap 补光
+bindSlider('ambI',  'ambVal',  x => U.uMainInt.value = x);             // 环境强度 Q269
+// 阴影浓度：全局 + 每材质（真实 assets 会覆盖全局 uniform，故两处都要改）
+bindSlider('tintI', 'tintVal', x => {
+  U.uShadowBrightness.value = x;
+  for (const d of currentAssets.values()) {
+    if (d.uniforms && d.uniforms.uShadowBrightness) d.uniforms.uShadowBrightness.value = x;
+  }
+});
+// 源站 setFaceShadows()：只切换阴影板的可见性，不重建材质
+document.getElementById('faceShadow').addEventListener('change', e => {
+  if (!current) return;
+  const on = e.target.checked;
+  current.traverse(o => {
+    if (!o.isMesh) return;
+    if (o.userData.isOverlay) o.visible = on;
+    if (o.userData.preDepthMesh) o.userData.preDepthMesh.visible = on;
+  });
+});
+// 光随相机：勾选时主光跟随相机；取消时用源站 fixedForward=Ka=(0,0,-1) 固定前方
+document.getElementById('lightFollow').addEventListener('change', e => {
+  if (!e.target.checked) {
+    nprMenuLight(_tv, FIXED_FORWARD);
+    rigDefs[0].dir = [_tv.x, _tv.y, _tv.z];
+  }
+});
+// 源站 settings.additionalLights（默认关）→ 打开后启用早期那套 4 灯近似（R312 额外灯）
+// 实测：默认 uRigCount=0，这 4 盏灯不参与着色，拖滑块画面零变化 → 未启用时禁用 + 置灰，避免给人假象
+const EXTRA_LIGHT_IDS = ['keyI', 'fillI', 'rim', 'rimStrength'];
+function setLightSlidersEnabled(on) {
+  for (const id of EXTRA_LIGHT_IDS) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    el.disabled = !on;
+    const host = el.closest('.slider') || el.closest('label.chk');
+    if (host) host.classList.toggle('off', !on);
+  }
+}
+setLightSlidersEnabled(false);   // 默认无额外灯（源站 additionalLights=false）
+document.getElementById('extraLights').addEventListener('change', e => {
+  RIG_EXTRA = e.target.checked;
+  setLightSlidersEnabled(e.target.checked);
+});
+
+document.getElementById('autorotate').addEventListener('change', e => controls.autoRotate = e.target.checked);
+document.getElementById('reset').addEventListener('click', () => {
+  camera.position.copy(defaultCamPos); controls.target.copy(defaultCamTarget); controls.update();
+  refreshCameraProjection();
+});
+
+// ---- 面板分区折叠状态持久化（原生 details，这里只负责记忆开合）----
+(function setupSections() {
+  const KEY = 'viewerSections';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+  for (const d of document.querySelectorAll('#ui details.sec[data-sec]')) {
+    const k = d.dataset.sec;
+    if (saved[k] !== undefined) d.open = !!saved[k];
+    d.addEventListener('toggle', () => {
+      saved[k] = d.open;      // 子区 toggle 会冒泡上来，但这里写的始终是自己的 open，不会串
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
+    });
+  }
+})();
+
+// ---- 相机模式：透视 / 正交 切换（localStorage 持久化）----
+const orthoCamEl = document.getElementById('orthoCam');
+let cameraOrtho = localStorage.getItem('viewerCameraOrtho') === '1';
+orthoCamEl.checked = cameraOrtho;
+if (cameraOrtho) setCameraOrtho(true);   // 应用已保存的正交模式
+orthoCamEl.addEventListener('change', e => {
+  cameraOrtho = e.target.checked;
+  localStorage.setItem('viewerCameraOrtho', cameraOrtho ? '1' : '0');
+  setCameraOrtho(cameraOrtho);
+});
+
+// ---- VTS 面捕按钮 ----
+(function setupVTSButton() {
+  const btn = document.getElementById('vtsConnect');
+  const st  = document.getElementById('vtsStatus');
+  if (!btn || !st) return;
+  let binding = null, connected = false, liveTimer = 0, lastData = null, noDataTicks = 0;
+  // 状态文本单行显示（面板只有 300px 宽），过长时用省略号收尾，完整内容挂到 title 供悬停查看
+  const setSt = (t, color) => { st.textContent = t; st.title = t; if (color) st.style.color = color; };
+  const f1 = v => (v === undefined || v === null || isNaN(v)) ? '–' : (+v).toFixed(1);
+
+  // 实时数值回显：能直接看出「数据是否真的在流动」
+  const tickReadout = () => {
+    if (!connected) return;
+    if (!lastData) {
+      noDataTicks++;
+      if (noDataTicks < 15) setSt('已连接 · 等待数据…', '#caa');
+      else setSt('已连接但收不到参数：确认 VTS 摄像头追踪已开；必要时在 VTS 里加载任意模型', '#e06');
+      return;
+    }
+    // 眼部：显示 VTS 的睁眼百分比（1=睁）
+    let eyeTxt = ' · 眼 –';
+    if (binding && binding.eyeSeen) {
+      const p = v => Math.round((1 - v) * 100);
+      eyeTxt = ' · 眼 ' + p(binding.eyeClose.l) + '/' + p(binding.eyeClose.r) + '%';
+    }
+    // 口型：张口百分比（有嘴部参数才显示）
+    let mouthTxt = '';
+    if (binding && binding.mouthSeen) {
+      mouthTxt = ' · 口 ' + Math.round((binding.mouth.open || 0) * 100) + '%';
+      const sm = binding.mouth.smile || 0;
+      if (sm > 0.02) mouthTxt += ' 笑' + Math.round(sm * 100);
+    }
+    // 头部：左右=FaceAngleX、上下=FaceAngleY（VTS 官方语义），带符号便于判断要不要勾反转
+    const sg = v => (v === undefined || v === null || isNaN(v)) ? '–' : (v >= 0 ? '+' : '') + Math.round(+v);
+    setSt('跟随中 · 左右 ' + sg(lastData.angleX) + '° · 上下 ' + sg(lastData.angleY) + '°' + eyeTxt + mouthTxt, '#6c9');
+    updateMouthReadout();
+  };
+
+  const resetBtn = (label) => {
+    connected = false; btn.disabled = false; btn.textContent = label || '连接 VTS 面捕';
+    if (liveTimer) { clearInterval(liveTimer); liveTimer = 0; }
+  };
+
+  btn.addEventListener('click', async () => {
+    if (!window.VTSBinding) { setSt('未加载 vts_binding.js', '#e06'); return; }
+    if (!window.__viewer)   { setSt('viewer 未就绪', '#e06'); return; }
+    try {
+      if (!binding) {
+        const v = window.__viewer;
+        // 等模型加载完成（骨骼进入场景，getHead() 才非空）
+        let ready = false;
+        for (let i = 0; i < 100; i++) {
+          if (v.getHead && v.getHead()) { ready = true; break; }
+          await new Promise(r => setTimeout(r, 100));
+        }
+        if (!ready) { setSt('模型仍在加载，请稍后重试', '#e06'); return; }
+        let cfg = null;
+        try {
+          const r = await fetch('./vts_binding/vts_mapping.json', { cache: 'no-store' });
+          if (r.ok) cfg = await r.json();
+        } catch (e) {}
+        binding = window.VTSBinding.create(cfg || undefined);
+        binding.init(v);
+        // 套用面板上的头部方向反转（左右 / 上下）
+        binding.setHeadInvert(yawInvEl.checked, pitchInvEl.checked);
+        if (binding.cfg.eyes) {
+          binding.cfg.eyes.enabled = document.getElementById('vtsEyes')?.checked !== false;
+          // 套用面板上（或 localStorage 里）的眼部量程
+          binding.setEyeRange(+eyeMinEl.value, +eyeMaxEl.value);
+        }
+        if (faceMorph) binding.setFace(faceMorph);   // 眼部参数 → face_morph
+        vtsBinding = binding;
+        window.__vts = binding; // 控制台调试用
+        // 套用面板上的身体微动 / 口型设置（勾选 + 幅度 + 增益 + 反向）
+        pushBodySway(false);
+        pushMouth(false);
+      }
+      if (!connected) {
+        btn.disabled = true;
+        lastData = null; noDataTicks = 0;
+        setSt('连接中…（VTS 弹窗点「允许」）', '#caa');
+        binding.connectVTS(null, {
+          onState: (s, info) => {
+            if (s === 'requesting-token') setSt('请在 VTS 弹窗点「允许」', '#caa');
+            else if (s === 'authenticating') setSt('正在认证…', '#caa');
+            else if (s === 'connected') {
+              connected = true; btn.disabled = false; btn.textContent = '断开 VTS';
+              setSt('已连接 · 等待数据…', '#6c9');
+              if (!liveTimer) liveTimer = setInterval(tickReadout, 200);
+            }
+            else if (s === 'auth-failed') { resetBtn(); setSt('认证未通过：' + (info || 'VTS 拒绝'), '#e06'); }
+            else if (s === 'denied')      { resetBtn(); setSt('授权被拒绝：' + (info || ''), '#e06'); }
+            else if (s === 'error')       { resetBtn(); setSt(String(info || '连接失败'), '#e06'); }
+            else if (s === 'closed')      { resetBtn(); setSt('连接已断开', '#8b97a8'); }
+          },
+          onData: (d) => { lastData = d; }
+        });
+      } else {
+        binding.disconnect();
+        resetBtn();
+        setSt('已断开', '#8b97a8');
+      }
+    } catch (e) {
+      resetBtn();
+      setSt('失败：' + (e.message || e), '#e06');
+    }
+  });
+})();
+
+// ---- 空格键：隐藏/显示左侧面板（纯净预览；Esc 也能唤回）----
+const toastEl = document.getElementById('toast');
+let toastTimer = 0;
+function showToast(msg, ms = 1400) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('on'), ms);
+}
+function isPanelHidden() { return document.body.classList.contains('ui-hidden'); }
+function setPanelHidden(hidden, notify) {
+  document.body.classList.toggle('ui-hidden', !!hidden);
+  if (notify) showToast(hidden ? '面板已隐藏 · 空格键唤回' : '面板已显示');
+}
+// 只对「需要空格打字」的输入放行，其余输入控件（勾选框/滑块/下拉）也交给面板开关
+function isTextEntry(el) {
+  if (!el || !el.tagName) return false;
+  if (el.isContentEditable) return true;
+  const tag = el.tagName;
+  if (tag === 'TEXTAREA') return true;
+  if (tag === 'INPUT') return /^(text|search|url|email|tel|password|number|color)$/i.test(el.type || 'text');
+  return false;
+}
+addEventListener('keydown', e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === 'Space' || e.key === ' ') {
+    if (isTextEntry(e.target)) return;   // 十六进制输入框里正常打空格
+    e.preventDefault();                  // 拦掉页面滚动 / 焦点控件被空格触发
+    setPanelHidden(!isPanelHidden(), true);
+  } else if (e.key === 'Escape') {
+    if (isPanelHidden()) { e.preventDefault(); setPanelHidden(false, true); }
+  }
+});
+
+addEventListener('resize', () => {
+  const aspect = innerWidth/innerHeight;
+  perspCamera.aspect = aspect; perspCamera.updateProjectionMatrix();
+  if (camera === orthoCamera) syncOrthoFrustum();
+  else camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+  syncOutlineResolution();
+});
+
+// 调试/验证钩子（headless CDP 用；不影响正常交互）
+window.__viewer = { THREE, get camera(){ return camera; }, controls, scene, renderer, composer, U, rigDefs,
+  focusOnHead,
+  setRigExtra: v => { RIG_EXTRA = v; },
+  getHead: () => headFrame ? headFrame.head.getWorldPosition(new THREE.Vector3()) : null,
+  getFace: () => faceMorph,
+  setVtsBinding: b => { vtsBinding = b; },   // 调试：让面板开关作用到自建 binding
+  getAssets: () => currentAssets,
+  getCurrent: () => current,
+  // 面板 / 背景调试钩子
+  setPanelHidden: (h, notify) => setPanelHidden(h, notify),
+  isPanelHidden,
+  setBackground: (preset, customColor) => {
+    if (preset) bgSelect.value = preset;
+    if (customColor && normHex(customColor)) {
+      const c = normHex(customColor);
+      bgColorEl.value = c; bgHexEl.value = c.toUpperCase();
+      bgSelect.value = 'custom';
+    }
+    applyBackground(); saveBgState();
+  },
+  getBackground: () => currentBgPreset()};
+
+(function animate(){
+  requestAnimationFrame(animate);
+  // 源站面部形变：眨眼计时（0.5s / 60fps 曲线，间隔 3s ± random）
+  const _now = performance.now();
+  const _dt = Math.min((_now - lastFrameMs) / 1000, 0.1);
+  lastFrameMs = _now;
+  if (faceMorph && !window.__vtsDrivingFace) faceMorph.update(_dt);
+  // VTS 眼部 raw 回显（150ms 节流）：调量程时能直接看到「全睁到底给到多少」
+  if (_now - lastRawMs > 150) {
+    lastRawMs = _now;
+    if (vtsBinding && vtsBinding.eyeSeen) updateEyeReadout();
+  }
+  // 光随相机：源站 toonLight.followCamera=true（默认）→ Q240 由 lb() 推导
+  //   yawBias=10°，minPitch=32°：受光面始终偏向观众上方，动漫惯例
+  if (document.getElementById('lightFollow').checked) {
+    nprMenuLight(_tv);
+    rigDefs[0].dir = [_tv.x, _tv.y, _tv.z];
+  }
+  controls.update();
+  updateRig();
+
+  // 阴影投射器跟随主光方向（Three 阴影贴图 ≈ 源站 o8/Q289 私有自阴影）
+  _tv.fromArray(rigDefs[0].dir).normalize();
+  key.position.copy(_tv).multiplyScalar(14);
+  key.target.position.copy(controls.target);
+  key.target.updateMatrixWorld();
+
+  composer.render();
+})();
+</script>
+</body>
+</html>
