@@ -24,6 +24,21 @@
   const DEG2RAD = Math.PI / 180;
   const clamp01 = v => (v > 1 ? 1 : (v < 0 ? 0 : v));
 
+  // 深合并：vts_mapping.json 只写了 vts.port / vts.pollMs 这类「局部覆盖」，
+  // 若用浅合并会清掉 DEFAULTS 里的 vts.host / vts.probeMs。递归合并可保留默认值。
+  function isPlainObject(o) {
+    return o && typeof o === 'object' && !Array.isArray(o) &&
+      (o.constructor === Object || Object.getPrototypeOf(o) === null);
+  }
+  function mergeDeep(target, src) {
+    if (!isPlainObject(target) || !isPlainObject(src)) return src;
+    for (const k of Object.keys(src)) {
+      if (isPlainObject(src[k]) && isPlainObject(target[k])) target[k] = mergeDeep(target[k], src[k]);
+      else target[k] = src[k];
+    }
+    return target;
+  }
+
   // 需要读取的 VTS 输入参数（名字与官方默认参数一致；角度单位=度）
   const TRACK_PARAMS = [
     'FaceAngleX', 'FaceAngleY', 'FaceAngleZ',
@@ -117,7 +132,7 @@
       enabled: false,     // 模型静态脸：0 morph target、无面部骨骼 → 表情参数暂禁用
       note: '模型无 morph target、无面部骨骼，表情参数不接'
     },
-    vts: { port: 8001, pollMs: 33, probeMs: 800 },
+    vts: { host: 'localhost', port: 8001, pollMs: 33, probeMs: 800 },
     debug: false          // true → 控制台打印收到的原始参数
   };
 
@@ -189,7 +204,7 @@
   class VTSBinding {
     constructor(cfg) {
       this.cfg = JSON.parse(JSON.stringify(DEFAULTS));
-      if (cfg) Object.assign(this.cfg, cfg);
+      if (cfg) mergeDeep(this.cfg, cfg);
       this.bone = null;
       this.restQuat = null;
       this.smoothed = { x: 0, y: 0, z: 0 };
@@ -731,7 +746,7 @@
       this._mode = null;
       this._vals = {};
 
-      const ws = new WebSocket('ws://localhost:' + cfgv.port);
+      const ws = new WebSocket('ws://' + cfgv.host + ':' + cfgv.port);
       this._ws = ws;
 
       const rid = () => 'vts' + Math.random().toString(36).slice(2, 9);
@@ -861,8 +876,8 @@
         if (!opts._silentClose) onState('closed');
       };
       ws.onerror = () => {
-        onState('error', '无法连接 ws://localhost:' + cfgv.port +
-          '（检查 VTS 是否运行、API 是否开启、端口是否一致）');
+        onState('error', '无法连接 ws://' + cfgv.host + ':' + cfgv.port +
+          '（检查 VTS 是否运行、API 是否开启、地址/端口是否一致）');
       };
       return ws;
     }

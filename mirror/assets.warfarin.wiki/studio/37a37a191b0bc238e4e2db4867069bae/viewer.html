@@ -50,23 +50,71 @@
     border-radius: 6px; padding: 3px 6px; font-size: 11px;
     font-family: ui-monospace, Consolas, "Courier New", monospace; text-transform: uppercase; }
   #bgHex.bad { border-color: #a5352f; color: #ff9a9a; }
+  /* VTS 连接目标（IP / 端口）输入 */
+  #ui input.ui-input { background: #0d0f14; color: #cdd6e2; border: 1px solid rgba(255,255,255,.12);
+    border-radius: 6px; padding: 3px 6px; font-size: 11px;
+    font-family: ui-monospace, Consolas, "Courier New", monospace; }
+  #ui input.ui-input:focus { outline: none; border-color: #5cb3ff; }
+  #ui input.ui-input.bad { border-color: #a5352f; color: #ff9a9a; }
+  #ui .ip-hint { font-size: 9.5px; color: #6f7c8e; flex: 1 1 100%; margin-top: -2px; }
   #ui h1 { font-size: 13px; margin: 0 0 8px; font-weight: 600; letter-spacing: .3px; }
   #ui .row { display: flex; gap: 8px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
-  /* 可折叠分区：用原生 details，无需 JS 即可开合 */
-  #ui details.sec { margin: 3px 0; }
+  /* 可折叠分区：用原生 details，无需 JS 即可开合
+     —— 标题做成「胶囊条」（底色+描边+左侧强调竖条+折叠箭头+条目数徽标），
+        与普通条目（纯文字勾选项/滑杆）拉开层级，一眼能看出可展开 */
+  #ui details.sec { margin: 6px 0; }
   #ui details.sec > summary {
-    cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px;
-    font-size: 11.5px; color: #aab4c2; letter-spacing: .3px; padding: 6px 2px; user-select: none;
+    cursor: pointer; list-style: none; user-select: none;
+    display: flex; align-items: center; gap: 7px;
+    font-size: 12px; font-weight: 600; letter-spacing: .4px; color: #dbe4f0;
+    padding: 7px 9px 7px 11px; margin: 0 -3px;
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 8px; position: relative;
+    transition: background .14s ease, border-color .14s ease, color .14s ease;
   }
   #ui details.sec > summary::-webkit-details-marker { display: none; }
-  #ui details.sec > summary:hover { color: #e7ecf3; }
-  #ui summary .tw { font-size: 9px; color: #6f7c8e; display: inline-block;
-    transition: transform .15s ease; width: 9px; text-align: center; }
-  #ui details.sec[open] > summary .tw { transform: rotate(90deg); }
-  #ui .secbody { padding: 3px 0 5px 2px; }
-  /* 二级分区（嵌在父区内） */
-  #ui details.sub { margin: 6px 0 2px 6px; padding-left: 8px; border-left: 1px solid rgba(255,255,255,.07); }
-  #ui details.sub > summary { font-size: 11px; color: #8b97a8; padding: 4px 2px; }
+  /* 左侧强调竖条：展开时点亮，给「当前在看哪一段」一个明确锚点 */
+  #ui details.sec > summary::before {
+    content: ''; position: absolute; left: 4px; top: 7px; bottom: 7px; width: 2px;
+    border-radius: 2px; background: rgba(255,255,255,.2); transition: background .14s ease;
+  }
+  #ui details.sec[open] > summary::before { background: #5cb3ff; }
+  #ui details.sec[open] > summary { color: #f2f6fb; background: rgba(255,255,255,.075); border-color: rgba(255,255,255,.13); }
+  #ui details.sec > summary:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.18); color: #fff; }
+  #ui details.sec > summary:active { background: rgba(255,255,255,.13); }
+  #ui details.sec > summary:focus-visible { outline: 2px solid #5cb3ff; outline-offset: 1px; }
+  /* 标题文字（超出省略） */
+  #ui summary .sn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* 折叠箭头：做成小方块触发器，比裸 ▸ 更像「按钮」 */
+  #ui summary .tw {
+    flex: none; font-size: 9px; line-height: 1; width: 13px; padding: 3px 0; text-align: center;
+    color: #a8b8cc; background: rgba(255,255,255,.09); border-radius: 4px;
+    transition: transform .15s ease, background .14s ease, color .14s ease;
+  }
+  #ui details.sec[open] > summary .tw { transform: rotate(90deg); color: #8ecbff; background: rgba(92,179,255,.18); }
+  /* 条目数徽标：告诉用户「这里面还有 N 项」 */
+  #ui summary .cnt {
+    flex: none; margin-left: auto; font-size: 10px; font-weight: 400; letter-spacing: 0;
+    color: #93a2b6; background: rgba(255,255,255,.07); border-radius: 20px; padding: 1px 7px;
+    font-variant-numeric: tabular-nums;
+  }
+  #ui details.sec[open] > summary .cnt { color: #7f8ea3; background: rgba(255,255,255,.05); }
+  #ui .secbody { padding: 7px 2px 8px 3px; }
+  /* 二级分区（嵌在父区内）：同样用胶囊，但更小、更弱一级 */
+  #ui details.sub { margin: 8px 0 3px 5px; padding-left: 9px; border-left: 1px dashed rgba(255,255,255,.14); }
+  #ui details.sub > summary {
+    cursor: pointer; list-style: none; user-select: none;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 600; color: #c2cddc;
+    padding: 4px 7px 4px 9px; margin-left: -5px; border-radius: 6px;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+    transition: background .14s ease, color .14s ease, border-color .14s ease;
+  }
+  #ui details.sub > summary::-webkit-details-marker { display: none; }
+  #ui details.sub > summary:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); color: #eaf1f9; }
+  #ui details.sub[open] > summary { color: #e2eaf4; background: rgba(255,255,255,.06); }
+  #ui details.sub > summary .tw { width: 12px; font-size: 8px; }
   /* 滑杆标签 / 数值：统一宽度，避免各行参差 */
   .lab { width: 54px; flex: none; color: #8b97a8; }
   .val { width: 38px; text-align: right; flex: none; font-variant-numeric: tabular-nums; color: #8b97a8; }
@@ -125,7 +173,7 @@
   <div id="ui">
     <h1>Endfield 本地模型预览 · 3渲2 Toon</h1>
     <details class="sec" data-sec="view" open>
-      <summary><span class="tw">▸</span>模型与视角</summary>
+      <summary><span class="tw">▸</span><span class="sn">模型与视角</span><span class="cnt"></span></summary>
       <div class="secbody">
         <div class="row"><select id="modelSelect"><option>加载中…</option></select></div>
         <div class="row">
@@ -140,12 +188,20 @@
     </details>
 
     <details class="sec" data-sec="track" open>
-      <summary><span class="tw">▸</span>面捕 Tracking</summary>
+      <summary><span class="tw">▸</span><span class="sn">面捕 Tracking</span><span class="cnt"></span></summary>
       <div class="secbody">
         <div class="row"><button class="mini" id="vtsConnect">连接 VTS 面捕</button></div>
         <div class="row" style="margin-top:-2px">
           <span id="vtsStatus" title="未连接" style="flex:1 1 100%;min-width:0;font-size:10.5px;line-height:1.35;color:#8b97a8;white-space:nowrap;text-wrap:nowrap;overflow:hidden;text-overflow:ellipsis;">未连接</span>
         </div>
+        <div class="row" style="margin-top:4px">
+          <span class="lab">目标</span>
+          <input type="text" id="vtsHost" class="ui-input" placeholder="localhost" value="localhost" spellcheck="false" style="width:118px" />
+          <span class="lab" style="padding-left:4px">端口</span>
+          <input type="number" id="vtsPort" class="ui-input" min="1" max="65535" value="8001" style="width:62px" />
+          <button class="mini" id="vtsApplyTarget">应用</button>
+        </div>
+        <div class="ip-hint" id="vtsTargetHint">默认 ws://localhost:8001（VTS 本机）。远程/串流时改成对方 IP，如 192.168.1.20。</div>
         <div class="row">
           <span class="lab">头部</span>
           <label class="chk"><input type="checkbox" id="vtsYawInvert" /> 左右反转</label>
@@ -159,7 +215,7 @@
         <div class="slider"><span class="lab">微动幅度</span><input type="range" id="bodySwayRange" min="0" max="0.2" step="0.005" value="0.04"/><span class="val" id="bodySwayVal">0.040</span></div>
 
         <details class="sec sub" data-sec="eyes">
-          <summary><span class="tw">▸</span>眼部 Eyes</summary>
+          <summary><span class="tw">▸</span><span class="sn">眼部 Eyes</span><span class="cnt"></span></summary>
           <div class="secbody">
             <div class="row">
               <label class="chk"><input type="checkbox" id="autoBlink" checked /> 自动眨眼</label>
@@ -177,7 +233,7 @@
           </div>
         </details>
         <details class="sec sub" data-sec="mouth">
-          <summary><span class="tw">▸</span>口型 Mouth</summary>
+          <summary><span class="tw">▸</span><span class="sn">口型 Mouth</span><span class="cnt"></span></summary>
           <div class="secbody">
             <div class="row">
               <label class="chk"><input type="checkbox" id="vtsMouth" checked /> VTS 口型</label>
@@ -206,7 +262,7 @@
     </details>
 
     <details class="sec" data-sec="look">
-      <summary><span class="tw">▸</span>画面 Lighting &amp; Style</summary>
+      <summary><span class="tw">▸</span><span class="sn">画面 Lighting &amp; Style</span><span class="cnt"></span></summary>
       <div class="secbody">
         <div class="slider"><span class="lab">亮度</span><input type="range" id="ambI" min="1" max="3" step="0.05" value="2"/><span class="val" id="ambVal">2.00</span></div>
         <div class="slider"><span class="lab">阴影浓度</span><input type="range" id="tintI" min="0" max="1" step="0.05" value="0.5"/><span class="val" id="tintVal">0.50</span></div>
@@ -222,7 +278,7 @@
         <div class="slider"><span class="lab">辉光强度</span><input type="range" id="bloomStrength" min="0" max="1" step="0.01" value="0.15"/><span class="val" id="bloomVal">0.15</span></div>
 
         <details class="sec sub" data-sec="extralights">
-          <summary><span class="tw">▸</span>额外灯光（源站默认关）</summary>
+          <summary><span class="tw">▸</span><span class="sn">额外灯光（源站默认关）</span><span class="cnt"></span></summary>
           <div class="secbody">
             <div class="row"><label class="chk"><input type="checkbox" id="extraLights" /> 启用额外灯光</label></div>
             <div class="slider"><span class="lab">主光</span><input type="range" id="keyI" min="0" max="5" step="0.1" value="1.45"/><span class="val" id="keyVal">1.45</span></div>
@@ -236,7 +292,7 @@
     </details>
 
     <details class="sec" data-sec="bg">
-      <summary><span class="tw">▸</span>场景 Background</summary>
+      <summary><span class="tw">▸</span><span class="sn">场景 Background</span><span class="cnt"></span></summary>
       <div class="secbody">
         <div class="row"><select id="bgSelect"></select></div>
         <div class="row" style="gap:6px">
@@ -2757,11 +2813,37 @@ document.getElementById('reset').addEventListener('click', () => {
   const KEY = 'viewerSections';
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+
+  // 统计每个折叠区里藏了多少个控件（含嵌套子区各自的控件），显示在标题右侧徽标上，
+  // 让用户不用点开也知道「这里面还有 N 项」
+  const countItems = (d) => {
+    const body = d.querySelector(':scope > .secbody');
+    if (!body) return 0;
+    let n = 0;
+    for (const el of body.children) {
+      if (el.tagName === 'DETAILS') n += 1 + countItems(el);
+      else n += el.querySelectorAll('input, select, button').length || 1;
+    }
+    return n;
+  };
+  const syncBadge = (d) => {
+    const sum = d.querySelector(':scope > summary');
+    const cnt = sum && sum.querySelector(':scope > .cnt');
+    if (!sum || !cnt) return;
+    const n = d.dataset.items | 0;
+    const name = (sum.querySelector(':scope > .sn') || { textContent: '' }).textContent.trim();
+    cnt.textContent = n ? String(n) : '';
+    sum.title = d.open ? `点击收起「${name}」` : `点击展开「${name}」（内含 ${n} 项）`;
+  };
+
   for (const d of document.querySelectorAll('#ui details.sec[data-sec]')) {
     const k = d.dataset.sec;
+    d.dataset.items = String(countItems(d));
     if (saved[k] !== undefined) d.open = !!saved[k];
+    syncBadge(d);
     d.addEventListener('toggle', () => {
       saved[k] = d.open;      // 子区 toggle 会冒泡上来，但这里写的始终是自己的 open，不会串
+      syncBadge(d);
       try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
     });
   }
@@ -2787,6 +2869,54 @@ orthoCamEl.addEventListener('change', e => {
   // 状态文本单行显示（面板只有 300px 宽），过长时用省略号收尾，完整内容挂到 title 供悬停查看
   const setSt = (t, color) => { st.textContent = t; st.title = t; if (color) st.style.color = color; };
   const f1 = v => (v === undefined || v === null || isNaN(v)) ? '–' : (+v).toFixed(1);
+
+  // ---- VTS 连接目标（IP / 端口）可配置 ----
+  const VTS_TARGET_KEY = 'vtsTarget';
+  const hostEl = document.getElementById('vtsHost');
+  const portEl = document.getElementById('vtsPort');
+  const applyEl = document.getElementById('vtsApplyTarget');
+  const hintEl = document.getElementById('vtsTargetHint');
+  const normHost = (h) => (h && h.trim()) ? h.trim().replace(/^ws:\/\//, '').replace(/[\/]+$/, '') : 'localhost';
+  const normPort = (p) => {
+    const n = parseInt(p, 10);
+    return (Number.isFinite(n) && n >= 1 && n <= 65535) ? n : 8001;
+  };
+  const targetText = (h, p) => `ws://${h}:${p}`;
+  // 载入上次保存的目标
+  try {
+    const saved = JSON.parse(localStorage.getItem(VTS_TARGET_KEY) || 'null');
+    if (saved && typeof saved.host === 'string') { hostEl.value = saved.host; portEl.value = saved.port || 8001; }
+  } catch (e) {}
+  const targetHint = (current) => {
+    if (hintEl) hintEl.textContent = current
+      ? `连接目标：${current}（修改后点「应用」，下次连接生效）`
+      : '默认 ws://localhost:8001（VTS 本机）。远程/串流时改成对方 IP，如 192.168.1.20。';
+  };
+  targetHint(null);
+  const saveTarget = () => {
+    const h = normHost(hostEl.value), p = normPort(portEl.value);
+    hostEl.value = h; portEl.value = p;
+    try { localStorage.setItem(VTS_TARGET_KEY, JSON.stringify({ host: h, port: p })); } catch (e) {}
+    return { host: h, port: p };
+  };
+  // 应用：即时校验 + 落盘；若已连接则提示需重连，否则下次连接直接用
+  if (applyEl) applyEl.addEventListener('click', () => {
+    const t = saveTarget();
+    portEl.classList.remove('bad');
+    targetHint(targetText(t.host, t.port));
+    setSt(`目标已设为 ${targetText(t.host, t.port)}（下次连接生效）`, '#8b97a8');
+    if (connected) setSt(`目标已更新，点「断开 VTS」后重连以生效`, '#caa');
+  });
+  portEl.addEventListener('keydown', e => { if (e.key === 'Enter') applyEl && applyEl.click(); });
+  // 把当前面板上的目标套到 binding 的 vts 配置上（连接前必须调用）
+  const applyTargetToBinding = () => {
+    const t = saveTarget();
+    if (binding && binding.cfg && binding.cfg.vts) {
+      binding.cfg.vts.host = t.host;
+      binding.cfg.vts.port = t.port;
+    }
+    return t;
+  };
 
   // 实时数值回显：能直接看出「数据是否真的在流动」
   const tickReadout = () => {
@@ -2856,9 +2986,10 @@ orthoCamEl.addEventListener('change', e => {
         pushMouth(false);
       }
       if (!connected) {
+        const tgt = applyTargetToBinding();   // 连接前把面板上的 IP/端口写进 binding.cfg.vts
         btn.disabled = true;
         lastData = null; noDataTicks = 0;
-        setSt('连接中…（VTS 弹窗点「允许」）', '#caa');
+        setSt('连接中 ' + targetText(tgt.host, tgt.port) + '…（VTS 弹窗点「允许」）', '#caa');
         binding.connectVTS(null, {
           onState: (s, info) => {
             if (s === 'requesting-token') setSt('请在 VTS 弹窗点「允许」', '#caa');

@@ -50,6 +50,6 @@
     "enabled": false,
     "note": "模型无 morph target、无面部骨骼，表情参数暂禁用"
   },
-  "vts": { "port": 8001, "pollMs": 33 },
+  "vts": { "host": "localhost", "port": 8001, "pollMs": 33 },
   "debug": false
 }
