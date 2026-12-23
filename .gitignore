@@ -62,3 +62,8 @@ _app/
 
 # ---------- 运行时生成 ----------
 mirror/assets.warfarin.wiki/studio/*/vts_binding/fake_vts.pid
+
+# ---------- 资源包压缩副本 ----------
+# build/studio.7z 约 1GB，用于分发给只 clone 代码的机器，不进库
+*.7z
+*.7z.*
